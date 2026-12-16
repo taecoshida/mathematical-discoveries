@@ -1,0 +1,30 @@
+Verification UTC: 2026-12-16T23:05:44.3069640Z
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Fresh public-release staging directory; no Mathlib.
+Commands: lean -j 1 -E warning -T 400000 -o PeriodBoundary.olean PeriodBoundary.lean; lean -j 1 -E warning -T 400000 -o PeriodWeighted.olean PeriodWeighted.lean
+PeriodBoundary.lean SHA256: a9efa3f5c51e0d23f39c6a0c1948d5b065f8e8572293f43c07fef4d74f48b8f5
+PeriodWeighted.lean SHA256: b29970c901785e94c36d6e482bc76fb09ce2f4972d0b7e9b764e3a682f9c2516
+'PeriodBoundary.blocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.boundary_bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.tail_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.erase_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.tail_isometric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.sharp_isometric_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.minimal_pair_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.minimal_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.finite_equal_weight_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodBoundary.example_3_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodBoundary exit=0
+'PeriodWeighted.erase_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.tail_isometric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.finite_weighted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.finite_cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.pair_cut_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.boundary_windows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.weighted_pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.example_mixed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.example_unequal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodWeighted.rational_weighted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodWeighted exit=0

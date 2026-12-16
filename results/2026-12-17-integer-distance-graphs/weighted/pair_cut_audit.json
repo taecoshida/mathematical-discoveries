@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "exhaustive": 4095,
+  "random_rational": 1000,
+  "total": 5095,
+  "disagreements": 0
+}
