@@ -86,6 +86,18 @@
       "review": "not_established",
       "novelty": "not_established",
       "evidence_scope": "R10 records the R9 Lean 4.37.0 proof and kernel replay for the exact attained mixed-height maximum, exceptional condition, sparse binary attainment, and square spectrum; finite witness checks are supplementary."
+    },
+    {
+      "id": "it-b1-pte-local-minima",
+      "title": "Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant",
+      "kind": "research_note",
+      "repository": "taecoshida/mathematical-discoveries",
+      "commit": "ef44768d0d12717dbf7d2f90ea1ceba127411cb6",
+      "path": "results/2026-12-18-it-b1-pte-local-minima/README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "R9 records scoped Lean 4.37.0 integer strong Hensel steps, residue towers and arithmetic certificates plus nonblind AI paper audit. Main local-minimum and all-C simultaneous-splitting theorems not fully formalized; no integer ideal PTE solution claimed. Kleiman, Rees–Smyth and Bera–Nair originals outstanding."
     }
   ]
 }
