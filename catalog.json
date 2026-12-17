@@ -1,0 +1,79 @@
+{
+  "schema": "research-catalog-v1",
+  "snapshot_date": "2026-12-18",
+  "notice": "Index of previously public artifacts. A pinned source and its reported evidence are not independent verification, peer review, novelty, or priority.",
+  "entries": [
+    {
+      "id": "integer-distance-unit",
+      "title": "Sharp isometric interval threshold for integer-distance graphs",
+      "kind": "research_note",
+      "repository": "taecoshida/mathematical-discoveries",
+      "commit": "21fa2aecac5ee1873abd278f31053c437fdb8a0a",
+      "path": "results/2026-12-17-integer-distance-graphs/README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "Published note reports Lean 4.37.0 check for unit-edge theorem; not a fresh replay by the catalog."
+    },
+    {
+      "id": "integer-distance-weighted",
+      "title": "Weighted extension: sharp isometric interval thresholds",
+      "kind": "research_note",
+      "repository": "taecoshida/mathematical-discoveries",
+      "commit": "21fa2aecac5ee1873abd278f31053c437fdb8a0a",
+      "path": "results/2026-12-17-integer-distance-graphs/weighted/README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "Published note reports Lean 4.37.0 check for the abstract nonnegative-cost theorem and Nat, Int, Rat instances; not a fresh replay."
+    },
+    {
+      "id": "rank-query-complexity",
+      "title": "Exact deterministic adaptive scalar-query complexity of rank classifiers",
+      "kind": "research_note",
+      "repository": "taecoshida/rank-query-complexity",
+      "commit": "8a124454c567c92ce8ed8b233891edc584f8c6cf",
+      "path": "README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "Repository describes Lean 4.37.0 formalization and reproduction instructions; see exact scope in the pinned note."
+    },
+    {
+      "id": "cyclic-probe-optimization",
+      "title": "Optimal separating probes under block dilation of cyclic words",
+      "kind": "research_note",
+      "repository": "taecoshida/cyclic-probe-optimization",
+      "commit": "a505f6a2c10c8c1eaa855ef50ffbd69b9c49db16",
+      "path": "README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "Repository distinguishes general sufficient bound and exact fixed-dataset results; see pinned note and its evidence."
+    },
+    {
+      "id": "pfaffian-query-complexity",
+      "title": "Two-batch recovery on a nonzero Pfaffian level",
+      "kind": "research_note",
+      "repository": "taecoshida/pfaffian-query-complexity",
+      "commit": "ef3a8c63f3efda7e17bc8af5a362b008bf592f88",
+      "path": "README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "Repository reports formal entry-query theorem and binary positive construction adapter; mixed-model negative direction is partially formalized and order-six minimum finite."
+    },
+    {
+      "id": "softlean",
+      "title": "SoftLean: portable finite mathematical verification",
+      "kind": "research_tool",
+      "repository": "taecoshida/softlean",
+      "commit": "ba5c943b5eb9d518defd3bed715c624197e2e4e7",
+      "path": "README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_applicable",
+      "evidence_scope": "Finite-domain checker, not an unrestricted proof assistant; trusted plugins execute code."
+    }
+  ]
+}
