@@ -8,6 +8,7 @@ Public research notes from Tae Coshida's AI-assisted mathematical exploration. T
 |---|---|---|
 | [Sharp isometric interval threshold for integer-distance graphs](results/2026-12-17-integer-distance-graphs/) | Lean 4.37.0: unit-edge theorem checked | Unconfirmed; related general vertex-deletion criterion is known |
 | [Weighted extension: sharp isometric interval thresholds](results/2026-12-17-integer-distance-graphs/weighted/) | Lean 4.37.0: abstract nonnegative costs; Nat, Int, Rat instances checked | Unconfirmed; specialization of known weighted elimination ideas |
+| [Exact extremal heights of integer kernels under Kronecker products](results/2026-12-18-it-a2-kronecker-height/README.md) | Lean 4.37.0: exact extremal height and square spectrum | Unconfirmed; Mow and Li–Liu full texts outstanding |
 
 Each result records its precise statement, supporting proof, reproducibility instructions, closely related literature, and unresolved questions. Corrections and literature pointers are welcome through GitHub Issues.
 
@@ -27,6 +28,7 @@ The catalog links to fixed, previously public source snapshots. It does not publ
 | [Optimal separating probes under block dilation of cyclic words](https://github.com/taecoshida/cyclic-probe-optimization/blob/a505f6a2c10c8c1eaa855ef50ffbd69b9c49db16/README.md) | Unrefereed research note |
 | [Two-batch recovery on a nonzero Pfaffian level](https://github.com/taecoshida/pfaffian-query-complexity/blob/ef3a8c63f3efda7e17bc8af5a362b008bf592f88/README.md) | Unrefereed research note |
 | [SoftLean: portable finite mathematical verification](https://github.com/taecoshida/softlean/blob/ba5c943b5eb9d518defd3bed715c624197e2e4e7/README.md) | Research tool |
+| [Exact extremal heights of integer kernels under Kronecker products](https://github.com/taecoshida/mathematical-discoveries/blob/5d18a2dd1f88ad3ee3c8b5d17230c56b4bc2a39b/results/2026-12-18-it-a2-kronecker-height/README.md) | Unrefereed research note |
 
 - [Machine-readable catalog](catalog.json), with evidence-scope and review metadata. The catalog does not independently rerun mathematical proofs.
 - [Publication and correction policy](docs/RESEARCH_PUBLICATION.md)

@@ -74,6 +74,18 @@
       "review": "not_established",
       "novelty": "not_applicable",
       "evidence_scope": "Finite-domain checker, not an unrestricted proof assistant; trusted plugins execute code."
+    },
+    {
+      "id": "it-a2-kronecker-height",
+      "title": "Exact extremal heights of integer kernels under Kronecker products",
+      "kind": "research_note",
+      "repository": "taecoshida/mathematical-discoveries",
+      "commit": "5d18a2dd1f88ad3ee3c8b5d17230c56b4bc2a39b",
+      "path": "results/2026-12-18-it-a2-kronecker-height/README.md",
+      "state": "available",
+      "review": "not_established",
+      "novelty": "not_established",
+      "evidence_scope": "R10 records the R9 Lean 4.37.0 proof and kernel replay for the exact attained mixed-height maximum, exceptional condition, sparse binary attainment, and square spectrum; finite witness checks are supplementary."
     }
   ]
 }
