@@ -1,0 +1,490 @@
+{
+  "modules": [
+    "IT_A2_Blind",
+    "Spectrum",
+    "Wedge",
+    "Mixed",
+    "RatioTwo",
+    "RatioLower",
+    "Extremizer",
+    "Grid",
+    "RatioExact",
+    "Gap",
+    "Classification",
+    "EvenClass",
+    "ClosedForm"
+  ],
+  "source_hashes": {
+    "IT_A2_Blind.lean": "3644bb9624ffc74dc8524c4d1d2e2e065964b4285df018cd767159924553fe27",
+    "Spectrum.lean": "1423a98c4f134eb87c6464aee006d8628ae27f1ea07dc031de19dcd6076a954a",
+    "Wedge.lean": "48cd8eadc850e68a19e7f4a4c4c27220db56926411cce46060756331d3d1fac2",
+    "Mixed.lean": "2eee70ab13262d920b1fe9bd3065d25d56f197f53c4c858357383fc73de11b2d",
+    "RatioTwo.lean": "7030cf3f07d255b3c547b7bde3c3dd9f9976f17326b6aa8e80fd26398fe15b98",
+    "RatioLower.lean": "98b2275f663f352c33cf11346bc43e8042df0aee6ce5e280aff8c41805d20e44",
+    "Extremizer.lean": "b8c79d04532473a3846c80f38012b87fbd8c7387b6e451d5a7fce27f59cb7b8c",
+    "Grid.lean": "009fa3fc2f303986108db0be744897234e477ad79d15567f59639684d13e449c",
+    "RatioExact.lean": "7eb6f35a3a128541c05ac692baecb6117640aac7942ccea51568179d0a6023b2",
+    "Gap.lean": "c1f6a942b369cf40131709e9d9abda409021aa2ff6d9011326677fea7d17f294",
+    "Classification.lean": "80ab3436acf5a9106b50795fc154b02092c75a3f29c2f4e9cc8badbd5b45c3e1",
+    "EvenClass.lean": "8177d488f05915b4fd2f68896f3a36fa616ffbffcb6265e6896bf6ab03d8e935",
+    "ClosedForm.lean": "fdfe9ede9bfd7a511d81e1083e28fdbf33d5878defa454bdb50ca4dead167e9f"
+  },
+  "isolated_build": true,
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.078
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "IT_A2_Blind.olean",
+        "IT_A2_Blind.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.985
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Spectrum.olean",
+        "Spectrum.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.875
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Wedge.olean",
+        "Wedge.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.609
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Mixed.olean",
+        "Mixed.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.469
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "RatioTwo.olean",
+        "RatioTwo.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.219
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "RatioLower.olean",
+        "RatioLower.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.609
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Extremizer.olean",
+        "Extremizer.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.578
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Grid.olean",
+        "Grid.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.485
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "RatioExact.olean",
+        "RatioExact.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.453
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Gap.olean",
+        "Gap.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.922
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "Classification.olean",
+        "Classification.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.984
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "EvenClass.olean",
+        "EvenClass.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 9.281
+    },
+    {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-o",
+        "ClosedForm.olean",
+        "ClosedForm.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.141
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "IT_A2_Blind",
+        "Spectrum",
+        "Wedge",
+        "Mixed",
+        "RatioTwo",
+        "RatioLower",
+        "Extremizer",
+        "Grid",
+        "RatioExact",
+        "Gap",
+        "Classification",
+        "EvenClass",
+        "ClosedForm"
+      ],
+      "exit_code": 0,
+      "seconds": 53.0
+    }
+  ],
+  "axioms": {
+    "SquareHeight.main_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.main_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.theorem_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.theorem_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.sharp_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.family_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.family_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.family_sq_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.boundary_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.detects_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Spectrum.spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Spectrum.base_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Spectrum.square_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Spectrum.short_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.min_is_wedge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.mixed_half_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.mixed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.mixed_main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.mixed_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.full_rank_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.equal_height_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.rounded_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.odd_det_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.third_det_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.ratio_two_improved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.mixed_decompose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.mixed_normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.normalized_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.top_nonzero_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.extremizer_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.universal_extremizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.grid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.residue_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.residue_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.residue_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.ratio_scaled_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.ratio_grid_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.ratio_two_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.ratio_two_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.grid_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.extremizer_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.gap_at_most_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.gap_two_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.int_grid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.reduced_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.odd_adjacent_no_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.even_strict_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.even_odd_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.odd_adjacent_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.odd_or_far_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.even_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.complete_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareHeight.Mixed.RatioTwo.exact_universal_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "version": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "result": "PASS",
+  "audited_declarations": 53
+}

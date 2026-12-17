@@ -1,0 +1,8 @@
+{
+  "mode": "small smoke test",
+  "mixed_checked": 4,
+  "square_checked": 1,
+  "row_equalities_checked": 396,
+  "corrupt_control_rejected": true,
+  "scope": "explicit collisions and factor-height certificate only; no proof of tensor lower bound or universal formula"
+}

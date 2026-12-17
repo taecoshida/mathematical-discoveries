@@ -1,0 +1,177 @@
+SHA-256 IT_A2_Blind.lean 3644bb9624ffc74dc8524c4d1d2e2e065964b4285df018cd767159924553fe27
+SHA-256 Spectrum.lean 1423a98c4f134eb87c6464aee006d8628ae27f1ea07dc031de19dcd6076a954a
+SHA-256 Wedge.lean 48cd8eadc850e68a19e7f4a4c4c27220db56926411cce46060756331d3d1fac2
+SHA-256 Mixed.lean 2eee70ab13262d920b1fe9bd3065d25d56f197f53c4c858357383fc73de11b2d
+SHA-256 RatioTwo.lean 7030cf3f07d255b3c547b7bde3c3dd9f9976f17326b6aa8e80fd26398fe15b98
+SHA-256 RatioLower.lean 98b2275f663f352c33cf11346bc43e8042df0aee6ce5e280aff8c41805d20e44
+SHA-256 Extremizer.lean b8c79d04532473a3846c80f38012b87fbd8c7387b6e451d5a7fce27f59cb7b8c
+SHA-256 Grid.lean 009fa3fc2f303986108db0be744897234e477ad79d15567f59639684d13e449c
+SHA-256 RatioExact.lean 7eb6f35a3a128541c05ac692baecb6117640aac7942ccea51568179d0a6023b2
+SHA-256 Gap.lean c1f6a942b369cf40131709e9d9abda409021aa2ff6d9011326677fea7d17f294
+SHA-256 Classification.lean 80ab3436acf5a9106b50795fc154b02092c75a3f29c2f4e9cc8badbd5b45c3e1
+SHA-256 EvenClass.lean 8177d488f05915b4fd2f68896f3a36fa616ffbffcb6265e6896bf6ab03d8e935
+SHA-256 ClosedForm.lean fdfe9ede9bfd7a511d81e1083e28fdbf33d5878defa454bdb50ca4dead167e9f
+2026-12-17T20:14:42.446599+00:00 $ lean --version
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+ Exit code = 0
+2026-12-17T20:14:42.521808+00:00 $ lean --trust=0 -DwarningAsError=true -o IT_A2_Blind.olean IT_A2_Blind.lean
+SquareHeight.main_A {m n : Nat} (A : Mat m n) (hne : ∃ (x : Vec (Fin n)), ker A x ∧ NZ x) (h2 : 2 ≤ height (ker A)) :
+  IsHeight (sqKer A) (height (sqKer A)) ∧ height (sqKer A) ≤ height (ker A) / 2
+SquareHeight.main_B (H : Nat) (h2 : 2 ≤ H) :
+  ∃ (A : Mat (2 * H) (2 * H + 1)), Binary A ∧ height (ker A) = H ∧ height (sqKer A) = H / 2
+SquareHeight.theorem_A {m n H : Nat} (A : Mat m n) (ha : IsHeight (ker A) H) (h2 : 2 ≤ H) :
+  ∃ (d : Nat), IsHeight (sqKer A) d ∧ d ≤ H / 2
+SquareHeight.theorem_B (H : Nat) (h2 : 2 ≤ H) :
+  ∃ (A : Mat (2 * H) (2 * H + 1)), Binary A ∧ IsHeight (ker A) H ∧ IsHeight (sqKer A) (H / 2)
+SquareHeight.sharp_equality {m n H : Nat} {A : Mat m n} {u : Vec (Fin n)} {z : Fin n} (hg : Generated A u z)
+  (J : Nat → Fin n) (hu : ∀ (k : Nat), k ≤ H / 2 → u (J k) = ↑H - ↑k) (hA : IsHeight (ker A) H) (h2 : 2 ≤ H) :
+  IsHeight (sqKer A) (H / 2)
+SquareHeight.boundary_one {m n : Nat} (A : Mat m n) (ha : IsHeight (ker A) 1) : IsHeight (sqKer A) 1
+SquareHeight.detects_iff {m n H : Nat} (A : Mat m n) (ha : IsHeight (ker A) H) (d : Nat) : Detects A d ↔ d < H
+'SquareHeight.main_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.main_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.sharp_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.family_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.family_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.family_sq_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.boundary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.detects_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:46.506173+00:00 $ lean --trust=0 -DwarningAsError=true -o Spectrum.olean Spectrum.lean
+SquareHeight.Spectrum.spectrum (H K : Nat) (h2 : 2 ≤ H) :
+  (∃ (A : SquareHeight.Mat (2 * H) (2 * H + 1)),
+      SquareHeight.Binary A ∧
+        SquareHeight.IsHeight (SquareHeight.ker A) H ∧ SquareHeight.IsHeight (SquareHeight.sqKer A) K) ↔
+    1 ≤ K ∧ K ≤ H / 2
+'SquareHeight.Spectrum.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Spectrum.base_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Spectrum.square_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Spectrum.short_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:49.383294+00:00 $ lean --trust=0 -DwarningAsError=true -o Wedge.olean Wedge.lean
+SquareHeight.min_is_wedge {m n H d : Nat} {A : SquareHeight.Mat m n} {u : SquareHeight.Vec (Fin n)} {z p : Fin n}
+  (hu : SquareHeight.ker A u) (hg : SquareHeight.Generated A u z) (hz : u z = 1) (hp : u p = ↑H)
+  (bu : SquareHeight.Bdd u H) (h2 : 2 ≤ H) (hd : SquareHeight.IsHeight (SquareHeight.sqKer A) d) :
+  SquareHeight.IsHeight (SquareHeight.AlternatingRange u) d
+'SquareHeight.min_is_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:50.990383+00:00 $ lean --trust=0 -DwarningAsError=true -o Mixed.olean Mixed.lean
+SquareHeight.Mixed.mixed_main {m n p q : Nat} (A : SquareHeight.Mat m n) (B : SquareHeight.Mat p q)
+  (hneA : ∃ x, SquareHeight.ker A x ∧ SquareHeight.NZ x) (hneB : ∃ x, SquareHeight.ker B x ∧ SquareHeight.NZ x)
+  (hA : 2 ≤ SquareHeight.height (SquareHeight.ker A)) (hB : 2 ≤ SquareHeight.height (SquareHeight.ker B)) :
+  SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) (SquareHeight.height (SquareHeight.Mixed.mixKer A B)) ∧
+    SquareHeight.height (SquareHeight.Mixed.mixKer A B) ≤
+      min (min (SquareHeight.height (SquareHeight.ker A)) (SquareHeight.height (SquareHeight.ker B)))
+        (max (SquareHeight.height (SquareHeight.ker A)) (SquareHeight.height (SquareHeight.ker B)) / 2)
+SquareHeight.Mixed.mixed_boundary {m n p q H J : Nat} (A : SquareHeight.Mat m n) (B : SquareHeight.Mat p q)
+  (ha : SquareHeight.IsHeight (SquareHeight.ker A) H) (hb : SquareHeight.IsHeight (SquareHeight.ker B) J)
+  (h1 : H = 1 ∨ J = 1) : SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) 1
+SquareHeight.Mixed.full_rank_preserves {m n p q J : Nat} (A : SquareHeight.Mat m n) (B : SquareHeight.Mat p q)
+  (trivialA : ∀ (x : SquareHeight.Vec (Fin n)), SquareHeight.ker A x → ∀ (i : Fin n), x i = 0) (i0 : Fin n)
+  (hb : SquareHeight.IsHeight (SquareHeight.ker B) J) : SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) J
+SquareHeight.Mixed.equal_height_spectrum (H K : Nat) (hH : 2 ≤ H) :
+  (∃ A B,
+      SquareHeight.Binary A ∧
+        SquareHeight.Binary B ∧
+          SquareHeight.IsHeight (SquareHeight.ker A) H ∧
+            SquareHeight.IsHeight (SquareHeight.ker B) H ∧ SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) K) ↔
+    1 ≤ K ∧ K ≤ H / 2
+'SquareHeight.Mixed.mixed_half_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.mixed_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.mixed_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.full_rank_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.equal_height_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:52.461322+00:00 $ lean --trust=0 -DwarningAsError=true -o RatioTwo.olean RatioTwo.lean
+SquareHeight.Mixed.RatioTwo.ratio_two_improved {m n p q H : Nat} (A : SquareHeight.Mat m n) (B : SquareHeight.Mat p q)
+  (ha : SquareHeight.IsHeight (SquareHeight.ker A) H) (hb : SquareHeight.IsHeight (SquareHeight.ker B) (2 * H))
+  (hH : 2 ≤ H) (hr : H % 2 = 1 ∨ H % 3 = 0) : ∃ d, SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) d ∧ d ≤ H - 1
+'SquareHeight.Mixed.RatioTwo.rounded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.odd_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.third_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.ratio_two_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:55.680463+00:00 $ lean --trust=0 -DwarningAsError=true -o RatioLower.olean RatioLower.lean
+'SquareHeight.Mixed.RatioTwo.mixed_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.mixed_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.normalized_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.top_nonzero_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:57.291621+00:00 $ lean --trust=0 -DwarningAsError=true -o Extremizer.olean Extremizer.lean
+'SquareHeight.Mixed.RatioTwo.extremizer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.universal_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:14:58.858608+00:00 $ lean --trust=0 -DwarningAsError=true -o Grid.olean Grid.lean
+'SquareHeight.Mixed.RatioTwo.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:15:00.349315+00:00 $ lean --trust=0 -DwarningAsError=true -o RatioExact.olean RatioExact.lean
+'SquareHeight.Mixed.RatioTwo.residue_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.residue_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.residue_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.ratio_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.ratio_grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.ratio_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.ratio_two_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:15:04.809577+00:00 $ lean --trust=0 -DwarningAsError=true -o Gap.olean Gap.lean
+'SquareHeight.Mixed.RatioTwo.grid_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.extremizer_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.gap_at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.gap_two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:15:06.726765+00:00 $ lean --trust=0 -DwarningAsError=true -o Classification.olean Classification.lean
+'SquareHeight.Mixed.RatioTwo.int_grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.reduced_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.odd_adjacent_no_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:15:11.709665+00:00 $ lean --trust=0 -DwarningAsError=true -o EvenClass.olean EvenClass.lean
+'SquareHeight.Mixed.RatioTwo.even_strict_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.even_odd_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Exit code = 0
+2026-12-17T20:15:20.996256+00:00 $ lean --trust=0 -DwarningAsError=true -o ClosedForm.olean ClosedForm.lean
+'SquareHeight.Mixed.RatioTwo.odd_adjacent_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.odd_or_far_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.even_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.complete_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareHeight.Mixed.RatioTwo.exact_universal_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SquareHeight.Mixed.RatioTwo.evenGap : Nat → Nat → Prop :=
+fun H L => L % 2 = 1 ∧ 4 * H ≤ 5 * L ∨ L % 3 = 0 ∧ H = L
+def SquareHeight.Mixed.RatioTwo.optimalHeight : Nat → Nat → Nat :=
+fun H J =>
+  if H = 1 then 1
+  else
+    if J % 2 = 0 ∧ J ≤ 2 * H then SquareHeight.Mixed.RatioTwo.evenValue H (J / 2)
+    else SquareHeight.Mixed.RatioTwo.simpleUpper H J
+SquareHeight.Mixed.RatioTwo.exact_universal_maximum (H J : Nat) (hH : 1 ≤ H) (hHJ : H ≤ J) :
+  SquareHeight.Binary (SquareHeight.family H) ∧
+    SquareHeight.Binary (SquareHeight.family J) ∧
+      SquareHeight.IsHeight (SquareHeight.ker (SquareHeight.family H)) H ∧
+        SquareHeight.IsHeight (SquareHeight.ker (SquareHeight.family J)) J ∧
+          SquareHeight.IsHeight (SquareHeight.Mixed.mixKer (SquareHeight.family H) (SquareHeight.family J))
+              (SquareHeight.Mixed.RatioTwo.optimalHeight H J) ∧
+            ∀ (m n p q : Nat) (A : SquareHeight.Mat m n) (B : SquareHeight.Mat p q),
+              SquareHeight.IsHeight (SquareHeight.ker A) H →
+                SquareHeight.IsHeight (SquareHeight.ker B) J →
+                  ∃ d,
+                    SquareHeight.IsHeight (SquareHeight.Mixed.mixKer A B) d ∧
+                      d ≤ SquareHeight.Mixed.RatioTwo.optimalHeight H J
+ Exit code = 0
+2026-12-17T20:15:23.134531+00:00 $ leanchecker -v IT_A2_Blind Spectrum Wedge Mixed RatioTwo RatioLower Extremizer Grid RatioExact Gap Classification EvenClass ClosedForm
+replaying ClosedForm
+replaying EvenClass
+replaying Classification
+replaying Gap
+replaying RatioExact
+replaying Grid
+replaying Extremizer
+replaying RatioLower
+replaying RatioTwo
+replaying Mixed
+replaying Wedge
+replaying Spectrum
+replaying IT_A2_Blind
+ Exit code = 0
+2026-12-17T20:16:16.133388+00:00 PASS 53 audited declarations
