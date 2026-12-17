@@ -1,0 +1,42 @@
+[
+  {
+    "p": 13,
+    "degree": 1,
+    "minimum": 42,
+    "enumerated": 1,
+    "example_coeff_asc": [
+      0,
+      1
+    ]
+  },
+  {
+    "p": 17,
+    "degree": 5,
+    "minimum": 30,
+    "enumerated": 83521,
+    "example_coeff_asc": [
+      0,
+      3,
+      0,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "p": 19,
+    "degree": 7,
+    "minimum": 28,
+    "enumerated": 47045881,
+    "example_coeff_asc": [
+      0,
+      13,
+      0,
+      11,
+      0,
+      9,
+      0,
+      1
+    ]
+  }
+]

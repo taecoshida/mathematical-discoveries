@@ -1,0 +1,161 @@
+{
+  "M": 422378820864000,
+  "centers": 44,
+  "disjoint_pairs": 220,
+  "small": {
+    "2": {
+      "minimum": 11,
+      "lowest_margin": 1,
+      "K": 19,
+      "phi": 128,
+      "inverse": 35,
+      "D": [
+        8,
+        7,
+        8,
+        5,
+        7,
+        6,
+        7,
+        5,
+        8,
+        7,
+        8
+      ],
+      "delta": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    "3": {
+      "minimum": 6,
+      "lowest_margin": 1,
+      "K": 9,
+      "phi": 18,
+      "inverse": 5,
+      "D": [
+        4,
+        4,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "delta": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    "5": {
+      "minimum": 3,
+      "lowest_margin": 1,
+      "K": 7,
+      "phi": 500,
+      "inverse": 91,
+      "D": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "delta": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "7": {
+      "minimum": 2,
+      "lowest_margin": 1,
+      "K": 3,
+      "phi": 6,
+      "inverse": 5,
+      "D": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "delta": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "finite": [
+    [
+      13,
+      1,
+      1,
+      42
+    ],
+    [
+      17,
+      5,
+      83521,
+      30
+    ],
+    [
+      19,
+      7,
+      47045881,
+      28
+    ]
+  ],
+  "negative_controls": 8,
+  "finite_note": "Only exemplars and normalization counts. Lower bounds for 17 and 19 use Caley Table 4.2 and audited existing code. Enumeration not rerun."
+}

@@ -1,0 +1,13 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'ITB1.dyadicBudgetImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.triadicBudgetImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.localCert2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.localCert3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.localCert5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.localCert7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.omission_eq_prodDiff' depends on axioms: [propext, Quot.sound]
+'ITB1.modFourFilter' does not depend on any axioms
+'ITB1.elevenUnitInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.liftingExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.precisionTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITB1.primeProduct' does not depend on any axioms

@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact local minima for the size-eleven ideal Prouhet-Tarry-Escott constant},pdfsubject={Research note R9}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{Exact local minima for the size-eleven ideal Prouhet--Tarry--Escott constant}
+\author{Tae Coshida\\[-1pt]{\small Independent research project lead (PI)}\\[-1pt]{\small ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two multisets of eleven $p$-adic integers with equal power sums
+of orders one through ten, let $C\ne0$ be the difference of their
+monic root polynomials. The minimum of $v_p(C)$ at
+$p=2,3,5,7,11,13,17,19$ is respectively $11,6,3,2,1,1,1,1$.
+We prove the first two bounds by counting roots in residue classes
+and certify sharpness by Hensel lifting. For a nonzero integer $C$,
+the product of the eight indicated prime powers divides $C$ if and
+only if some monic polynomial $F$ of degree eleven with eleven distinct integer roots has the following property. The polynomial $F-C$
+has eleven distinct roots over each of the eight $p$-adic fields and
+over the reals, yet has no rational root.
+\end{abstract}
+\noindent\textbf{Keywords.} Prouhet--Tarry--Escott problem, $p$-adic valuation, Hensel lifting, local splitting, finite fields.
+
+\section{Introduction}
+For a multiset $A$ of cardinality eleven write
+$F_A(X)=\prod_{a\in A}(X-a)$. In characteristic zero Newton's identities
+identify equality of the first ten power sums with $F_A-F_B=C$
+constant. Repeated elements are allowed. No symmetry or primitivity is
+assumed. For integer solutions, the size-eleven divisor of Coppersmith,
+Mossinghoff, Scheinerman and VanderKam \cite[Table 1]{cmsv} has
+exponents $8,4$ at $2,3$. The other six exponents agree with ours.
+For related results see Caley \cite{caley}, Filaseta and Markovich
+\cite{fm} (sizes eight and nine), and Bera and Nair \cite{bn}
+(sizes ten and twelve, per the abstract).
+Niedbala Giraudin \cite[Theorems 9.7, 10.1]{ng} proves and attains
+the dyadic minimum eleven under symmetry. That example still applies
+here. We show that dropping symmetry cannot lower the minimum.
+Integer existence remains open \cite[Section 6, Question 3]{mossinghoff2026}.
+
+\begin{theorem}\label{main}
+Let $L_p$ be the minimum of $v_p(F_A-F_B)$ over eleven-element
+multisets $A,B$ in $\Z_p$ with $F_A-F_B$ a nonzero constant. Then
+\[
+\begin{array}{c|rrrrrrrr}
+p&2&3&5&7&11&13&17&19\\ \hline
+L_p&11&6&3&2&1&1&1&1
+\end{array}.
+\]
+In particular, for integer multisets satisfying the same hypotheses,
+\[
+  M=2^{11}3^6 5^3 7^2\cdot11\cdot13\cdot17\cdot19
+  =422378820864000
+\]
+divides $C$. This necessary divisor is $72$ times the corresponding
+divisor in \cite[Table 1]{cmsv}. We make no claim about a global gcd.
+\end{theorem}
+
+
+\section{Lower bounds from residue classes}
+Write $\nu=v_p(C)$ with $v_p(p)=1$. Depth zero denotes $\Z_p$, of
+occupancy eleven on each side. Count roots with multiplicity at every depth.
+
+\begin{lemma}\label{ball}
+Suppose a ball $x+p^d\Z_p$ has common positive occupancy $m$ in $A,B$,
+and its ancestors have equal occupancies. Let $e$ be the sum of the
+occupancies along the chain at depths $1,\ldots,d$. Then $e\le \nu
+=v_p(C)$. If $e<\nu$, all child occupancies match. If $e=\nu$, the two
+split monic reductions for roots inside the ball differ by a nonzero
+constant.
+\end{lemma}
+\begin{proof}
+Substitute $X=x+p^d S$. For $A$ the extracted exponent is
+$\sum_{a\in A}\min(d,v_p(x-a))$, where $v_p(0)=+\infty$.
+This counts precisely the stated chain, including the empty sum at depth zero. Each root inside contributes a factor $p^d$.
+Outside roots contribute $p^{v_p(x-a)}$. Counting these powers depth
+by depth gives the same exponent $e$ for $B$, so
+$p^e(fU-gW)=C$, with $f,g$ monic split of degree $m$, and $U,W$
+reducing to nonzero constants. Integrality gives $e\le\nu$.
+Reduction modulo $p$ and comparison
+of leading coefficients gives $\bar U=\bar W$. Therefore the
+reductions of $f,g$ agree if $e<\nu$ and differ by a nonzero constant
+if $e=\nu$. In the first case unique factorization matches all child counts.
+In the second case we call the node terminal.
+\end{proof}
+\begin{lemma}\label{degree}
+The size of a terminal node is $cp^t$ for $1\le c\le p-1$ and $t\ge0$.
+\end{lemma}
+\begin{proof}
+The split reductions have disjoint supports and equal derivatives.
+If the common derivative is nonzero, the product of the factors for
+all distinct roots of both polynomials, with multiplicities decreased
+by one, divides it. Since there are at most $p$ such roots, its degree
+is at least $2m-p$ and at most $m-1$. Hence $m\le p-1$. Otherwise
+both polynomials are $p$-th powers of split polynomials still differing
+by a nonzero constant. Iterate.
+\end{proof}
+For $p=3$, the root node of size eleven is not terminal. A first-level
+ball has occupancy $m\ge4$. If $m\ge6$, Lemma~\ref{ball} gives the
+required bound. Otherwise $m=4$ or $5$ is not terminal. If $\nu\le5$,
+every positive child must have size at most one, yet three children
+cannot account for $m\ge4$. Thus $\nu\ge6$. For $p=5,7$, eleven is
+again not a terminal size and the first-level bound
+$\lceil11/p\rceil$ gives $3,2$ respectively, in accord with earlier
+integer bounds \cite[Proposition 2.1]{cmsv}.
+
+\begin{lemma}\label{mod4}
+At $p=2$ no terminal node has size at least eight. A terminal node
+of size four requires odd occupancy of its immediate sibling.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{degree}, a terminal size $m\ge4$ is a power of two,
+so $m=4$ or $8$ here. Its depth is positive since eleven is not a power of two.
+The two split reductions have disjoint supports, so after interchanging
+labels if needed, all inside roots of $f$ are even and those of $g$
+odd. Modulo four,
+\[
+ f=S^m-aS^{m-1},\qquad
+ g=(S-1)^m-b(S-1)^{m-1},\qquad a,b\equiv0\pmod2 .
+\]
+Write $\ell$ for the parity of the common occupancy of the sibling.
+The sibling count agrees by subtraction from the parent count.
+For an outside root $z$ the slope-to-intercept ratio $2^d/(x-z)$
+modulo four is $2$ if the root lies in that sibling and zero otherwise.
+Consequently $U=u(1+2\ell S)$, $W=w(1+2\ell S)$ modulo four for odd
+units $u,w$. The identity in Lemma~\ref{ball} implies
+$uf-wg=c-2\ell cS$ for an odd $c$. The top three coefficients give, modulo four,
+\[
+  u=w,\qquad a=m+b,\qquad \binom m2+(m-1)b=0 .
+\]
+Thus $a=b=\binom m2\bmod 4$.
+For $m=8$ this gives $a=b=0$ modulo four. However, the coefficient
+of $S^{m/2}$ in $(S-1)^m$ is twice an odd integer, since
+$\binom{m}{m/2}=2\binom{m-1}{m/2-1}$ and every coefficient of
+$(1+X)^{m-1}$ is odd. This is a contradiction. For $m=4$ instead,
+$a=b=2$ modulo four and expansion gives $f-g=1+2S$. The coefficient of $S$ forces $\ell$ odd.
+\end{proof}
+\paragraph{The dyadic bound.} Assume now $p=2$ and $\nu\le10$. A first-level ball has size $m\ge6$,
+but is not terminal by Lemmas~\ref{degree}--\ref{mod4}. Its child sizes
+$a\ge b$ satisfy $a+b=m$, $a\ge m/2$, $m+a\le10$. These force
+$m=6$, $a=3$ or $4$. For $a=3$ the cumulative sum is nine and
+the node is not terminal. Its two children cannot contain three
+elements if each has size at most one. For $a=4$ the cumulative sum
+is ten, forcing terminality with sibling of even size two, contrary to
+Lemma~\ref{mod4}. Hence $\nu\ge11$.
+
+\section{The four larger primes}
+At $p=11$ assume $C$ a unit. At the root of the tree the derivative
+must vanish by the proof of Lemma~\ref{degree}, since $11>p-1$.
+The two reductions are therefore $p$-th powers of distinct linear factors.
+After translation, all entries are $p\alpha_i$ in $A$ and
+$b+p\beta_i$ in $B$, for a unit $b$. Set $s=\sum\alpha_i$, $t=\sum\beta_i$.
+Modulo $p^2$ the root polynomials are $X^p-psX^{p-1}$ and
+$(X-b)^p-pt(X-b)^{p-1}$. The first polynomial has zero coefficients at
+$X^{p-2}$ and $X^{p-3}$ modulo $p^2$. Divide the corresponding
+coefficients of the second by $p$ and reduce modulo $p$ to obtain
+\[
+  -b^2/2-tb=0,\qquad -b^3/3-tb^2=0.
+\] Substitution of $t=-b/2$
+yields $b^3/6=0$, a contradiction.
+
+For $p=13,17,19$ assume $C$ a unit. Let $h:\F_p\to\F_p$
+be the signed multiplicity difference, represented by the unique
+polynomial of degree at most $p-1$. Use $\ell_p(y)=\min(r,p-r)$ for the representative
+$0\le r<p$ of $y$. Then $\sum_x\ell_p(h(x))\le22$ by the triangle
+inequality for the original multiplicity counts. For $0\le k\le11$,
+\[
+ \sum_{x\in\F_p} x^k h(x)=-[X^{p-1-k}]h(X).
+\]
+Indeed $p-1+11<2(p-1)$ and the constant term sums to zero in
+$\F_p$. The left side vanishes for $0\le k\le10$ and equals $-11C$
+for $k=11$ by Newton's identities, with the convention $F_A-F_B=C$.
+Thus $\deg h=d=p-12$ exactly. This applies the multiplicity obstruction
+of Rees and Smyth directly to the reductions
+\cite[Lemma 2.1]{cmsv}.
+For $d=1,5,7$ one has $\gcd(d,p-1)=1$. Scaling the input makes $h$
+monic and translating eliminates the degree $d-1$ term, without
+changing the norm. The exhaustive finite calculation therefore ranges
+over all $x^d+\sum_{k=0}^{d-2}c_k x^k$. The exact results (empty sum
+when $d=1$) are
+\[
+\begin{array}{c|r|r}
+p & \mbox{number of forms} & \mbox{minimum norm}\\\hline
+13&1&42\\17&83521&30\\19&47045881&28
+\end{array}
+\]
+For $p=13$ the sum is $2(1+\cdots+6)=42$. For $17$ and $19$
+we use the published computation in \cite[Table 4.2]{caley},
+also reproduced in the accompanying records.
+Examples attaining the displayed minima are, respectively,
+\[
+x,\quad x^5+12x^3+3x,\quad
+x^7+9x^5+11x^3+13x.
+\]
+The examples certify attainment. The lower bounds rely on exhaustion. Each minimum exceeds $22$.
+For reproducibility, the finite calculation may be performed by the
+following procedure. For each tuple of $d-1$ coefficients in
+$\{0,\ldots,p-1\}$, sum $\min(y,p-y)$ over $x=0,\ldots,p-1$, where
+$y$ is the polynomial value modulo $p$. Retain the minimum sum.
+The accompanying C\# implementation uses exact integers and
+nonnegative partial sums to stop noncompetitive candidates.
+This establishes the local lower bounds at the four primes.
+
+
+\section{Witnesses for the eight minima}
+For each $p=2,3,5,7$ take $C=p^{L_p}$ and the corresponding row for $A$ below.
+\[
+\begin{array}{c|l}
+2&0,1,2,11,12,14,16,18,19,37,39\\
+3&0,7,13,21,34,35,37,48,54,77,107\\
+5&43,53,55,59,76,91,147,150,164,176,192\\
+7&28,38,54,57,76,113,116,129,139,175,177
+\end{array}
+\]
+For $P=F_A-C$, the rows below give centers $r$, values
+$w=v_p(P(r))$ and derivative valuations $d=v_p(P'(r))$.
+They can be checked by starting with $(V,T)=(1,0)$ and replacing
+$(V,T)$ by $((r-a)V,(r-a)T+V)$ for each $a$ in the indicated row.
+At the end $(P(r),P'(r))=(V-C,T)$.
+\[
+p=2:\quad\begin{array}{r|rrrrrrrrrrr}
+r & 1 & 7 & 27 & 35 & 37 & 60 & 254 & 330 & 456 & 474 & 792\\ w & 11 & 13 & 15 & 17 & 11 & 17 & 15 & 26 & 20 & 22 & 19\\ d & 5 & 6 & 7 & 7 & 5 & 7 & 7 & 9 & 9 & 9 & 9
+\end{array}
+\]
+\[
+p=3:\quad\begin{array}{r|rrrrrrrrrrr}
+r & 23 & 25 & 57 & 62 & 64 & 67 & 80 & 90 & 97 & 99 & 120\\ w & 5 & 12 & 9 & 7 & 8 & 7 & 8 & 9 & 9 & 11 & 9\\ d & 2 & 4 & 4 & 3 & 3 & 3 & 3 & 4 & 4 & 4 & 4
+\end{array}
+\]
+\[
+p=5:\quad\begin{array}{r|rrrrrrrrrrr}
+r & 0 & 3 & 5 & 9 & 14 & 17 & 18 & 22 & 96 & 236 & 386\\ w & 3 & 3 & 3 & 5 & 3 & 3 & 3 & 3 & 5 & 7 & 8\\ d & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 2 & 3 & 3
+\end{array}
+\]
+\[
+p=7:\quad\begin{array}{r|rrrrrrrrrrr}
+r & 0 & 1 & 2 & 4 & 5 & 6 & 7 & 13 & 22 & 24 & 45\\ w & 3 & 3 & 1 & 1 & 2 & 3 & 3 & 3 & 4 & 3 & 3\\ d & 1 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1
+\end{array}
+\]
+
+
+In each column $w>2d$. Within each table,
+$v_p(r_i-r_j)\le\min(d_i,d_j)$ for $i\ne j$. For clarity, substitute
+$X=r+p^{d+1}Y$ into $P$ and divide by $p^{2d+1}$. The resulting
+integral polynomial is linear modulo $p$ with unit slope $P'(r)/p^d$,
+since terms of order at least two contain $p^{2d+2}$ before division.
+Simple-root Hensel lifting gives a root in $r+p^{d+1}\Z_p$.
+The eleven balls are disjoint, proving complete splitting with simple roots.
+
+At $p=11,13,17,19$, take $A=\{0,\ldots,10\}$ and $C=p$.
+The eleven roots modulo $p$ are distinct, so all lift.
+This proves Theorem~\ref{main}.
+
+\section{Prescribing the constant}
+\begin{lemma}[A separated-root lifting bound]\label{separated}
+Let $a_0,\ldots,a_{10}$ be distinct integers, and fix a prime $p$.
+Put $D_i=\sum_{j\ne i}v_p(a_i-a_j)$ and
+$\delta_i=\max_{j\ne i}v_p(a_i-a_j)$. If
+$e=v_p(C)>D_i+\delta_i$ for every $i$, then $F_A-C$ has eleven
+distinct roots in $\Z_p$.
+\end{lemma}
+\begin{proof}
+Set $k_i=e-D_i>\delta_i$. Write
+$a_i-a_j=p^{d_{ij}}u_{ij}$ with $u_{ij}$ a unit and
+$d_{ij}=v_p(a_i-a_j)$. The change of variable
+$X=a_i+p^{k_i}Y$ gives the polynomial identity
+\[
+ \frac{F_A(a_i+p^{k_i}Y)-C}{p^e}
+ =Y\prod_{j\ne i}(u_{ij}+p^{k_i-d_{ij}}Y)-C/p^e .
+\]
+All coefficients are integral and its reduction modulo $p$ is
+linear with nonzero slope $\prod_{j\ne i}\bar u_{ij}$.
+Simple-root Hensel lifting gives a root in
+$a_i+p^{k_i}\Z_p$. These eleven balls are pairwise disjoint since
+$k_i,k_j>v_p(a_i-a_j)$, proving the claim.
+\end{proof}
+
+
+\begin{corollary}[Exact simultaneous local criterion]\label{prescribed}
+For a nonzero integer $C$, the following conditions are equivalent.
+\begin{enumerate}
+\item $M\mid C$.
+\item There exists a set $A$ of eleven distinct integers such that
+$F_A-C$ splits completely into distinct linear factors over $\mathbb R$
+and over $\Z_p$ for each $p=2,3,5,7,11,13,17,19$, and has no rational root.
+\end{enumerate}
+In the construction, one may require splitting at any additional
+finite set of primes greater than nineteen dividing $C$. Allowing repetitions in $A$ leaves the
+equivalence unchanged, since the necessity argument permits them.
+\end{corollary}
+\begin{proof}
+Necessity is Theorem~\ref{main}, applied at each indicated prime.
+For sufficiency, first consider $p=2,3,5,7$ and write $e=v_p(C)$.
+When $e=L_p$, choose the standalone polynomial $P_0=F_{A_0}-p^e$
+and its certified centers $r$. Fix $K>\max(e,2v_p(P'_0(r)))$
+across the centers. The respective choices $K=19,9,7,3$ suffice.
+The group order $(p-1)p^{K-e-1}$ is prime to eleven.
+Since $C/p^e$ is a unit and
+$\gcd(11,\varphi(p^{K-e}))=1$, raising to the eleventh power
+permutes the unit group, even when it is noncyclic. Indeed one may take
+an inverse exponent modulo the group order. Choose $u\in\Z$ with
+$p\nmid u$ satisfying
+$u^{11}p^e\equiv C\pmod{p^K}$. Index the witness in its displayed order. Impose the entrywise congruences
+$A\equiv uA_0\pmod{p^K}$. The shifted polynomial evaluated at $ur$
+satisfies the same strong Hensel inequalities, since modulo $p^K$
+its value is $u^{11}P_0(r)$ and its derivative is
+$u^{10}P'_0(r)$. In particular, if $d=v_p(P'_0(r))$, the
+derivative valuation stays $d$ and the value remains divisible by
+$p^{2d+1}$. Its exact valuation need not be preserved. Disjointness persists as multiplication by a unit
+preserves valuations of center differences.
+
+For $p=2,3,5,7$ with $e>L_p$, put
+$\delta=\max_{1\le j\le10}v_p(j)$ and impose
+$a_i\equiv i\pmod{p^{\delta+1}}$ for $i=0,\ldots,10$.
+Then $v_p(a_i-a_j)=v_p(i-j)$, so
+$D_i=v_p(i!(10-i)!)\le v_p(10!)$ and $\delta_i\le\delta$.
+For these four primes the quantities $v_p(10!)+\delta$ are
+$8+3,4+2,2+1,1+1$, respectively. They equal $L_p$, so $e>D_i+\delta_i$ and
+Lemma~\ref{separated} applies. For each remaining prime in the
+statement, impose $a_i\equiv i\pmod p$. The eleven distinct residue
+roots are simple because $p\mid C$ and $p\ge11$, and therefore lift.
+
+Use the Chinese remainder theorem independently on every entry to
+satisfy the finitely many local congruences. Add multiples of the
+common modulus to arrange increasing entries with all adjacent gaps
+greater than $D$, where $D>2$ and $(D-1)^{10}>|C|$.
+This step preserves every local congruence. At either endpoint
+$a_i\pm1$, the ten other factors have absolute values greater than $D-1$
+and keep their signs. Thus $F_A(a_i-1)$ and $F_A(a_i+1)$ have opposite signs and both
+absolute values greater than $|C|$. Subtracting $C$ preserves signs.
+Hence the eleven disjoint open intervals $(a_i-1,a_i+1)$ contain
+all eleven real roots. Degree eleven forces each root to be simple. The only integer candidates are the $a_i$,
+none of which is a root. Monicity excludes rational roots.
+\end{proof}
+In particular $C=M$ realizes all eight minima simultaneously on one
+integer polynomial, with a second multiset that may differ between
+completions. This gives no splitting requirement at unspecified
+primes and no integer ideal pair. Finding a common integer multiset
+$B$ would require $F_A-C$ to split over $\mathbb Q$, whereas the
+constructed polynomial has no rational root. Irreducibility is not claimed.
+
+
+\clearpage
+\section{Evidence and scope}
+The finite-field enumeration enters only through the lower bounds at $17$ and
+$19$. The witness tables and the proof of Corollary~\ref{prescribed}
+do not require a search over constants. The supplementary Lean files verify the counting contradictions,
+the residue constraints and the arithmetic certificates. A further
+formal development proves a strong Hensel step and constructs
+eleven distinct compatible integer residue towers for each of the
+eight witnesses, satisfying the polynomial equation at every
+precision. It checks the unit-power congruences for every signed
+unit at the four minimum-exponent cases, the polynomial scaling
+identities, two-modulus CRT construction and integer-root exclusion
+under a stronger gap bound. The bridge to the standard $p$-adic
+integer type, the general lower bounds, and the full simultaneous
+construction remain to be formalized.
+
+\paragraph{Research contributions and AI assistance.}
+Tae Coshida is the independent project lead (PI), setting research
+direction and objectives, commissioning verification, coordinating the
+research record and making dissemination decisions. OpenAI ChatGPT
+research tools carried out most mathematical discovery, proof development,
+formalization, computation, literature review and drafting, including a targeted
+nonblind AI mathematical audit. The extent of Coshida's personal proof review has not been confirmed;
+no independent human proof verification is claimed. The initial $2$-adic and
+$3$-adic witnesses and a separate derivation of the two bounds were supplied
+in a user-reported Claude Fable 5.2 Max blind report. Its protocol has not
+been independently authenticated. Neither the AI audit nor the scoped Lean
+results constitute human peer review.
+
+No priority claim is made for the previously known symmetric dyadic
+case or the six other lower bounds. The unrestricted dyadic and
+triadic sharp bounds and exact simultaneous local criterion are
+candidate contributions. The literature search is not exhaustive.
+The full original texts of Kleiman and Rees--Smyth (cited via
+\cite{cmsv}) and Bera--Nair remain unavailable in this review.
+The companion evidence package is prepared for separate distribution. Its proofs and executable certificates are not a complete Lean formalization of the two main claims. \paragraph{License.}
+The original manuscript is made available under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license}
+to the extent that applicable rights are held by the contributor.
+Third-party works are not relicensed.
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{cmsv} D. Coppersmith, M. J. Mossinghoff, D. Scheinerman and
+J. M. VanderKam, Ideal solutions in the Prouhet--Tarry--Escott problem,
+\emph{Math. Comp.} \textbf{93} (2024), 2473--2501. \href{https://doi.org/10.1090/mcom/3917}{doi:10.1090/mcom/3917}. Public preprint arXiv:2304.11254.
+\bibitem{caley} T. Caley, The Prouhet--Tarry--Escott problem,
+Ph.D. thesis, University of Waterloo, 2012, Table 4.2.
+\bibitem{fm} M. Filaseta and M. Markovich, Newton polygons and
+the Prouhet--Tarry--Escott problem, \emph{J. Number Theory} \textbf{174} (2017), 384--400,
+\href{https://doi.org/10.1016/j.jnt.2016.10.009}{doi:10.1016/j.jnt.2016.10.009}.
+\bibitem{bn} R. Bera and S. G. Nair, Newton polygons and the constant associated with the Prouhet--Tarry--Escott problem, \emph{Acta Arith.} \textbf{213} (2024), 75--95,
+\href{https://doi.org/10.4064/aa230810-29-12}{doi:10.4064/aa230810-29-12}
+(abstract consulted).
+\bibitem{ng} D. Niedbala Giraudin, The 2-adic valuation of the constant for symmetric ideal Prouhet--Tarry--Escott solutions, preprint (November 2026),
+\url{https://hexagonmath.org/2611.00057v1} (unrefereed).
+\bibitem{mossinghoff2026} M. J. Mossinghoff, Ideal solutions in the Prouhet--Tarry--Escott problem over the Eisenstein integers, arXiv:2612.08505v1 (5 December 2026), Section 6.
+\end{thebibliography}
+\end{document}
