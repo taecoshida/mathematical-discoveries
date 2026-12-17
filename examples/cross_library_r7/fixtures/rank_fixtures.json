@@ -1,0 +1,52 @@
+[
+  {
+    "q": 2,
+    "m": 3,
+    "n": 3,
+    "input_count": 512,
+    "decision_count": 1536,
+    "rank_distribution": {
+      "0": 1,
+      "1": 49,
+      "2": 294,
+      "3": 168
+    },
+    "max_query_counts": [
+      9,
+      8,
+      6
+    ]
+  },
+  {
+    "q": 3,
+    "m": 2,
+    "n": 3,
+    "input_count": 729,
+    "decision_count": 1458,
+    "rank_distribution": {
+      "0": 1,
+      "1": 104,
+      "2": 624
+    },
+    "max_query_counts": [
+      6,
+      5
+    ]
+  },
+  {
+    "q": 4,
+    "m": 2,
+    "n": 2,
+    "input_count": 256,
+    "decision_count": 512,
+    "rank_distribution": {
+      "0": 1,
+      "1": 75,
+      "2": 180
+    },
+    "max_query_counts": [
+      4,
+      3
+    ]
+  }
+]

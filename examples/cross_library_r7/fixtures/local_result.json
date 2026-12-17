@@ -1,0 +1,206 @@
+{
+  "graph": {
+    "unit": 64,
+    "weighted": 6,
+    "thresholds": [
+      4,
+      13,
+      7,
+      7,
+      10,
+      1
+    ]
+  },
+  "rank": [
+    {
+      "q": 2,
+      "m": 3,
+      "n": 3,
+      "input_count": 512,
+      "decision_count": 1536,
+      "rank_distribution": {
+        "0": 1,
+        "1": 49,
+        "2": 294,
+        "3": 168
+      },
+      "max_query_counts": [
+        9,
+        8,
+        6
+      ]
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "n": 3,
+      "input_count": 729,
+      "decision_count": 1458,
+      "rank_distribution": {
+        "0": 1,
+        "1": 104,
+        "2": 624
+      },
+      "max_query_counts": [
+        6,
+        5
+      ]
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "n": 2,
+      "input_count": 256,
+      "decision_count": 512,
+      "rank_distribution": {
+        "0": 1,
+        "1": 75,
+        "2": 180
+      },
+      "max_query_counts": [
+        4,
+        3
+      ]
+    }
+  ],
+  "cyclic": [
+    {
+      "name": "cyclic_8_12_b1",
+      "base_n": 8,
+      "pair_count": 12,
+      "dilation": 1,
+      "probe_count": 21,
+      "distinct_support_count": 7,
+      "optimum": 2,
+      "glpk_witness_lags": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "solution_ids": [
+        2,
+        9
+      ]
+    },
+    {
+      "name": "cyclic_8_12_b2",
+      "base_n": 8,
+      "pair_count": 12,
+      "dilation": 2,
+      "probe_count": 105,
+      "distinct_support_count": 20,
+      "optimum": 2,
+      "glpk_witness_lags": [
+        [
+          2,
+          5
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "solution_ids": [
+        17,
+        91
+      ]
+    },
+    {
+      "name": "cyclic_8_12_b3",
+      "base_n": 8,
+      "pair_count": 12,
+      "dilation": 3,
+      "probe_count": 253,
+      "distinct_support_count": 30,
+      "optimum": 1,
+      "glpk_witness_lags": [
+        [
+          1,
+          9
+        ]
+      ],
+      "solution_ids": [
+        8
+      ]
+    },
+    {
+      "name": "cyclic_10_16_b1",
+      "base_n": 10,
+      "pair_count": 16,
+      "dilation": 1,
+      "probe_count": 36,
+      "distinct_support_count": 11,
+      "optimum": 3,
+      "glpk_witness_lags": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "solution_ids": [
+        6,
+        29,
+        36
+      ]
+    },
+    {
+      "name": "cyclic_10_16_b2",
+      "base_n": 10,
+      "pair_count": 16,
+      "dilation": 2,
+      "probe_count": 171,
+      "distinct_support_count": 50,
+      "optimum": 2,
+      "glpk_witness_lags": [
+        [
+          3,
+          15
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "solution_ids": [
+        47,
+        138
+      ]
+    },
+    {
+      "name": "cyclic_10_16_b3",
+      "base_n": 10,
+      "pair_count": 16,
+      "dilation": 3,
+      "probe_count": 406,
+      "distinct_support_count": 90,
+      "optimum": 2,
+      "glpk_witness_lags": [
+        [
+          2,
+          14
+        ],
+        [
+          15,
+          21
+        ]
+      ],
+      "solution_ids": [
+        40,
+        307
+      ]
+    }
+  ]
+}
