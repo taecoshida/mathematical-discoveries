@@ -1,0 +1,35 @@
+name: Optional mathlib dependency smoke test
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'results/**/lakefile.toml'
+      - '.github/workflows/mathlib-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  mathlib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - results/2026-12-17-integer-distance-graphs
+          - results/2026-12-17-integer-distance-graphs/weighted
+          - results/2026-12-18-it-a2-kronecker-height
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ matrix.project }}
+          build: false
+      - name: Resolve mathlib and check import
+        run: |
+          lake update
+          lake exe cache get
+          printf 'import Mathlib\nexample (n : Nat) : n = n := rfl\n' > MathlibSmoke.lean
+          lake env lean MathlibSmoke.lean
