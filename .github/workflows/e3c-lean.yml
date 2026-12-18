@@ -19,7 +19,14 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Resolve mathlib dependencies
         run: |
-          "$HOME/.elan/bin/lake" update
+          for attempt in 1 2 3; do
+            if "$HOME/.elan/bin/lake" update; then
+              exit 0
+            fi
+            echo "lake update attempt $attempt failed; retrying after a short delay"
+            sleep 20
+          done
+          exit 1
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
