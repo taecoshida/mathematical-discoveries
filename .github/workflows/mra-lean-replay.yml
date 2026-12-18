@@ -1,0 +1,61 @@
+name: MRA A2 B1 Lean replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mra-lean-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay all A2 and B1 Lean source files
+        shell: bash
+        run: |
+          set -uo pipefail
+          lean --version
+          dir="results/2026-12-18-it-a2-kronecker-height/lean"
+          export LEAN_PATH="$PWD/$dir"
+          failed=0
+          printf 'file,status,elapsed_seconds\n' > "$RUNNER_TEMP/lean-replay.csv"
+          cd "$dir"
+          for f in IT_A2_Blind Spectrum Mixed RatioTwo RatioLower Extremizer Grid RatioExact Gap Classification EvenClass ClosedForm PaperAudit Wedge; do
+            echo "::group::A2 $f"
+            start=$SECONDS
+            lean -j 1 -T 400000 -o "$f.olean" "$f.lean"
+            status=$?
+            elapsed=$((SECONDS-start))
+            printf '%s,%s,%s\n' "A2/$f" "$status" "$elapsed" >> "$RUNNER_TEMP/lean-replay.csv"
+            echo "A2/$f exit=$status elapsed_seconds=$elapsed"
+            if [ "$status" -ne 0 ]; then failed=1; fi
+            echo "::endgroup::"
+          done
+          cd "$GITHUB_WORKSPACE"
+          for f in IT_B1_Local_Audit_R6 IT_B1_Hensel_Bridge_R7; do
+            echo "::group::B1 $f"
+            start=$SECONDS
+            lean -j 1 -T 400000 "results/2026-12-18-it-b1-pte-local-minima/lean/$f.lean"
+            status=$?
+            elapsed=$((SECONDS-start))
+            printf '%s,%s,%s\n' "B1/$f" "$status" "$elapsed" >> "$RUNNER_TEMP/lean-replay.csv"
+            echo "B1/$f exit=$status elapsed_seconds=$elapsed"
+            if [ "$status" -ne 0 ]; then failed=1; fi
+            echo "::endgroup::"
+          done
+          cat "$RUNNER_TEMP/lean-replay.csv" >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - name: Upload replay metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mra-lean-replay-metrics
+          path: ${{ runner.temp }}/lean-replay.csv
+          if-no-files-found: warn
