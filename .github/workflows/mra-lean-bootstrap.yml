@@ -1,0 +1,30 @@
+name: MRA Lean environment bootstrap
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean and compile smoke theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cat > /tmp/MRASmoke.lean <<'LEAN'
+          theorem mra_smoke (n : Nat) : n = n := rfl
+          LEAN
+          /usr/bin/time -p lean /tmp/MRASmoke.lean
+      - name: List available Lean sources (no automatic publication)
+        shell: bash
+        run: |
+          find results -type f -name '*.lean' -print | sort || true
