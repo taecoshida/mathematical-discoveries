@@ -1,0 +1,20 @@
+name: E3C Lean/mathlib
+on:
+  push:
+    branches: [research/e3c-lean-formalization]
+  pull_request:
+    paths:
+      - 'formalization/E3C/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - '.github/workflows/e3c-lean.yml'
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Check E3C Lean file
+        run: lake env lean formalization/E3C/CharacteristicTwo.lean
