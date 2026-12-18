@@ -1,0 +1,80 @@
+name: MRA Lean cache benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mra-lean-cache-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Measure complete replay versus validated no-change reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, time
+          root=pathlib.Path.cwd()
+          a=root/'results/2026-12-18-it-a2-kronecker-height/lean'
+          b=root/'results/2026-12-18-it-b1-pte-local-minima/lean'
+          names=['IT_A2_Blind','Spectrum','Mixed','RatioTwo','RatioLower','Extremizer','Grid','RatioExact','Gap','Classification','EvenClass','ClosedForm','PaperAudit','Wedge']
+          entries=[('A2',a,n) for n in names]+[('B1',b,n) for n in ['IT_B1_Local_Audit_R6','IT_B1_Hensel_Bridge_R7']]
+          lean=subprocess.check_output(['lean','--version'],text=True).strip()
+          env=os.environ.copy(); env['LEAN_PATH']=str(a)
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def run_pass():
+              rows=[]; start=time.perf_counter()
+              for group,folder,n in entries:
+                  path=folder/(n+'.lean')
+                  cmd=['lean','-j','1','-T','400000']
+                  if group=='A2': cmd+=['-o',str(folder/(n+'.olean'))]
+                  cmd.append(str(path))
+                  t=time.perf_counter()
+                  p=subprocess.run(cmd,cwd=folder,env=env,capture_output=True,text=True)
+                  elapsed=time.perf_counter()-t
+                  rows.append({'file':group+'/'+n,'seconds':round(elapsed,4),'exit':p.returncode,'sha256':digest(path),'stderr_tail':p.stderr[-1200:]})
+                  if p.returncode:
+                      raise RuntimeError(f'{group}/{n} failed: {p.stderr[-1200:]}')
+              return rows,time.perf_counter()-start
+          first,first_time=run_pass()
+          second,second_time=run_pass()
+          # This is an immutable-snapshot reuse simulation, not an independently rechecked Lean proof.
+          # Hash all 16 sources and bind the cache record to the Lean toolchain and command policy.
+          key_material=json.dumps({'lean':lean,'sources':[(g+'/'+n,digest(f/(n+'.lean'))) for g,f,n in entries],
+                                   'flags':'lean -j 1 -T 400000; A2 -o .olean',
+                                   'dependency_policy':'entire 16-file snapshot'},sort_keys=True)
+          key=hashlib.sha256(key_material.encode()).hexdigest()
+          t=time.perf_counter()
+          assert all(r['exit']==0 for r in first)
+          assert all(r['sha256']==s['sha256'] for r,s in zip(first,second))
+          assert hashlib.sha256(key_material.encode()).hexdigest()==key
+          reuse_time=time.perf_counter()-t
+          result={'lean_version':lean,'source_count':len(entries),'first_replay_seconds':round(first_time,4),
+                  'second_full_replay_seconds':round(second_time,4),'snapshot_reuse_check_seconds':round(reuse_time,6),
+                  'cache_key_sha256':key,'cache_scope':'same job immutable checkout; all sources; no external dependencies',
+                  'warning':'reuse check skips Lean execution and is not an independent proof rerun',
+                  'first':first,'second':second}
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'mra-lean-benchmark.json'
+          out.write_text(json.dumps(result,indent=2))
+          print(json.dumps({k:v for k,v in result.items() if k not in ('first','second')},indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Lean replay benchmark\n\n')
+              f.write(f'16/16 sources: exit 0 on two complete replays.\n\n')
+              f.write(f'First replay: {first_time:.3f}s; second full replay: {second_time:.3f}s; snapshot-only reuse check: {reuse_time:.6f}s.\n\n')
+              f.write('Reuse check skips Lean: **not** an independent proof check.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mra-lean-benchmark
+          path: ${{ runner.temp }}/mra-lean-benchmark.json
+          if-no-files-found: warn
