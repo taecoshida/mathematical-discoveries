@@ -8,6 +8,9 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - '.github/workflows/e3c-lean.yml'
+concurrency:
+  group: e3c-lean-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lean:
     runs-on: ubuntu-latest
