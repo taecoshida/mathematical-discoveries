@@ -1,5 +1,5 @@
 import Mathlib
-import E3C.RecurrenceUniqueness
+
 
 /-!
 # E3C Phase A: constructive existence for the coefficient recurrence
@@ -9,7 +9,15 @@ the proposed quadratic equation. It does not yet identify its support with
 the explicit powers-of-two parity families.
 -/
 
-namespace E3CPhaseA
+namespace E3CPhaseAExistence
+
+def forcing (n : Nat) : ZMod 2 :=
+  if n = 0 || n = 1 || n = 2 || n = 4 || n = 7 then 1 else 0
+
+def recurrence (a : Nat → ZMod 2) : Prop :=
+  a 0 = 1 ∧ a 1 = 0 ∧ a 2 = 0 ∧
+  ∀ n, a (n + 3) = a (n + 2) + a (n + 1) +
+    (if n % 2 = 0 then a (n / 2) else 0) + forcing (n + 3)
 
 def solution (n : Nat) : ZMod 2 :=
   if h : n < 3 then
@@ -45,8 +53,5 @@ theorem solution_step (n : Nat) :
 theorem solution_satisfies : recurrence solution := by
   exact ⟨solution_zero, solution_one, solution_two, solution_step⟩
 
-theorem solution_is_unique (a : Nat → ZMod 2) (ha : recurrence a) :
-    a = solution :=
-  recurrence_unique a solution ha solution_satisfies
 
-end E3CPhaseA
+end E3CPhaseAExistence
