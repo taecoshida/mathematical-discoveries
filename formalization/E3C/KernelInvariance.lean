@@ -20,7 +20,11 @@ theorem first_kernel_invariance {K : Type*} [Field K] [CharP K 2]
     stepS x ((x + 1) / y) = stepS x y := by
   unfold stepS
   field_simp
-  ring_nf
-  simp [CharP.cast_eq_zero_iff]
+  have htwo : (2 : K) = 0 := by
+    exact CharP.cast_eq_zero_iff.mpr (by decide)
+  have hthree : (3 : K) = 1 := by
+    linear_combination htwo
+  simp only [hthree, htwo]
+  ring
 
 end E3C
