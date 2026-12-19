@@ -54,4 +54,33 @@ theorem solution_satisfies : recurrence solution := by
   exact ⟨solution_zero, solution_one, solution_two, solution_step⟩
 
 
+/-- Any sequence obeying the recurrence equals the constructed solution. -/
+theorem solution_unique (a : Nat → ZMod 2) (ha : recurrence a) :
+    a = solution := by
+  funext m
+  have h : ∀ m : Nat, a m = solution m := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | ind m ih =>
+      rcases ha with ⟨ha0, ha1, ha2, har⟩
+      rcases solution_satisfies with ⟨hs0, hs1, hs2, hsr⟩
+      by_cases hm : m < 3
+      · interval_cases m <;> simp_all
+      · obtain ⟨n, rfl⟩ : ∃ n : Nat, m = n + 3 := by
+          refine ⟨m - 3, ?_⟩
+          omega
+        rw [har n, hsr n, ih (n + 2) (by omega),
+          ih (n + 1) (by omega)]
+        split
+        · rw [ih (n / 2) (by omega)]
+        · rfl
+  exact h m
+
+/-- Existence and uniqueness in one Lean theorem, with no external assumptions. -/
+theorem recurrence_existsUnique : ∃! a : Nat → ZMod 2, recurrence a := by
+  refine ⟨solution, solution_satisfies, ?_⟩
+  intro a ha
+  exact (solution_unique a ha).symm
+
+
 end E3CPhaseAExistence
