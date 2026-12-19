@@ -24,7 +24,8 @@ theorem first_kernel_invariance {K : Type*} [Field K] [CharP K 2]
     exact CharP.cast_eq_zero_iff.mpr (by decide)
   have hthree : (3 : K) = 1 := by
     linear_combination htwo
-  simp only [hthree, htwo]
+  ring_nf
+  simp only [hthree, htwo, zero_mul, mul_zero, add_zero]
   ring
 
 end E3C
