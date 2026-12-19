@@ -21,7 +21,7 @@ theorem first_kernel_invariance {K : Type*} [Field K] [CharP K 2]
   unfold stepS
   field_simp
   have htwo : (2 : K) = 0 := by
-    exact CharP.cast_eq_zero_iff.mpr (by decide)
+    exact CharP.cast_eq_zero K 2
   have hthree : (3 : K) = 1 := by
     linear_combination htwo
   ring_nf
