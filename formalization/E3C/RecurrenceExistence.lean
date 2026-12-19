@@ -80,7 +80,7 @@ theorem solution_unique (a : Nat → ZMod 2) (ha : recurrence a) :
 theorem recurrence_existsUnique : ∃! a : Nat → ZMod 2, recurrence a := by
   refine ⟨solution, solution_satisfies, ?_⟩
   intro a ha
-  exact (solution_unique a ha).symm
+  exact solution_unique a ha
 
 
 end E3CPhaseAExistence
