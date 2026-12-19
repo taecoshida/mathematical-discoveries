@@ -31,4 +31,6 @@ jobs:
         with:
           use-mathlib-cache: true
       - name: Check E3C Lean file
-        run: lake env lean formalization/E3C/CharacteristicTwo.lean
+        run: |
+          lake env lean formalization/E3C/CharacteristicTwo.lean
+          lake env lean formalization/E3C/Involutions.lean
