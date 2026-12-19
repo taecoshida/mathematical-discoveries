@@ -1,11 +1,10 @@
 import Mathlib
 
 /-!
-# E3C: rational-function coefficient field setup
+# E3C: two-coordinate rational-function setup
 
-We represent the two independent coordinates using a rational-function
-field in X with coefficients rational in Y. This is a preparatory
-definition only; the kernel-group automorphisms are not yet constructed.
+The coefficient variable is Y; the outer rational-function variable is X.
+These are coordinate expressions in F₂(Y)(X), not yet field automorphisms.
 -/
 
 namespace E3C
@@ -14,7 +13,15 @@ abbrev F₂ := ZMod 2
 abbrev RatY := RatFunc F₂
 abbrev RatXY := RatFunc RatY
 
--- Characteristic two persists through rational-function extensions.
+noncomputable def coordY : RatXY := RatFunc.C (RatFunc.X : RatY)
+noncomputable def coordX : RatXY := RatFunc.X
+
+noncomputable def firstImageY : RatXY :=
+  (coordX + 1) / coordY
+
+noncomputable def secondImageX : RatXY :=
+  (coordY ^ 2 + coordY + 1) / coordX
+
 example : (1 : F₂) + 1 = 0 := by
   decide
 
