@@ -30,7 +30,7 @@ theorem recurrence_unique (a b : Nat → ZMod 2)
   have h : ∀ m : Nat, a m = b m := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       rcases ha with ⟨ha0, ha1, ha2, har⟩
       rcases hb with ⟨hb0, hb1, hb2, hbr⟩
       by_cases hm : m < 3
