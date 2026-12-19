@@ -58,13 +58,12 @@ def stepLaurent {K : Type*} [Field K] (p : K × K) : K :=
     p.2 + (p.1 / p.2)
 
 
-/-! First kernel-generator invariance in characteristic two. -/
-
-theorem stepLaurent_first_invariant
-    (x y : ZMod 2) (hx : x ≠ 0) (hy : y ≠ 0)
-    (hxy : x + 1 ≠ 0) :
-    stepLaurent (firstStep (x, y)) = stepLaurent (x, y) := by
-  fin_cases x <;> fin_cases y <;> decide
+/-!
+The first-generator invariance is a pending goal. It must be stated over
+the *rational-function field*, not merely at F₂-valued points: in F₂,
+x ≠ 0 forces x = 1 and hence x + 1 = 0, making the proposed
+nonvanishing assumptions inconsistent.
+-/
 
 
 end E3C
