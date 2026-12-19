@@ -25,4 +25,28 @@ theorem second_involution_x {K : Type*} [Field K] (x y : K)
     (y ^ 2 + y + 1) / ((y ^ 2 + y + 1) / x) = x := by
   exact invert_fraction (y ^ 2 + y + 1) x hpoly hx
 
+/-! Coordinate-pair maps. These are rational maps on pairs of field elements;
+    the proofs require nonvanishing hypotheses and are not yet field automorphisms. -/
+
+def firstStep {K : Type*} [Field K] (p : K × K) : K × K :=
+  (p.1, (p.1 + 1) / p.2)
+
+def secondStep {K : Type*} [Field K] (p : K × K) : K × K :=
+  ((p.2 ^ 2 + p.2 + 1) / p.1, p.2)
+
+theorem firstStep_twice {K : Type*} [Field K] (x y : K)
+    (hx : x + 1 ≠ 0) (hy : y ≠ 0) :
+    firstStep (firstStep (x, y)) = (x, y) := by
+  apply Prod.ext
+  · rfl
+  · exact first_involution_y x y hx hy
+
+theorem secondStep_twice {K : Type*} [Field K] (x y : K)
+    (hp : y ^ 2 + y + 1 ≠ 0) (hx : x ≠ 0) :
+    secondStep (secondStep (x, y)) = (x, y) := by
+  apply Prod.ext
+  · exact second_involution_x x y hp hx
+  · rfl
+
+
 end E3C
