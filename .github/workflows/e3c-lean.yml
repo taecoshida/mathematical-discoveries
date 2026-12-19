@@ -37,3 +37,4 @@ jobs:
         run: |
           lake env lean formalization/E3C/CharacteristicTwo.lean
           lake env lean formalization/E3C/Involutions.lean
+          lake env lean formalization/E3C/RationalFunctionSetup.lean
