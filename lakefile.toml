@@ -1,0 +1,8 @@
+name = "mathematical_discoveries"
+version = "0.1.0"
+defaultTargets = []
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"

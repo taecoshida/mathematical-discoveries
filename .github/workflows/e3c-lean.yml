@@ -1,0 +1,45 @@
+name: E3C Lean/mathlib
+on:
+  push:
+    branches: [research/e3c-lean-formalization]
+  pull_request:
+    paths:
+      - 'formalization/E3C/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - '.github/workflows/e3c-lean.yml'
+concurrency:
+  group: e3c-lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve mathlib dependencies
+        run: |
+          for attempt in 1 2 3; do
+            if "$HOME/.elan/bin/lake" update; then
+              exit 0
+            fi
+            echo "lake update attempt $attempt failed; retrying after a short delay"
+            sleep 20
+          done
+          exit 1
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Check E3C Lean file
+        run: |
+          lake env lean formalization/E3C/CharacteristicTwo.lean
+          lake env lean formalization/E3C/Involutions.lean
+          lake env lean formalization/E3C/RationalFunctionSetup.lean
+          lake env lean formalization/E3C/KernelInvariance.lean
+          lake env lean formalization/E3C/AutomatonQuotient.lean
+          lake env lean formalization/E3C/ParityFamilies.lean
+          lake env lean formalization/E3C/RecurrenceUniqueness.lean
+          lake env lean formalization/E3C/RecurrenceExistence.lean
