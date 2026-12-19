@@ -40,7 +40,9 @@ theorem secondImageX_twice (hp : coordY ^ 2 + coordY + 1 ≠ 0)
     (hx : coordX ≠ 0) :
     (coordY ^ 2 + coordY + 1) / secondImageX = coordX := by
   unfold secondImageX
-  field_simp
+  have hp' : coordY * (coordY + 1) + 1 ≠ 0 := by
+    convert hp using 1 <;> ring
+  field_simp [hp']
 
 example : (1 : F₂) + 1 = 0 := by
   decide
