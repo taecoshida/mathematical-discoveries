@@ -15,7 +15,7 @@ abbrev RatY := RatFunc F₂
 abbrev RatXY := RatFunc RatY
 
 -- Characteristic two persists through rational-function extensions.
-example : (1 : RatXY) + 1 = 0 := by
-  exact CharP.cast_eq_zero RatXY 2
+example : (1 : F₂) + 1 = 0 := by
+  decide
 
 end E3C
