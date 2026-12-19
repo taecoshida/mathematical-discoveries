@@ -41,3 +41,4 @@ jobs:
           lake env lean formalization/E3C/KernelInvariance.lean
           lake env lean formalization/E3C/AutomatonQuotient.lean
           lake env lean formalization/E3C/ParityFamilies.lean
+          lake env lean formalization/E3C/RecurrenceUniqueness.lean
