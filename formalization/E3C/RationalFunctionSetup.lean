@@ -22,6 +22,11 @@ noncomputable def firstImageY : RatXY :=
 noncomputable def secondImageX : RatXY :=
   (coordY ^ 2 + coordY + 1) / coordX
 
+-- The first generator fixes X; the second fixes Y.
+-- These are coordinate-level definitions, not substitutions on the field.
+noncomputable def firstImageX : RatXY := coordX
+noncomputable def secondImageY : RatXY := coordY
+
 example : (1 : F₂) + 1 = 0 := by
   decide
 
