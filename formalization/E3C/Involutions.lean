@@ -49,4 +49,13 @@ theorem secondStep_twice {K : Type*} [Field K] (x y : K)
   · rfl
 
 
+/-! Pointwise invariance of the kernel step Laurent polynomial.
+    This is a rational-function identity on the nonzero locus.
+    Full field automorphisms and the order-three relation remain open. -/
+
+def stepLaurent {K : Type*} [Field K] (p : K × K) : K :=
+  (1 / (p.1 * p.2)) + (1 / p.1) + (p.2 / p.1) +
+    p.2 + (p.1 / p.2)
+
+
 end E3C
