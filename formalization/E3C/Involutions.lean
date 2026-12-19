@@ -58,4 +58,13 @@ def stepLaurent {K : Type*} [Field K] (p : K × K) : K :=
     p.2 + (p.1 / p.2)
 
 
+/-! First kernel-generator invariance in characteristic two. -/
+
+theorem stepLaurent_first_invariant
+    (x y : ZMod 2) (hx : x ≠ 0) (hy : y ≠ 0)
+    (hxy : x + 1 ≠ 0) :
+    stepLaurent (firstStep (x, y)) = stepLaurent (x, y) := by
+  fin_cases x <;> fin_cases y <;> decide
+
+
 end E3C
