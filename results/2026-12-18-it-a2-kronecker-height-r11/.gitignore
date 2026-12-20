@@ -1,0 +1,4 @@
+/lean/build/
+*.olean
+*.ilean
+__pycache__/

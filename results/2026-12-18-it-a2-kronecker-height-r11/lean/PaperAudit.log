@@ -1,0 +1,4 @@
+'PaperAudit.family_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.eq_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.square' depends on axioms: [propext, Classical.choice, Quot.sound]

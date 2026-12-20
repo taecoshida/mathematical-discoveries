@@ -1,0 +1,8 @@
+{
+  "mode": "all stored witnesses",
+  "mixed_checked": 22,
+  "square_checked": 110,
+  "row_equalities_checked": 122760,
+  "corrupt_control_rejected": true,
+  "scope": "explicit collisions and factor-height certificate only; no proof of tensor lower bound or universal formula"
+}
