@@ -11,6 +11,8 @@ Public research notes from Tae Coshida's AI-assisted mathematical exploration. T
 | [Exact extremal heights of integer kernels under Kronecker products](results/2026-12-18-it-a2-kronecker-height/README.md) | Lean 4.37.0: exact extremal height and square spectrum | Unconfirmed; Mow and Li–Liu full texts outstanding |
 | [Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant](results/2026-12-18-it-b1-pte-local-minima/README.md) | Scoped Lean 4.37.0 evidence; complete local and simultaneous theorems not formalized | Unconfirmed; three original texts outstanding |
 
+| [Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems](results/2026-12-21-line-sum-universality/) | Lean 4.37.1: 161 project modules, scoped theorem checks | Qualified; preprint, not peer reviewed. [Zenodo DOI](https://doi.org/10.5281/zenodo.25466797) |
+
 Each result records its precise statement, supporting proof, reproducibility instructions, closely related literature, and unresolved questions. Corrections and literature pointers are welcome through GitHub Issues.
 
 ## Subsequent AI-assisted review (2026-12-17)

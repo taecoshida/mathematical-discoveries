@@ -1,0 +1,749 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+BEGIN BoxSpan
+'LRBox.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.power_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.Good.smul' depends on axioms: [propext]
+'LRBox.Good.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.Good.sub' depends on axioms: [propext]
+'LRBox.Good.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.combine_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.combine_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.box_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BoxSpan
+BEGIN BoxMasks
+'LRBox.mem_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.mask_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.Sign.mul' depends on axioms: [propext]
+'LRBox.power_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.power_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.power_const' depends on axioms: [propext]
+'LRBox.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.local_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.mask_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.word_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.word_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.word_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.weighted_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.weighted_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.weighted_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.support_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRBox.range_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BoxMasks
+BEGIN AxisRank
+'AxisRank.recurrence' depends on axioms: [propext, Quot.sound]
+'AxisRank.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.solution_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.ker_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.primitive' depends on axioms: [propext, Quot.sound]
+'AxisRank.endpoint_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.overlap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisRank
+BEGIN Assembly
+'TernaryAssembly.synth_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.box_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.missing_word_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.synth_support_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Assembly
+BEGIN Bridge
+'TernaryAssembly.concrete_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.rainbow_box_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.good_of_lines_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.good_of_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.masked_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Bridge
+BEGIN CircuitCriterion
+'TernaryAssembly.encoded_coeff_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.encoded_tensor_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.encoded_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CircuitCriterion
+BEGIN AxisColor
+PASS AxisColor
+BEGIN AxisSums
+'AxisRank.rowSet_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.squareSet_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisSums
+BEGIN AxisBinary
+'AxisRank.Binary.mark_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Binary.project_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Binary.project_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.injective_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.row_isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.allColor_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.allColor_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisBinary
+BEGIN AxisSmall
+'AxisRank.small_count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.small_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisSmall
+BEGIN AxisDemand
+'AxisRank.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.demand_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.demand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.feasible_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.family_of_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisDemand
+BEGIN Compression
+'LRCompression.missed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRCompression.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Compression
+BEGIN CompressionBound
+'LRCompression.exp_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRCompression.log_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CompressionBound
+BEGIN AxisSample
+'AxisRank.sample_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisSample
+BEGIN AxisOverlap
+'AxisRank.fullSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.classify_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.ActiveShape.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.overlap_of_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.active_squareClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.active_prescribedTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.active_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisOverlap
+BEGIN TripleCore
+PASS TripleCore
+BEGIN TriplePos
+PASS TriplePos
+BEGIN TripleOne
+PASS TripleOne
+BEGIN TripleDispatch
+PASS TripleDispatch
+BEGIN TripleDarts
+'AxisRank.Triples.constPaint_ok' depends on axioms: [propext, Quot.sound]
+'AxisRank.Triples.ddd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TripleDarts
+BEGIN AxisTriples
+'AxisRank.separate_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisTriples
+BEGIN Ambient
+'TernaryAssembly.ambient_iff_update' depends on axioms: [propext, Quot.sound]
+'TernaryAssembly.weighted_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.tuple_select' depends on axioms: [propext, Quot.sound]
+'TernaryAssembly.tuple_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.tuple_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.layout_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.layout_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.layout_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.ambient_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.weighted_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.ambient_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.AmbientCircuit.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.ambient_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.int_weighted_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.cast_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.integer_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.ambient_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Ambient
+BEGIN Flat
+'TernaryAssembly.quad_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flat_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flat_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flat_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flat_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flatten_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.flat_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.fin_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Flat
+BEGIN Main
+'LRDiscovery.primitive_circuit_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.block_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Main
+BEGIN Final
+'LRDiscovery.ternary_axis_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.all_demands_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.compressed_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Final
+BEGIN TapeRepair
+'AxisRank.Sampler.sample_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TapeRepair
+BEGIN AxisSampler
+'AxisRank.Sampler.cylinder21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisSampler
+BEGIN AxisProbability
+'LRDiscovery.cylinder_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.cylinder_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.cylinder_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.cylinder_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AxisProbability
+BEGIN Padding
+'LRDiscovery.padAxis_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.padAxis_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.padAxis_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.padAxis_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.pad_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.fixed_dimension_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.log2_pow_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.double_exponential_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.double_exponential_at_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Padding
+BEGIN SampleLength
+'LRDiscovery.sampleLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.sampleAxes' depends on axioms: [propext]
+PASS SampleLength
+BEGIN LogCircuit
+'LRDiscovery.sampler_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.logarithmic_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.exact_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.double_exponential_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LogCircuit
+BEGIN Upper
+'TernaryAssembly.CircuitUpper.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.CircuitUpper.dvd_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.CircuitUpper.det_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.CircuitUpper.det_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.CircuitUpper.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.CircuitUpper.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.height_le_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatProfile.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Upper
+BEGIN Growth
+'LRDiscovery.universal_double_exponential_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.double_exponential_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Growth
+BEGIN Threshold
+'TernaryAssembly.Threshold.step_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Threshold.0.TernaryAssembly.Threshold.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.Threshold.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.exists_min_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.min_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.height_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryAssembly.FlatCircuit.height_le_two_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Threshold
+BEGIN Width11
+'AxisRank.Sampler.Width.pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.cylinder11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Width11
+BEGIN Symmetry
+'AxisRank.Sampler.allowed_perm' depends on axioms: [propext, Quot.sound]
+'AxisRank.Sampler.meets_perm' depends on axioms: [propext, Quot.sound]
+'AxisRank.Sampler.extends_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.sample_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.constant_meets_all' depends on axioms: [propext]
+'AxisRank.Sampler.cylinder_two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.cylinder_perm_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.six_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.success_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.success10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisRank.Sampler.failure10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Symmetry
+BEGIN ImprovedGrowth
+'LRDiscovery.log_bound_of_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.growth_of_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ImprovedGrowth
+BEGIN D6Main
+'LRDiscovery.sampler_success_D6_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.sampler_success_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.exact_log_bound_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.double_exponential_growth_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRDiscovery.threshold_and_growth_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D6Main
+BEGIN QCore
+PASS QCore
+BEGIN QProduct
+PASS QProduct
+BEGIN QGate
+'Q4.gate_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_off_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.probe_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_magnitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QGate
+BEGIN QCoreAux
+PASS QCoreAux
+BEGIN QAddress
+PASS QAddress
+BEGIN QRoutingBase
+PASS QRoutingBase
+BEGIN QConcreteDefs
+PASS QConcreteDefs
+BEGIN QSplit
+PASS QSplit
+BEGIN QLayer
+'Q4.layer_lines' depends on axioms: [propext, Quot.sound]
+'Q4.slice_lines' depends on axioms: [propext, Quot.sound]
+'Q4.layer_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.layer_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.layer_magnitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.primitive_of_magnitudes' depends on axioms: [propext, Quot.sound]
+'Q4.layer_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QLayer
+BEGIN QMatch
+'Q4.split_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.separated_sum_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.cast_sum_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.lineSeparated_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.lines_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.separated_sum_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.separated_sum_magnitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.separated_layer_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QMatch
+BEGIN QGlue
+'Q4.GlueData.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.GlueData.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QGlue
+BEGIN QGateBox
+'Q4.qbox_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.qbox_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_qprobe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_gate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_qbox_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.qbox_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.pbox_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QGateBox
+BEGIN QConcreteLocal
+'Q4.concrete_F_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_H_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_F_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_H_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_row_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_var_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_wire_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QConcreteLocal
+BEGIN QRouting
+'Q4.r_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.v_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.h_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.rr_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.vv_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.rv_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.hh_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.hr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.hv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.rmeet_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.vmeet_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.hr_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.hv_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.vmeet_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.h_vmeet_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.twoMasks_no_line' does not depend on any axioms
+'Q4.addr_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QRouting
+BEGIN QConcreteSep
+PASS QConcreteSep
+BEGIN QWire
+'Q4.sigma_sq' does not depend on any axioms
+'Q4.wireSign_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.wireSign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.wireSign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.route_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.row_addr_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.var_addr_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.row_overlap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.var_overlap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QWire
+BEGIN QConcreteOverlap
+'Q4.concrete_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QConcreteOverlap
+BEGIN QProbe
+'Q4.rowTensor_rPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.wireBaseAt_rPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.wireBaseAt_vPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QProbe
+BEGIN QAddressDim
+PASS QAddressDim
+BEGIN QDimensions
+'Q4.pad_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.growth_from_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QDimensions
+BEGIN QRecurrence
+'Q4.Rec.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Rec.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Rec.primitive' depends on axioms: [propext, Quot.sound]
+'Q4.Rec.abs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Rec.min_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Rec.max_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QRecurrence
+BEGIN QFlatten
+'Q4.lines_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.circuit_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.primitive_reindex' depends on axioms: [propext, Quot.sound]
+'Q4.magnitudes_reindex' depends on axioms: [propext, Quot.sound]
+'Q4.axes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.realization_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.profile_of_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QFlatten
+BEGIN QThreshold
+'Q4.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QThreshold
+BEGIN QUpper
+'Q4.CircuitUpper.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.CircuitUpper.dvd_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.CircuitUpper.det_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.CircuitUpper.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.CircuitUpper.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Circuit.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.Profile.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QUpper
+BEGIN QMain
+'Q4.general_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.exact_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QMain
+BEGIN QExtremal
+'Q4.AtTwo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.AtTwo.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.AtTwo.le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.upper_as_two' depends on axioms: [propext]
+'Q4.maxAtTwo_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.extremal_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QExtremal
+BEGIN QTheta
+'Q4.real_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.theta_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QTheta
+BEGIN IsoForwardDefs
+PASS IsoForwardDefs
+BEGIN IsoForwardLocal
+PASS IsoForwardLocal
+BEGIN IsoForwardSum
+PASS IsoForwardSum
+BEGIN IsoForward
+PASS IsoForward
+BEGIN IsoInverseMatch
+'Q4.iso_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IsoInverseMatch
+BEGIN IsoInverse
+'Q4.iso_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IsoInverse
+BEGIN GCore
+PASS GCore
+BEGIN GPad
+'GQ.pad_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GPad
+BEGIN GRecurrence
+'GQ.Rec.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.primitive' depends on axioms: [propext, Quot.sound]
+'GQ.Rec.abs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.min_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.max_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GRecurrence
+BEGIN GExtend
+'GQ.pad_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GExtend
+BEGIN GUpper
+'GQ.CircuitUpper.det_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.CircuitUpper.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.CircuitUpper.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Circuit.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Profile.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GUpper
+BEGIN GExtremal
+'GQ.Attains.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.theta_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.double_log_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GExtremal
+BEGIN GRecGrowth
+'GQ.Rec.profile_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.critical_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.attains_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.lower_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.theta_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GRecGrowth
+BEGIN GLiftProd
+PASS GLiftProd
+BEGIN GLift
+'GQ.liftW_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.liftW_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GLift
+BEGIN GAssembleRows
+PASS GAssembleRows
+BEGIN GAssembledGrowth
+'GQ.Rec.profile_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.attains_of_assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.lower_of_assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.theta_of_assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GAssembledGrowth
+BEGIN GThreshold
+'GQ.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GThreshold
+BEGIN GPhase
+'GQ.Rec.max_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.critical_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.theta_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GPhase
+BEGIN GTile
+PASS GTile
+BEGIN GAssembly
+PASS GAssembly
+BEGIN GAssemblyLaws
+PASS GAssemblyLaws
+BEGIN GAssemblyUnique
+'GQ.Tile.pack_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GAssemblyUnique
+BEGIN GAssembleProps
+'GQ.Tile.pack_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Tile.pack_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Tile.pack_mags' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GAssembleProps
+BEGIN GAssemblyProfile
+'GQ.Tile.asm_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GAssemblyProfile
+BEGIN GStar
+PASS GStar
+BEGIN GStarGate
+PASS GStarGate
+BEGIN GStarProbe
+PASS GStarProbe
+BEGIN GStarAll
+PASS GStarAll
+BEGIN GBox4
+PASS GBox4
+BEGIN GGridStar
+PASS GGridStar
+BEGIN GTileBox
+PASS GTileBox
+BEGIN GTilePorts
+PASS GTilePorts
+BEGIN GTileConcrete
+PASS GTileConcrete
+BEGIN GSharp
+'GQ.Rec.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.critical_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.critical_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Rec.sharp_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GSharp
+BEGIN D14Smith
+'GQ.Pres.equiv_of_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Smith
+BEGIN D14SmithMask
+'GQ.Pres.remove_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithMask
+BEGIN D15Packing
+'GQ.packKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Packing
+BEGIN D15Anchors
+'GQ.anchorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Anchors
+BEGIN D16FaceDefs
+PASS D16FaceDefs
+BEGIN D16Rows
+PASS D16Rows
+BEGIN D16RowsFaces
+PASS D16RowsFaces
+BEGIN D16RowsLift
+PASS D16RowsLift
+BEGIN D16Face
+'GQ.anchorExtend_faceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.maskedFaceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.maskedFaceEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Face
+BEGIN D16RowsFinal
+'GQ.SignedRows.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16RowsFinal
+BEGIN GFullTile
+PASS GFullTile
+BEGIN GPackDefs
+PASS GPackDefs
+BEGIN GUniversalDef
+PASS GUniversalDef
+BEGIN GPackG
+'GQ.FullTile.packG_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.FullTile.packG_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.FullTile.packG_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.FullTile.packG_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GPackG
+BEGIN GRecoverPorts
+PASS GRecoverPorts
+BEGIN GPackGInverse
+PASS GPackGInverse
+BEGIN GLiftInt
+PASS GLiftInt
+BEGIN GFullTileConcrete
+PASS GFullTileConcrete
+BEGIN GUniversal
+'GQ.u_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_inverse_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_inverse_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GUniversal
+BEGIN D14SmithGroup
+'GQ.uAdd_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.uAdd_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.uAdd_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.uAdd_matrix_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithGroup
+BEGIN D14Tile
+PASS D14Tile
+BEGIN D14Pack
+PASS D14Pack
+BEGIN D14IsoLocal
+'Q4.gate_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_off_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.probe_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.gate_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.tensor_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.box_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14IsoLocal
+BEGIN D14IsoSpans
+'Q4.rowTensor_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_var_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.concrete_wire_span_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14IsoSpans
+BEGIN D14IsoGlue
+'Q4.layer_decompose_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.split_lines_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14IsoGlue
+BEGIN D14Iso
+'Q4.iso_matched_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.iso_inverse_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Iso
+BEGIN D14Inverse
+'GQ.u_inverse_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_inverse_read_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Inverse
+BEGIN D14SmithFinal
+'GQ.u_inverse_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithFinal
+BEGIN D14CoeffBase
+PASS D14CoeffBase
+BEGIN D14Coeff
+'GQ.Coeff.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Coeff
+BEGIN D14SmithMatrix
+'GQ.matrix_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithMatrix
+BEGIN D14CoeffBits
+'GQ.Coeff.compile_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14CoeffBits
+BEGIN GLinearKernel
+'GQ.uRatLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.uIntLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GLinearKernel
+BEGIN D14RingLinear
+'GQ.uRingLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.uW_map_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14RingLinear
+BEGIN GSupportLower
+'GQ.Lines.support_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.signed_copy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.capacity_clog' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GSupportLower
+BEGIN D14Copies
+'GQ.u_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Copies
+BEGIN IsoEquiv
+'Q4.flat_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.flat_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.flat_inverse_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.flat_inverse_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IsoEquiv
+BEGIN Graver
+'Q4.signedCopy_graver_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.flat_conformal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.flat_graver_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Graver
+BEGIN GMarkov
+'Q4.signedCopy_twoPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4.TwoPoint.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GMarkov
+BEGIN GUniversalTransfer
+'GQ.u_primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_circuit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_conformal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.u_graver_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GUniversalTransfer
+BEGIN D14NegProbe
+'GQ.u_neg_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14NegProbe
+BEGIN D14Markov
+'GQ.u_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Markov
+BEGIN D14Final
+'GQ.universal_group_D14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14Final
+BEGIN D15Sparse
+'GQ.Coeff.compile_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Sparse
+BEGIN D15SparseUniversal
+'GQ.matrix_universal_sparse_D15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15SparseUniversal
+BEGIN D14SmithSpan
+'GQ.Pres.matrixToSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Pres.maskToSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.matrix_row_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithSpan
+BEGIN D14SmithCoker
+'GQ.matrix_transpose_coker' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14SmithCoker
+BEGIN D15SmithFG
+'GQ.fg_transpose_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.fg_incidence_coker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.fg_iff_incidence_coker' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15SmithFG
+BEGIN D15Binary
+'GQ.binary_full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.binary_read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Binary
+BEGIN D16BinaryPresentation
+'GQ.binary_coker_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16BinaryPresentation
+BEGIN D16Compiler
+'GQ.rows_to_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.fg_iff_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Compiler
+BEGIN D14MatrixUniversal
+'GQ.matrix_universal_D14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D14MatrixUniversal
+BEGIN D15Application
+'GQ.Profile.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Application
+BEGIN D15ApplicationCount
+'GQ.Profile.modular_counts_D15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15ApplicationCount
+BEGIN D15ApplicationPrime
+'GQ.Profile.prescribed_nullity_D15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15ApplicationPrime
+BEGIN D16Profiles
+'GQ.Profile.diagonal_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Profile.prescribed_nullity_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Profile.modular_counts_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Profiles
+BEGIN D16Rank
+'GQ.nullity_anchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Rank
+BEGIN D16Obstruction
+'GQ.binary_not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Obstruction
+BEGIN D15Dimension
+'GQ.Free.feasible_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D15Dimension
+BEGIN D16Odd
+'GQ.Free.feasible_odd_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Free.feasible_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Free.feasible_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Odd
+BEGIN D16Threshold
+'GQ.alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.universal_fg_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.fg_iff_incidence_D16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.ternary_sparse_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.ternary_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D16Threshold
+ALL MODULES PASS

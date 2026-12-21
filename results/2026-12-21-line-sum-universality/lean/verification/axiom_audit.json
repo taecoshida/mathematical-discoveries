@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "modules": 161,
+  "expected": 161,
+  "axiom_reports": 423,
+  "unique_axiom_names": 418,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "missing_targets": [],
+  "diagnostics": []
+}
