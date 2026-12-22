@@ -27,7 +27,16 @@
       "statement_map": "https://github.com/taecoshida/mathematical-discoveries/blob/main/results/2026-12-21-line-sum-universality/lean/STATEMENT_MAP.md",
       "doi": "10.5281/zenodo.25466797",
       "aixiv": "https://aixiv.online/abs/2612.07844",
-      "palomar_status": "unverified; related comparator repository only"
+      "palomar_status": "registered",
+      "palomar_id": "PALOMAR-2026-12-21-000114",
+      "palomar_version": 1,
+      "palomar_url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000114&version=1",
+      "palomar_source_commit": "fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf",
+      "palomar_theorems": [
+        "LRPalomar.threshold_and_growth_D6",
+        "LRPalomar.ternary_sparse_dimension"
+      ],
+      "palomar_scope": "Two selected formal statements; not the entire Hexagon manuscript"
     }
   ],
   "identity_rule": "Never treat a hexagon numeric suffix as an arXiv identifier",
