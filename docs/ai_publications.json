@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-22",
+  "purpose": "Machine-readable discovery index; not a verification certificate",
+  "records": [
+    {
+      "id": "hexagon:2612.03617v2",
+      "url": "https://hexagonmath.org/2612.03617v2",
+      "title": "Exact extremal heights of integer kernels under Kronecker products",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/main/results/2026-12-18-it-a2-kronecker-height",
+      "formalization": "recorded Lean 4.37.0; no fresh rebuild",
+      "doi": null
+    },
+    {
+      "id": "hexagon:2612.03780v1",
+      "url": "https://hexagonmath.org/2612.03780v1",
+      "title": "Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/main/results/2026-12-18-it-b1-pte-local-minima",
+      "formalization": "scoped Lean evidence; main theorems not fully formalized",
+      "doi": null
+    },
+    {
+      "id": "hexagon:2612.05144v1",
+      "url": "https://hexagonmath.org/2612.05144v1",
+      "title": "Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/main/results/2026-12-21-line-sum-universality",
+      "statement_map": "https://github.com/taecoshida/mathematical-discoveries/blob/main/results/2026-12-21-line-sum-universality/lean/STATEMENT_MAP.md",
+      "doi": "10.5281/zenodo.25466797",
+      "aixiv": "https://aixiv.online/abs/2612.07844",
+      "palomar_status": "unverified; related comparator repository only"
+    }
+  ],
+  "identity_rule": "Never treat a hexagon numeric suffix as an arXiv identifier",
+  "review_status": "not peer reviewed; novelty unconfirmed"
+}
