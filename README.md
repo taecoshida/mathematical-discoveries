@@ -2,6 +2,23 @@
 
 Public research notes from Tae Coshida's AI-assisted mathematical exploration. The entries below are research artifacts for inspection, not claims of peer-reviewed publication or priority.
 
+## Repositories
+
+The mathematical work is spread over the public repositories below. They are independent: none of them needs another one to build. They only link to each other.
+
+| Repository | Content | Used by |
+|---|---|---|
+| `mathematical-discoveries` (this one) | Index of the results, and the sources of several research notes | Hexagon records 2612.03617, 2612.03780 and 2612.05144 link to fixed commits here |
+| [line-sum-palomar](https://github.com/taecoshida/line-sum-palomar) | Lean proofs of two selected line-sum theorems | Palomar entry PALOMAR-2026-12-21-000114 |
+| [line-sum-homotopy-types](https://github.com/taecoshida/line-sum-homotopy-types) | Manuscript on the number of homotopy types of simplicial complexes | Hexagon record 2612.07427 and its Zenodo record |
+| [rank-query-complexity](https://github.com/taecoshida/rank-query-complexity) | Query complexity of rank classifiers, with Lean proofs | This index |
+| [cyclic-probe-optimization](https://github.com/taecoshida/cyclic-probe-optimization) | Separating probes for cyclic words, with Lean proofs | This index; an example in SoftLean |
+| [pfaffian-query-complexity](https://github.com/taecoshida/pfaffian-query-complexity) | Two-batch recovery on a Pfaffian level, with Lean proofs | This index |
+| [softlean](https://github.com/taecoshida/softlean) | SoftLean, a tool that checks finite mathematical statements | This index |
+| [mathematical-theory-genesis](https://github.com/taecoshida/mathematical-theory-genesis) | Prompts and rubric for AI-assisted theory generation | Not linked from elsewhere in these repositories |
+
+Please keep these repository names, and do not rewrite their history: papers and registry entries point to fixed commits.
+
 ## Results
 
 | Research note | Formal verification | Novelty |
