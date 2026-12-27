@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kerZ}{\ker_{\mathbb Z}}
+\newcommand{\maxnorm}[1]{\lVert #1\rVert_{\max}}
+\title{Exact extremal heights of integer kernels\\under Kronecker products}
+\author{Tae Coshida\\[-1pt]{\small Independent research project lead (PI)}\\[-1pt]{\small ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}}}
+\date{R11}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite integer matrix $A$ with nontrivial integer kernel, let $h(A)$ be the minimum infinity norm of a nonzero integer kernel vector. We determine the maximum $M(H,J)$ of $h(A\otimes B)$ over all dimensions with $H=h(A)\le J=h(B)$. We have $M(1,J)=1$. For $H\ge2$ put $U=\min(H,\lfloor J/2\rfloor)$. The maximum equals $U-1$ precisely when $J=2L\le2H$ and at least one of the following holds: $L$ is odd with $4H\le5L$, or $3\mid L$ with $H=L$. In every other case with $H\ge2$ it equals $U$. Explicit binary factors of sizes $2H\times(2H+1)$ and $2J\times(2J+1)$ with at most three ones per row attain the maximum. We prove their extremality by transferring bounded integer relations from a rectangular grid to arbitrary factors. For $H\ge2$ the attainable square heights $h(A\otimes A)$ are exactly $1,\ldots,\lfloor H/2\rfloor$. The height gives the largest size of a consecutive integer alphabet on which the measurement map is injective.
+\end{abstract}
+
+{\small\noindent\textbf{Keywords:} detecting matrices, integer kernels, Kronecker products, binary matrices.\par}
+
+\section{Introduction}
+Write $\kerZ A=\{x\in\Z^n:Ax=0\}$ for $A\in\Z^{m\times n}$. If this kernel is nontrivial, define
+\[
+ h(A)=\min_{0\ne x\in\kerZ A}\|x\|_\infty .
+\]
+For an integer $q\ge1$, the map $x\mapsto Ax$ is injective on $\{0,\ldots,q-1\}^n$ exactly when $q\le h(A)$, because its difference set is the full integer box with coordinates between $-(q-1)$ and $q-1$. This connects the invariant to detecting matrices and bounded-coefficient relations \cite{lindstrom,bshouty}. We study the unrestricted box and the ordinary Kronecker product, without allowing transformations of the measurement matrix or restricting the input.
+
+Mow \cite{mow} studies recursive constructions of detecting matrices. Some constructions of uniquely decodable codes use invertible factors \cite{pad,alishahi,mashayekhi}, while others constrain the input blocks \cite{soleymani}. Li and Liu \cite{liliu} describe a Kronecker product of two smaller codes. Our comparison with \cite{mow,liliu} is limited to the abstracts. Spark measures support size \cite{jokar}. Here the size of the largest coefficient matters. Ojiro and Matsui \cite[corrected version, Theorems 4.1, 4.3 and 4.7]{ojiro} compute Hamming, Lee and Euclidean minima for codes over residue rings using reduced generator matrices. Their minima range over codewords, whereas ours range over nonzero integral relations among columns.
+
+Index the entries of $\operatorname{vec}_r(X)$ by $(i,j)$ in row-major order, with $j$ varying fastest. Then
+\[
+ \bigl((A\otimes B)\operatorname{vec}_r(X)\bigr)_{(r,s)}
+ =\sum_i\sum_j A_{ri}B_{sj}X_{ij}=(AXB^{\mathsf T})_{rs}.
+\]
+Thus the product kernel consists of all integral $X$ with $AXB^{\mathsf T}=0$. We write $\maxnorm X=\max_{i,j}|X_{ij}|$. Transposition preserves this norm and interchanges the factors.
+
+\begin{theorem}[Exact extremal height]\label{thm:main}
+Let $1\le H\le J$ be integers. Define
+\[
+ M(H,J)=\max\{h(A\otimes B):h(A)=H,\ h(B)=J\},
+\]
+where the maximum ranges over finite integer matrices with nontrivial integer kernels. Then $M(1,J)=1$. If $H\ge2$, put $U=\min(H,\lfloor J/2\rfloor)$. The exact value is
+\[
+ M(H,J)=
+ \begin{cases}
+ U-1,&\text{in the exceptional case below},\\
+ U,&\text{otherwise}.
+ \end{cases}
+\]
+The exceptional case is $J=2L\le2H$ where $L$ is an integer and at least one of the following holds: (i) $L$ is odd and $4H\le5L$, or (ii) $3\mid L$ and $H=L$. For every $1\le H\le J$, binary factors of sizes $2H\times(2H+1)$ and $2J\times(2J+1)$ attain the maximum, with at most three ones in each row.
+\end{theorem}
+
+\begin{theorem}[Square spectrum]\label{thm:spectrum}
+For $H\ge2$, the attainable values of $h(A\otimes A)$ with $h(A)=H$ are precisely the integers $1\le K\le\lfloor H/2\rfloor$. All are attained by binary matrices of size $2H\times(2H+1)$.
+\end{theorem}
+
+This theorem gives the best possible height over all pairs. Individual pairs need not attain it. We do not classify the full spectrum for unequal heights. For example, $M(6,10)=4$, whereas $M(7,10)=5$. Both exceptional conditions hold at $(3,6)$, where $M(3,6)=2$. The constructions below show that the defining set is nonempty, and the single-column bound makes it a finite set of positive integers.
+
+\section{An upper bound and universal extremizers}
+
+\begin{lemma}[Signed rounding]\label{lem:upper}
+If $2\le h(A)=H\le h(B)=J$, then $h(A\otimes B)\le\min(H,\lfloor J/2\rfloor)$. If either factor has height one, the product has height one.
+\end{lemma}
+\begin{proof}
+A shortest kernel vector of $A$ embedded in a single column gives the upper bound $H$; similarly a row gives $J$. Let $u,v$ be shortest kernel vectors of $A,B$. For any integer-valued coordinate functions $f,g$ the matrix
+\[
+ Y=u\,g(v)^{\mathsf T}-f(u)v^{\mathsf T}
+\]
+satisfies $AYB^{\mathsf T}=0$. Moreover, if $g(v)\ne0$ and $\|g(v)\|_\infty<J$, then $Y\ne0$: otherwise a coordinate $u_i\ne0$ gives $u_i g(v)=f(u_i)v$, so $Bg(v)=0$, contrary to minimality.
+
+Take $f=g=\operatorname{sgn}(z)\lfloor |z|/2\rfloor$. For nonnegative $x,y$, write $2f(x)=x-\epsilon_x$ and $2g(y)=y-\epsilon_y$ with $\epsilon_x,\epsilon_y\in\{0,1\}$. Then
+\[
+ 2|xg(y)-f(x)y|=|y\epsilon_x-x\epsilon_y|\le\max(x,y).
+\]
+The same absolute-value bound holds for signed arguments, by oddness. Since $v$ has a coordinate of absolute value $J\ge2$, $g(v)$ has a coordinate of absolute value $\lfloor J/2\rfloor\ge1$. Thus $g(v)\ne0$ and $\|g(v)\|_\infty<J$, so the witness is nonzero and its norm is at most $\lfloor J/2\rfloor$. If one height is one, the single-row or single-column witness and positivity prove equality.
+\end{proof}
+
+For $N\ge1$, define $C_N$ to be the coefficient matrix of the $2N$ homogeneous equations on labels $P_1,\ldots,P_N,Q_1,\ldots,Q_N,Z$:
+\[
+ P_i+Q_i=0\quad(1\le i\le N),\quad
+ Z+Q_1=0,\quad P_i+Z+Q_{i+1}=0\quad(1\le i<N).
+\]
+Its coefficients are binary, of row weight at most three. Taking $Z=c$ gives $P_i=ic,Q_i=-ic$. Consequently its entire integer kernel is $\Z u_N$ with
+\[
+ u_N=(1,2,\ldots,N,-1,-2,\ldots,-N,1)^{\mathsf T}.
+\]
+In particular $h(C_N)=N$.
+
+\begin{lemma}[Integral decomposition]\label{lem:decomp}
+Suppose $\kerZ A=\Z u$, $\kerZ B=\Z v$, and $u_z=1$ at some index. Every integer matrix $X$ satisfying $AXB^{\mathsf T}=0$ is of the form $X=ua^{\mathsf T}+bv^{\mathsf T}$ with integral $a,b$.
+\end{lemma}
+\begin{proof}
+The columns of $XB^{\mathsf T}$ belong to $\Z u$. Put $a_j=X_{zj}$. Since $u_z=1$, each row of $X-ua^{\mathsf T}$, transposed, belongs to $\kerZ B$. It equals $b_i v$, with $b_i\in\Z$.
+\end{proof}
+
+\begin{proposition}[Universal extremizer]\label{prop:extreme}
+For all $1\le H\le J$, $M(H,J)=h(C_H\otimes C_J)$.
+\end{proposition}
+\begin{proof}
+Put $u=u_H,v=u_J$ and take a nonzero minimizer $X$ for the product $C_H\otimes C_J$, with $d=\maxnorm X$. By the single-column bound $d\le H$. If $d=H$, the same bound applies to every pair with the prescribed heights.
+
+Suppose $d<H$. Write $X=ua^{\mathsf T}+bv^{\mathsf T}$ by Lemma~\ref{lem:decomp}. The invariant substitution $(a,b)\mapsto(a+cv,b-cu)$ with $c=b_{P_1}$ makes $b_{P_1}=0$. Then $a$ is the $P_1$ row of $X$, so $\|a\|_\infty\le d$. In addition, $a_{P_J}\ne0$: otherwise column $P_J$ yields $|Jb_i|\le d<J$ for every $i$, so $b=0$; row $P_H$ would then yield $a=0$, a contradiction.
+
+Define odd integer functions on the relevant coordinate ranges by $g(j)=a_{P_j}$ for $1\le j\le J$ and $k(i)=b_{P_i}$ for $1\le i\le H$, taking both to be zero at zero. The positive grid satisfies $|i g(j)+j k(i)|\le d$, which by oddness holds throughout $[-H,H]\times[-J,J]$. For arbitrary $A,B$ of heights $H,J$ choose shortest integer kernel vectors $u',v'$. The matrix $u'g(v')^{\mathsf T}+k(u')v'^{\mathsf T}$ is in the product kernel and has norm at most $d$. Because $|v'_j|=J$ for some $j$, $g(v')\ne0$ and $\|g(v')\|_\infty\le d<J$. The nonzero-witness argument of Lemma~\ref{lem:upper}, with $f=-k$, applies. Thus every pair has product height at most $d$. The pair $C_H,C_J$ itself attains $d$.
+\end{proof}
+
+\section{The rectangular grid and monotonicity}
+
+\begin{lemma}[Grid characterization]\label{lem:grid}
+For integers $0\le d<H\le J$, $M(H,J)\le d$ if and only if integers $a_1,\ldots,a_J,b_1,\ldots,b_H$ exist satisfying
+\begin{equation}\label{eq:grid}
+ b_1=0,\qquad 1\le a_J\le d,\qquad
+ |i a_j+j b_i|\le d\quad(1\le i\le H,\ 1\le j\le J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For necessity, normalize as in Proposition~\ref{prop:extreme} and reverse all signs if $a_J<0$. For sufficiency extend $a_j,b_i$ oddly to negative arguments and by zero to zero. Use these functions on the coordinates of $v=u_J,u=u_H$, respectively. The matrix $u a(v)^{\mathsf T}+b(u)v^{\mathsf T}$ is in the kernel, has norm at most $d$, and has nonzero entry $a_J$ at $(P_1,P_J)$. 
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+If $1\le h\le j$, $h\le H$, $j\le J$ and $H\le J$, then $M(h,j)\le M(H,J)$.
+\end{lemma}
+\begin{proof}
+Set $d=M(H,J)$. If $d\ge h$, the single-column bound suffices. Otherwise restrict the grid \eqref{eq:grid} to the first $h$ rows and first $j$ columns. If $a_j=0$, its $(h,j)$ entry gives $|jb_h|\le d<j$, hence $b_h=0$. In the original grid the $(h,J)$ entry would give $|ha_J|\le d<h$, impossible. Thus $a_j\ne0$. Row one gives $|a_j|\le d$. An overall sign reversal if needed proves the restricted grid is feasible in Lemma~\ref{lem:grid}.
+\end{proof}
+
+\section{The exact twice-height case}
+
+\begin{proposition}\label{prop:ratio}
+For $L\ge2$,
+\[
+ M(L,2L)=\begin{cases}
+ L-1,& L\text{ odd or }3\mid L,\\
+ L,&\text{otherwise}.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}[Upper bound]
+The simple upper bound is $L$. To improve it in the odd case, use the witness in Lemma~\ref{lem:upper} with
+\[
+ f(x)=\operatorname{sgn}(x)\lfloor |x|/2\rfloor,\qquad
+ g(y)=\operatorname{sgn}(y)\lfloor (|y|-1)/2\rfloor\quad(y\ne0),\quad g(0)=0 .
+\]
+For positive $x\le L,y\le2L$, write $2f(x)=x-\epsilon$, $2g(y)=y-\eta$ with $\epsilon\in\{0,1\},\eta\in\{1,2\}$. Then $2(xg(y)-f(x)y)=y\epsilon-x\eta$. If $\epsilon=0$, $x\le L-1$ since $L$ is odd. If $\epsilon=1,\eta=1$, then $y\le2L-1$ is odd; if $\epsilon=1,\eta=2$, then $y\ge2$ is even. In each case the absolute value is at most $2L-2$. Zero arguments give zero; oddness handles the remaining signs. Since $g(v)$ has nonzero entries at height-$2L$ coordinates and norm less than $2L$, the witness is nonzero.
+
+If $3\mid L$, instead take $f=g=\operatorname{sgn}(z)\lfloor (|z|+1)/3\rfloor$. For nonnegative inputs the remainders $x-3f(x),y-3g(y)$ have absolute value at most one. Hence the determinant multiplied by three has absolute value at most $x+y\le3L$. If $x+y<3L$, the integer determinant has absolute value at most $L-1$; if equality holds, both inputs are multiples of three and the determinant is zero. Oddness extends the bound to signed inputs. Again the rounded vector is nonzero and has height less than $2L$.
+\end{proof}
+\begin{proof}[Lower bound]
+Suppose a grid for $(L,2L,d)$ with $d<L$ exists. Write $t=a_{2L}\in[1,d]$. At $(L,2L)$, $|L(t+2b_L)|\le d<L$, so $t=2s$, $1\le s<L/2$. Set
+\[
+ g=\gcd(s,L),\quad S=s/g,\quad T=L/g,\quad E_i=Tb_i+Si.
+\]
+The last column gives $|2gE_i|\le d<L=gT$; thus $|2E_i|<T$. Since $\gcd(S,T)=1$, the residues $Si$ visit all residue classes modulo $T$. If $T$ were even, some $1\le i<T\le L$ would have residue $T/2$, contradicting the strict bound. Thus $T$ is odd and $T\ge3$.
+
+Put $k=(T-1)/2$ and choose $1\le r<T$ with $Sr\equiv k\pmod T$. Let
+\[
+ i_+=L-T+r,\qquad i_-=L-r,\qquad j=2L-\min(r,T-r).
+\]
+The strict bounds imply $E_{i_+}=k,E_{i_-}=-k$. Put $D=Ta_j-Sj$. Its residue is $\pm k$, so $|D|\ge k$. The identity
+\begin{equation}\label{eq:identity}
+ T(i a_j+j b_i)=iD+jE_i
+\end{equation}
+holds identically. Choose $i=i_+$ or $i_-$ so $E_i$ has the sign of $D$. Writing $w=\min(r,T-r)$, we have $i\ge L-T+w$ and $j=2L-w$. Thus $i+j\ge3L-T$ and
+\[
+ Td\ge(3L-T)k,\qquad
+ 2d\ge(3g-1)(T-1)=2L-2+(g-1)(T-3).
+\]
+Thus $d=L-1$ is necessary, and equality requires $g=1$ or $T=3$. The former implies $L$ odd; the latter implies $3\mid L$. This establishes the proposition.
+\end{proof}
+
+\begin{corollary}[Unit gap]\label{cor:unit}
+For $2\le H\le J$ and $U=\min(H,\lfloor J/2\rfloor)$,
+\[
+ U-1\le M(H,J)\le U.
+\]
+\end{corollary}
+\begin{proof}
+The upper bound is Lemma~\ref{lem:upper}. If $U\ge2$, then $U\le H,2U\le J$, so Lemma~\ref{lem:mono} and Proposition~\ref{prop:ratio} give $M(H,J)\ge M(U,2U)\ge U-1$. If $U=1$, positivity suffices.
+\end{proof}
+
+\section{Odd larger heights and separated ratios}
+
+\begin{proposition}\label{prop:odd}
+For $L\ge2$, $M(L,2L+1)=L$. Consequently for $2\le H\le J$ with $J$ odd or $J>2H$, $M(H,J)=U$.
+\end{proposition}
+\begin{proof}
+Assume a feasible grid for $(L,2L+1,d=L-1)$. Put $J=2L+1$, $t=a_J$, $g=\gcd(t,J)$, $S=t/g$, $T=J/g$, and $k=(T-1)/2$. Both $g,T$ are odd, $2S<T$, and $T\ge3$. As before $E_i=Tb_i+Si$ satisfies $|2E_i|<T$, now with $|gE_i|\le L-1$. Choose $r\in[1,T-1]$ with $Sr\equiv k\pmod T$.
+
+If $g=1$, then $k=L$ and one of $r,T-r$ is at most $L$. At that index $E_i=\pm L$, impossible. Otherwise $g\ge3$; set $G=(g-1)/2$, $w=\min(r,T-r)$, so $L=GT+k$. Take
+\[
+ i_1=GT+w,\qquad i_2=GT-w,\qquad j=gT-w .
+\]
+Both $i$ belong to $[1,L]$, since $1\le w\le k$ and $G\ge1$; also $1\le j\le J$. Here $E_{i_1},E_{i_2}$ are $k,-k$ in some order, and $D=Ta_j-Sj$ has residue $\pm k$, hence $|D|\ge k$. The same-sign selection in \eqref{eq:identity} yields
+\[
+ Td\ge ((G+g-1)T+1)k .
+\]
+But substituting $d=L-1$, $2k=T-1$, $2G=g-1$, and $2L=gT-1$, four times the right side minus four times the left side equals
+\[
+ (g-3)T(T-3)+2T-2>0 ,
+\]
+a contradiction. By Corollary~\ref{cor:unit}, $M(L,2L+1)=L$.
+
+For the second assertion, in either stated case $2U+1\le J$ and $U\le H$. If $U\ge2$, use monotonicity and the first assertion; if $U=1$ use positivity.
+\end{proof}
+
+\section{The even-height threshold}
+
+It remains to consider $J=2L$, $L\le H\le2L$. The boundary $H=L$ was settled in Proposition~\ref{prop:ratio}. The case $L=1$ with $H\ge2$ is immediate by the simple upper bound and positivity.
+
+\begin{proposition}\label{prop:even}
+For $L\ge2$ and $L<H\le2L$,
+\[
+ M(H,2L)=L-1\quad\Longleftrightarrow\quad L\text{ is odd and }4H\le5L .
+\]
+\end{proposition}
+\begin{proof}[Necessity]
+Suppose a feasible grid has $d=L-1$. Restriction to rows $1,\ldots,L$ admits the lower-bound argument of Proposition~\ref{prop:ratio}, with the same $t=2s$, $g,S,T,k,E_i$. We have $g=1$ or $T=3$, and $|2E_i|<T$ holds for every $i\le H$ by the last column.
+
+If $T=3$, then $S=1$. The rows $i_+=L+1$ and $i_-=L-1$ have $E_i=1,-1$, respectively. At $j=2L-1$ one has $D=Ta_j-Sj\equiv1\pmod3$, so the appropriate sign choice in \eqref{eq:identity} gives $3d\ge3L-2>3(L-1)$, impossible. Hence $g=1$, $T=L$ is odd, and $k=(L-1)/2$.
+
+Choose $r\in[1,L-1]$ with $Sr\equiv k\pmod L$. Then $E_r=k,E_{L-r}=-k$. Set $j_0=2L-1$ and
+\[
+ D_0=L(a_{j_0}-2S)+S.
+\]
+If $D_0<0$, then $D_0\le S-L$, and row $i=L-r$ gives
+\[
+ Ld\ge i(L-S)+j_0 k\ge L-S+j_0k > L(L-1),
+\]
+because $S\le k$ and $L(L-1)-j_0k=k$. This is impossible. Hence $D_0\ge S$. Row $r$ then gives $rS+j_0k\le L(L-1)$, so $rS\le k$. Positivity and congruence force $rS=k$. If $L+r\le H$, row $L+r$ also has $E_i=k$ and would require $(L+r)S\le k$, impossible. Thus $H<L+r$.
+
+If $S\ge2$, we obtain $2(H-L)<2r\le k$, implying $4H\le5L$. Otherwise $S=1$ and $r=k$. Set $x=H-L$; then $1\le x<k$. At $j_1=2L-k$, $D_1=L(a_{j_1}-2)+k$. If $D_1<0$, then $D_1\le k-L$. Row $L-k=k+1$ has $E_i=-k$, whence
+\[
+ Ld\ge(L-k)^2+(2L-k)k=L^2 ,
+\]
+again impossible. Therefore $D_1\ge k$. In row $H=L+x$, the strict error bound implies $E_H=x$ because $x<k$. Equation~\eqref{eq:identity} now gives
+\[
+ Ld\ge Hk+(2L-k)x=L(k+2x).
+\]
+With $d=L-1=2k$, it follows that $2x\le k$, and hence $4H\le5L$.
+\end{proof}
+\begin{proof}[Sufficiency]
+Let $L$ be odd and $L\le H$ with $4H\le5L$. With $k=(L-1)/2$, put
+\[
+ a_j=\begin{cases}
+ 0,& j\le k,\\
+ 1,&k<j\le L+k,\\
+ 2,&L+k<j\le2L,
+ \end{cases}
+ \qquad
+ b_i=\begin{cases}0,&i\le k,\\-1,&i>k.\end{cases}
+\]
+Then $b_1=0$, $a_{2L}=2\le L-1$. In rows $i\le k$, $|ia_j|\le2k$. In rows $i>k$, the three column ranges give respectively $|-j|\le k$, $|i-j|\le2k$, and $|2i-j|\le2k$. Indeed $2(H-L)\le k$ by integrality. In the middle range $-2k\le i-j\le H-k-1\le2k$. In the last range $-2k\le2i-j\le2H-(L+k+1)\le2k$. Thus \eqref{eq:grid} is feasible at $d=L-1$. Corollary~\ref{cor:unit} gives equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Height one follows from Lemma~\ref{lem:upper}. Proposition~\ref{prop:odd} handles odd $J$ and $J>2H$. For even $J=2L\le2H$, use Proposition~\ref{prop:ratio} at $H=L$, Proposition~\ref{prop:even} at $H>L$, and the elementary height-one bound if $L=1$. Proposition~\ref{prop:extreme} gives attainment by the stated binary family.
+\end{proof}
+
+\section{The square spectrum}
+
+We include for completeness the stronger statement about all attainable square heights, distinct from the extremal two-factor formula.
+
+\begin{lemma}\label{lem:altern}
+Suppose $\kerZ A=\Z u$ has a coordinate equal to one, and a coordinate $u_p=H=\|u\|_\infty$. If $X$ is an integral square-kernel matrix with $\maxnorm X\le d$ and $2d<H$, then $X=ua^{\mathsf T}-au^{\mathsf T}$ for some integral $a$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:decomp}, $X=ua^{\mathsf T}+bu^{\mathsf T}$. From $X_{pp}=H(a_p+b_p)$ and the bound, $a_p+b_p=0$. For every $i$, $X_{pi}+X_{ip}=H(a_i+b_i)$ and $|X_{pi}+X_{ip}|\le2d<H$. Thus $b=-a$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+Under the hypotheses of Lemma~\ref{lem:altern}, if the coordinates of $u$ include $H,H-1,\ldots,H-K$ for $1\le K\le\lfloor H/2\rfloor$, then $h(A\otimes A)\ge K$.
+\end{lemma}
+\begin{proof}
+Choose indices $j_0,\ldots,j_K$ with $u_{j_l}=H-l$. Let $X$ be any square-kernel matrix of norm $d<K$. Lemma~\ref{lem:altern} writes $X=ua^{\mathsf T}-au^{\mathsf T}$. Replacing $a$ by $v=a-(a_{j_0}-a_{j_1})u$ preserves $X$, and $v_{j_0}=v_{j_1}=t$.
+
+If $t\ne0$, we show inductively that $v_{j_l}=t$ for all $l\le K$. This holds for $l=0,1$. If $1\le l<K$ and $v_{j_l}=t$, then $l|t|=|X_{j_0j_l}|\le d$ and $l+|t|\le l|t|+1\le d+1$. Also
+\[
+ X_{j_lj_{l+1}}=(H-l)(v_{j_{l+1}}-t)+t .
+\]
+If the difference is nonzero, integrality yields $|X_{j_lj_{l+1}}|\ge H-l-|t|\ge H-d-1>d$, since $H\ge2d+2$. Thus induction holds and $K|t|\le d<K$, a contradiction. Therefore $t=0$; now $X_{j_0i}=Hv_i$ with $|Hv_i|<H$ for every $i$, so $v=0$ and $X=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+Fix $1\le K\le\lfloor H/2\rfloor$ and write $\ell=H-K$. On the same $2H+1$ labels as before, use $P_i+Q_i=0$ and the following extra $H$ rows, one per index:
+\[
+ \begin{cases}
+ Z+Q_i=0,&i<\ell,\\
+ Z+Q_\ell+\sum_{r=1}^{\ell-1}P_r=0,&i=\ell,\\
+ Z+Q_i+P_{i-1}=0,&i>\ell .
+ \end{cases}
+\]
+The matrix is binary. Its kernel is generated by $u$ with $u_{P_i}=1$ for $i<\ell$ and $u_{P_i}=i$ otherwise, $u_{Q_i}=-u_{P_i}$, $u_Z=1$. Thus $h(A)=H$ and Lemma~\ref{lem:block} gives the lower bound $K$. Define $v_Z=0$, $v_{P_i}=0$ for $i<\ell$ and $v_{P_i}=1$ otherwise, $v_{Q_i}=-v_{P_i}$. Up to simultaneous sign reversal the coordinate pairs $(u_i,v_i)$ are $(1,0)$ or $(r,1)$ with $\ell\le r\le H$. Since $Au=0$, we have $A(uv^{\mathsf T}-vu^{\mathsf T})A^{\mathsf T}=0$. Each entry of $uv^{\mathsf T}-vu^{\mathsf T}$ has magnitude zero, one, or $|r-r'|\le K$; the $(P_H,P_\ell)$ entry has magnitude $K$. Hence the upper bound $K$ holds. Lemma~\ref{lem:upper} excludes values outside the prescribed range.
+\end{proof}
+
+\section{A finite audit of the rectangular reduction}
+For $0\le d<H\le J$ and $2d<J$, a feasible normalized grid has the form
+$x_{ij}=i a_j+j b_i$, with $b_1=0$, $a_J=t\ne0$.
+Negation permits $1\le t\le d$. For each fixed $t$ the necessary interval
+\[
+ \left\lceil\frac{-d-it}{J}\right\rceil\le b_i\le
+ \left\lfloor\frac{d-it}{J}\right\rfloor
+\]
+contains at most one integer. If any is empty, this $t$ is excluded.
+For the remaining $t$, each $a_j$ must lie in the intersection over $i$
+of
+\[
+ \left[\left\lceil\frac{-d-jb_i}{i}\right\rceil,
+       \left\lfloor\frac{d-jb_i}{i}\right\rfloor\right].
+\]
+An empty intersection excludes the candidate; otherwise selecting
+integers in these intervals (with $a_J=t$) constructs a nonzero grid.
+This certificate method uses only integer endpoints. A companion
+finite check tests the transition $d=U-1$ and excludes solutions at
+$d=U-2$ where applicable, rather than replacing the general proof.
+For example, it distinguishes the neighboring cases $(H,J)=(6,10)$
+and $(7,10)$. The accompanying check is supplementary and not a
+second independent mathematical proof.
+
+
+\section{Constructive collision certificates}
+The maximum in Theorem~\ref{thm:main} is witnessed by the sparse
+binary factors $C_H,C_J$. For $H=1$, insert $u_1$ in one column.
+For $H\ge2$ outside the exceptional case, insert $u_H$ in one
+column if $U=H$ and use signed half-rounding otherwise.
+In the odd exceptional band, including $H=L$, use the grid in
+Proposition~\ref{prop:even} and its odd extension from
+Lemma~\ref{lem:grid}. For the remaining exceptions use signed
+third-rounding. For Theorem~\ref{thm:spectrum} use the block
+construction and alternating witness in its proof.
+For each resulting integer kernel matrix $X$ of maximum norm $d$,
+set $P_{ij}=\max(X_{ij},0)$ and $Q_{ij}=\max(-X_{ij},0)$.
+Then $P\ne Q$ lie in the alphabet $\{0,\ldots,d\}$ and have
+the same observation $APB^{\mathsf T}=AQB^{\mathsf T}$.
+This gives directly checkable observation collisions rather than
+only a feasibility answer for a normalized positive grid.
+The companion certificate check evaluates
+all sparse measurement rows on the two distinct inputs in 22 mixed
+boundary cases and 110 square-spectrum cases ($2\le H\le21$),
+for a total of 122,760 exact row-output equalities. The certificates
+also give the factor kernel generators and their triangular
+elimination recurrences. They verify these concrete constructions
+only; the general lower bounds remain the mathematical proofs.
+
+\section{Formal verification, interpretation and limitations}
+
+The Lean 4.37.0 development represents an integer matrix as a function on two finite index sets. Its height predicate requires a nonzero kernel witness bounded by the stated height and rules out all smaller bounds. The lemma \texttt{mix\_iff} identifies the product action with the nested row sums in Section~1. The theorem \texttt{exact\_universal\_maximum} in \texttt{ClosedForm.lean} gives the heights of the binary factors and of their product, together with the bound for arbitrary integer matrices of the prescribed heights.
+
+The supplement \texttt{PaperAudit.lean} states the exception using an existentially quantified $L\in\mathbb{N}$. It proves equivalence with the formula in \texttt{ClosedForm.lean}, bounds each binary row sum by three and states the maximum as an attained upper bound. It also combines the construction in \texttt{Spectrum.lean} with the universal square bound to give Theorem~\ref{thm:spectrum} over all dimensions.
+
+The declaration \texttt{integral\_decomposition} in \texttt{RatioLower.lean} states Lemma~\ref{lem:decomp} with the manuscript hypotheses. Only the left kernel generator is required to have a coordinate equal to one. A fresh build and kernel replay covered all 14 modules. The 54 audited declarations in the main development and the four supplement declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The previously reported finite comparison on 4,533 pairs is supplementary. The Python search lies outside the formal proof.
+
+The formula describes maximal retention of alphabet size in the product for given factor heights. Even binary detection can be lost: for example, the square of any height-two matrix has height one. Conversely, if $A$ has positive column count and trivial integer kernel and $B$ has nontrivial kernel, then $AXB^{\mathsf T}=0$ implies $XB^{\mathsf T}=0$, so $h(A\otimes B)=h(B)$ by a row witness. This full-rank case is not part of the two-height formula. The present results do not determine the complexity of finding $h(A)$, optimal matrix dimensions, or the full spectrum for unequal factors. The latter and higher Kronecker powers remain possible follow-up problems.
+
+\paragraph{Research contributions and AI assistance.}
+Tae Coshida is the independent project lead (PI), setting research direction and objectives, commissioning verification, coordinating the research record and making dissemination decisions. OpenAI ChatGPT research tools carried out most of the mathematical discovery, proof development, Lean formalization, computation, literature review and drafting, including the audit of the written proof against the formal statements. Coshida has not personally verified the mathematical proof. The recorded Lean build, kernel replay and AI-assisted mathematical audits provide the stated verification evidence; they do not constitute human peer review. The full texts of \cite{mow,liliu} remain to be compared. No claim of priority or established novelty is made.
+
+\paragraph{License.}
+The original manuscript is made available under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license} to the extent that applicable rights are held by the contributor. Third-party works are not relicensed.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lindstrom} B. Lindstr\"om, On a combinatorial problem in number theory, \emph{Canadian Mathematical Bulletin} 8 (1965), 477--490. \href{https://doi.org/10.4153/CMB-1965-034-2}{doi:10.4153/CMB-1965-034-2}.
+\bibitem{bshouty} N. H. Bshouty, Optimal algorithms for the coin weighing problem with a spring scale, \emph{Proceedings of COLT} (2009).
+\bibitem{mow} W. H. Mow, Recursive constructions of detecting matrices for multiuser coding: a unifying approach, \emph{IEEE Transactions on Information Theory} 55 (2009), 93--98. \href{https://doi.org/10.1109/TIT.2008.2008139}{doi:10.1109/TIT.2008.2008139}.
+\bibitem{liliu} M. Li and Q. Liu, Fast code design for overloaded code-division multiplexing systems, \emph{IEEE Transactions on Vehicular Technology} 65 (2016), 447--452. \href{https://doi.org/10.1109/TVT.2015.2393434}{doi:10.1109/TVT.2015.2393434}.
+\bibitem{pad} P. Pad, F. Marvasti, K. Alishahi and S. Akbari, A class of errorless codes for over-loaded synchronous wireless and optical CDMA systems, arXiv:0801.4706.
+\bibitem{alishahi} K. Alishahi, S. Dashmiz, P. Pad, F. Marvasti, M. H. Shafinia and M. Mansouri, The enigma of CDMA revisited, arXiv:1005.0677 (2010).
+\bibitem{mashayekhi} O. Mashayekhi and F. Marvasti, Uniquely decodable codes with fast decoder for overloaded synchronous CDMA systems, \emph{IEEE Transactions on Communications} \textbf{60} (2012), 3145--3149. \url{https://omidm.net/materials/overloaded-codes.pdf}.
+\bibitem{soleymani} M. Soleymani and T. Javidi, A non-adaptive algorithm for the quantitative group testing problem, \emph{Proceedings of Machine Learning Research} 247 (2024), 4574--4592.
+\bibitem{jokar} S. Jokar and V. Mehrmann, Sparse representation of solutions of Kronecker product systems, arXiv:0902.4587 (2009).
+\bibitem{ojiro} N. Ojiro and H. Matsui, Minimum weights of codes over integer residue rings generated by Kronecker products of certain integer matrices, \emph{Advances in Mathematics of Communications} 19 (2025), 891--902. \href{https://doi.org/10.3934/amc.2024030}{doi:10.3934/amc.2024030}; corrected version arXiv:2612.20525.
+\end{thebibliography}
+\end{document}

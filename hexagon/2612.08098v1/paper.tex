@@ -1,0 +1,733 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\def\DoNotLoadEpstopdf{}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D56}
+\definecolor{cite}{HTML}{185C66}
+\usepackage[colorlinks,linkcolor=ink,citecolor=cite,urlcolor=cite]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\alph*)},leftmargin=2em}
+\setlist[itemize]{leftmargin=1.5em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Simultaneous realization and face exchange}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdfauthor={Tae Coshida},pdftitle={Simultaneous realization and optimal face-exchange distances}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\pos}{pos}
+\DeclareMathOperator{\gcdop}{gcd}
+
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Simultaneous Realization of Finite Abelian Groups and Optimal Face-Exchange Distances in Simplicial Complexes\par}
+\medskip
+{\large Tae Coshida\par}
+{\small Independent Researcher\par}
+{\small ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}\par}
+\medskip
+{\small 26 December 2026 \quad$\cdot$\quad Preprint}
+\end{center}
+
+\begin{abstract}
+We characterize the possible homology of the common intersection of
+rational simplicial $d$-trees with prescribed finite abelian homology,
+under a uniform size bound. If the intersection is missing $k$ top faces
+from each tree, the criterion is that each prime-power layer of every
+target group exceed the corresponding layer of the common torsion
+subgroup by an integer between $0$ and $k$. For two groups, minimizing
+over their representatives, the least number of single-face exchanges
+is the largest absolute difference between corresponding layer dimensions.
+For finitely many groups the analogous common deficit equals the diameter
+in this metric. The construction uses one vertex set, controls all
+subsets of the added faces, and attains the leading vertex cost for the
+largest group as $d$ tends to infinity.
+\end{abstract}
+
+\section{Introduction}
+How much of a simplicial complex can remain fixed while its homology
+changes? We ask this for rational simplicial trees. With the dimension
+and vertex set fixed, a single exchange removes one top face and adds
+another. The homology constrains such exchanges through all prime powers,
+even when reduction modulo every prime gives the same ranks at the two
+endpoints.
+All logarithms in this paper are base $2$, and all homology groups are reduced integral homology $\widetilde{H}_*(-;\Z)$, abbreviated $H(X) := \widetilde{H}_{d-1}(X;\Z)$. We take $d\ge2$, $n\ge d+1$ and write
+\[
+  R = R(n,d) := \binom{n-1}{d}, \qquad b = B(n,d) := \binom{n-2}{d}.
+\]
+A \emph{rational $d$-tree} on $[n] = \{0,\dots,n-1\}$ is a simplicial complex containing all faces of cardinality at most $d$, no faces of cardinality exceeding $d+1$, and exactly $R$ faces of dimension $d$ (cardinality $d+1$) whose boundaries are linearly independent over $\Q$.
+
+For a finite abelian group $G$, a prime $p$, and an integer $a \ge 1$, define
+\[
+  u_{p,a}(G) := \dim_{\F_p}\!\bigl(p^{a-1}G / p^a G\bigr),
+\]
+and for two finite abelian groups $G, G'$, define the $\ell^\infty$ profile distance
+\[
+  D(G, G') := \max_{p,\; a \ge 1} \bigl|u_{p,a}(G) - u_{p,a}(G')\bigr|.
+\]
+Note that $u_{p,a}(G)$ is the number of $p$-primary cyclic summands of $G$ of order at least $p^a$, so taking successive differences $u_{p,a}(G) - u_{p,a+1}(G)$ uniquely determines the isomorphism class of $G$.
+
+For instance $(\Z/4)^2$ and $(\Z/2)^2$ agree at the first layer for
+each prime. At $p=2$, $a=2$ their layer dimensions differ by two.
+The least number of exchanges will be exactly two when we can choose
+the trees and use sufficiently many vertices.
+
+\paragraph{Earlier results.}
+The single-group bounds in \cite[Theorem~1]{unsigned} and
+\cite[Corollary~1.6]{CoshidaV3} give the fixed-dimensional order of
+the vertex cost. Coshida~\cite[Theorems~1.2 and 1.3]{CoshidaV3} also
+allows independent removal of cyclic summands by one exchange apiece.
+Thus for an integrally acyclic endpoint the number of nonunit invariant
+factors already gives an attainable cost within the corresponding
+capacity. The matching lower bound follows by reduction at a prime
+dividing the smallest nonunit factor. This special case was recorded
+in the preliminary note~\cite{T2}.
+
+Invariant-factor interlacing for row adjunction and rank-one updates
+is classical~\cite{Thompson1979,Thompson1980}. Fink and Moci
+\cite[Propositions~5.2 and 6.1]{FM} describe cyclic-kernel quotients
+locally and globally. The issue here is to implement all the required
+relations as individual faces in a single simplex with a prescribed
+common intersection. We combine the separated lists of
+\cite[Corollary~3.6]{CoshidaV3} with a bounded number of simultaneous
+integer calculations and use a transposed presentation for high
+dimensions. Houlberg's colored paths in multiway tables
+\cite[\S\S3.3--3.5]{Houlberg2026} are an earlier example of isolating
+successive connections by colors. His cyclic torsion example
+\cite[\S4.5]{Houlberg2026} uses a join of three-point sets.
+We include the list argument in the appendix.
+\section{Main Results}\label{sec:main}
+
+\begin{theorem}[Common intersection and simultaneous realization]\label{thm:C1}
+Fix an integer $m \ge 2$. There exists a positive constant $c_m > 0$, depending only on $m$, with the following property. Let $d \ge 2$, $n \ge d+4$, and $k \ge 0$ be integers, and prescribe finite abelian groups $G_1, \dots, G_m, T$ (allowing trivial groups and repetitions). Assume the size condition
+\begin{equation}\label{eq:C1-size}
+  1 + k + \sum_{i=1}^m \log |G_i| \;\le\; c_m \binom{n-2}{d}.
+\end{equation}
+Then there exist rational $d$-trees $X_1, \dots, X_m$ on the same vertex set $[n]$, with $H(X_i) \cong G_i$ for each $i$, whose common intersection $Y = \bigcap_{i=1}^m X_i$ contains exactly $R - k$ faces of dimension $d$ and satisfies $H(Y) \cong \Z^k \oplus T$, if and only if
+\begin{equation}\label{eq:C1-profile}
+  u_{p,a}(T) \;\le\; u_{p,a}(G_i) \;\le\; u_{p,a}(T) + k
+  \qquad\text{for all } 1 \le i \le m,\text{ all primes } p,\text{ and all } a \ge 1.
+\end{equation}
+The following refinements hold.
+\begin{itemize}
+  \item Necessity of~\eqref{eq:C1-profile} holds unconditionally, without~\eqref{eq:C1-size}.
+  \item In the construction, when $k \ge 1$, one may require $mk$ pairwise distinct $d$-faces $F_{j,i}$ ($1 \le j \le k$, $1 \le i \le m$) outside $Y$ such that $X_i = Y \cup \{F_{1,i}, \dots, F_{k,i}\}$ for every $i$, and such that every transversal (picking one face $F_{j,i_j}$ for each $j$) yields a rational $d$-tree. For $k = 0$, all $X_i$ coincide.
+
+  \item For $k>0$, write $X_S$ for $Y$ with any subset $S$ of these
+  options included, identifying faces with their labels $(j,i)$.
+  For all such $S$ simultaneously the homology and face count are
+  given by \eqref{eq:AS-target} with the explicit matrices of
+  Section~\ref{sec:slot}.
+\end{itemize}
+\end{theorem}
+We prescribe the isomorphism type of $T$, with no specified maps to the
+$G_i$. Throughout, an exchange path consists of rational trees on one
+vertex set, with one replacement at each step.
+\begin{corollary}[Sharp face-exchange distance]\label{cor:C2}
+Fix $m \ge 2$ and finite abelian groups $G_1, \dots, G_m$. Let
+\[
+  \Delta := \max_{1 \le i, i' \le m} D(G_i, G_{i'})
+\]
+be their profile diameter.
+\begin{enumerate}
+  \item For fixed $d \ge 2$ with the vertex count $n$ free, the minimum $k$ such that $G_1, \dots, G_m$ admit a realization with $R-k$ common top faces (with $T$ allowed to vary) equals $\Delta$. The same holds for a fixed $n \ge d+4$ whenever~\eqref{eq:C1-size} holds with $k = \Delta$.
+  \item For a pair $(G_1,G_2)$ and fixed $d\ge2$, with $n$ free or fixed as in (a), the minimum number of single $d$-face replacements connecting two rational $d$-trees representing $G_1$ and $G_2$ (allowing the endpoint representatives to be chosen) equals $D(G_1, G_2)$.
+  \item In the constructed realization of $(G_1, G_2)$ with $k = D(G_1, G_2)$, the $2^k$ rational $d$-trees formed by choosing either $F_{j,1}$ or $F_{j,2}$ in each slot $j \in \{1,\dots,k\}$ form a Boolean cube whose face-exchange distances equal Hamming distances. Along every monotone path from $X_1$ to $X_2$ in this cube, the profile distance $D$ between any two vertices on the path equals their path distance.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Uniform vertex cost]\label{cor:C3}
+Fix $m \ge 2$. For finite abelian groups $G_1,\ldots,G_m$, at least one nontrivial, let $N_d = N_d(G_1, \dots, G_m)$ denote the smallest vertex count $n\ge d+1$ for which $G_1, \dots, G_m$ admit a realization by rational $d$-trees with $R-\Delta$ common top faces, allowing $T$ to vary and imposing no size bound. Put $L := \max_{1 \le i \le m} \log |G_i| \ge 1$.
+\begin{enumerate}
+  \item As $d \to \infty$,
+  \[
+    N_d = \bigl(1 + o_m(1)\bigr)\, d\, \Phi^{-1}\!\bigl(L^{1/d}\bigr),
+    \qquad \Phi(t) := \frac{t^t}{(t-1)^{t-1}} \;\;(t > 1), \quad \Phi(1) := 1,
+  \]
+  uniformly over all such choices of $G_1, \dots, G_m$.
+  \item For fixed $d \ge 2$ and fixed $m \ge 2$, $N_d = \Theta_{d,m}(L^{1/d})$.
+\end{enumerate}
+\end{corollary}
+
+The minimization in Corollary~\ref{cor:C2} is essential. Distinct
+representatives of one group have positive exchange distance and equal
+profiles. For $m>2$ our construction need not optimize every pair.
+For instance if $G_1=G_2\ne G_3$, then its first two trees have
+distinct option faces despite their identical labels. The constant $c_m$ below
+is only sufficient, and we draw no converse from failure of the size
+bound. Corollary~\ref{cor:C3} has the same leading term as the
+one-group theorem~\cite[Theorem~1.7]{CoshidaV3}.
+\section{Necessity and Single-Slot Interlacing}\label{sec:slot}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:C1}]
+Suppose $X_1, \dots, X_m$ are rational $d$-trees on $[n]$ with $H(X_i) \cong G_i$, intersecting in $Y$ with $R - k$ top faces and $H(Y) \cong \Z^k \oplus T$. The argument applies for $n\ge d+1$. The top boundaries of any intersection are independent over $\Q$, as they belong to one tree. The cycle coordinates of Section~\ref{sec:transpose} thus give free rank $k$ when $R-k$ top faces remain. Because $Y$ has the complete $(d-1)$-skeleton, the boundary map $\partial_d$ of $Y$ is a restriction of that of each $X_i$. Since $X_i$ is obtained from $Y$ by adding $k$ faces of dimension $d$, there is a short exact sequence
+\[
+  0 \longrightarrow K_i \longrightarrow H(Y) \longrightarrow H(X_i) \longrightarrow 0,
+\]
+where $K_i$ is generated by the classes of the $k$ added $d$-simplex boundaries (hence is at most $k$-generated). Because $H(X_i) \cong G_i$ is finite, the kernel $K_i$ must have rank $k$ and its projection to the free quotient $H(Y)/T \cong \Z^k$ is injective (in fact, has finite index). Indeed the composite from $\Z^k$ on the added boundaries to this free quotient is a full-rank square map, so is injective. Consequently, $K_i \cap T = 0$, so the quotient map $H(Y) \to H(X_i)$ restricts to an \emph{injection} $T \hookrightarrow G_i$.
+
+For any finite abelian group $A$, the exact sequence $0 \to A[p] \to A \xrightarrow{p} pA \to 0$ (or simply counting $p$-primary cyclic summands of order $\ge p^a$) gives $u_{p,a}(A) = \dim_{\F_p} (p^{a-1}A)[p]$. An injection $T \hookrightarrow G_i$ induces an injection $(p^{a-1}T)[p] \hookrightarrow (p^{a-1}G_i)[p]$, so $u_{p,a}(T) \le u_{p,a}(G_i)$.
+
+For the upper bound, since $H(Y) \cong \Z^k \oplus T$ surjects onto $G_i$, the layer group $p^{a-1}H(Y) / p^a H(Y) \cong (\Z/p\Z)^k \oplus (p^{a-1}T/p^a T)$ surjects onto $p^{a-1}G_i / p^a G_i$. Comparing $\F_p$-dimensions yields $u_{p,a}(G_i) \le k + u_{p,a}(T)$. This proves~\eqref{eq:C1-profile}.
+\end{proof}
+
+\subsection{Explicit one-slot interlacing presentation}
+
+Assume now that~\eqref{eq:C1-profile} holds. For any finite abelian group, list its invariant factors in decreasing divisibility order, padded with trailing $1$'s to a common length. The $h$-th factor is divisible by $p^a$ if and only if $u_{p,a} \ge h$. Therefore~\eqref{eq:C1-profile} is equivalent to the interlacing condition
+\[
+  g_{i,\, h+k} \mid t_h \mid g_{i,\, h} \qquad\text{for all } 1 \le i \le m,\; h \ge 1,
+\]
+where $(g_{i,h})$ and $(t_h)$ denote the padded invariant-factor lists of $G_i$ and $T$.
+
+If $k = 0$, then~\eqref{eq:C1-profile} forces $G_i \cong T$ for all $i$. We handle this degenerate case at the end of Section~\ref{sec:programs} by running one dummy slot and fixing a single option permanently.
+
+
+Assume $k>0$. Let $l$ be the largest number of nonunit invariant
+factors of any target. The profile condition ensures that $T$ needs
+at most $l$ as well. Pad to exactly $l$ entries, allowing $l=0$.
+Slot $j$, $1\le j\le k$, uses indices $j,j+k,j+2k,\ldots$ through
+$l$. In this slot write $a_{i,1},\ldots,a_{i,r}$ for the entries
+of target $i$ and $b_1,\ldots,b_r$ for those of $T$. With
+$a_{i,r+1}=1$ we obtain
+\begin{equation}\label{eq:slot-interlace}
+  a_{i,\ell+1} \mid b_\ell \mid a_{i,\ell} \qquad (1 \le \ell \le r,\; 1 \le i \le m).
+\end{equation}
+On generators $y_1, \dots, y_r, z$ for this slot, impose the $r$ permanent relations $b_\ell y_\ell = 0$ ($1 \le \ell \le r$). For each option $i \in \{1,\dots,m\}$, define the additional relation
+\begin{equation}\label{eq:slot-rel}
+  w_i := \sum_{\ell=1}^r c_{i,\ell}\, y_\ell + A_i z = 0,
+  \qquad\text{where}\quad
+  c_{i,\ell} := \prod_{h=\ell+1}^r \frac{a_{i,h}}{b_h}, \qquad
+  A_i := \prod_{h=1}^r \frac{a_{i,h}}{b_h},
+\end{equation}
+with the empty product equal to $1$. Note that $c_{i,\ell} \mid a_{i,\ell+1} \mid b_\ell$ and $A_i \ge 1$. Indeed $c_{i,r}=1$ when $r>0$, and descending induction uses $c_{i,\ell-1}=(a_{i,\ell}/b_\ell)c_{i,\ell}$ for $\ell\ge2$.
+
+\begin{lemma}[Minor verification for one slot]\label{lem:slot-snf}
+Fix a slot $j$ and an option $i \in \{1,\dots,m\}$, and drop the index $i$ for readability. Let $M$ be the $(r+1) \times (r+1)$ integer relation matrix on rows $(y_1,\dots,y_r,z)$ whose columns are $b_1 e_1, \dots, b_r e_r$, and $w = (c_1, \dots, c_r, A)^\top$. Then the Smith normal form of $M$ has diagonal entries $(a_1, \dots, a_r, 1)$ (up to ordering).
+\end{lemma}
+
+\begin{proof}
+
+For $r=0$ the matrix is $(1)$. Henceforth assume $r\ge1$.
+We determine the $p$-adic valuation $v_p$ of the greatest common divisor of all $t \times t$ minors of $M$ for every prime $p$ and every $1 \le t \le r+1$. Write $\alpha_h = v_p(a_h)$ and $\beta_h = v_p(b_h)$, so $\alpha_1 \ge \beta_1 \ge \alpha_2 \ge \beta_2 \ge \dots \ge \alpha_r \ge \beta_r \ge \alpha_{r+1} = 0$. Put $C_\ell = v_p(c_\ell) = \sum_{h > \ell} (\alpha_h - \beta_h)$ and $C_0 = v_p(A) = \sum_{h \ge 1} (\alpha_h - \beta_h)$. Note that $C_0 \ge C_1 \ge \dots \ge C_r = 0$.
+
+Fix $t = r - \ell + 1$ with $1 \le \ell \le r$. We claim the minimum $p$-adic valuation of a $t \times t$ minor of $M$ is $\sum_{h=\ell+1}^{r} \alpha_h$ (and for $t = r+1$, it is $\sum_{h=1}^r \alpha_h$).
+\begin{itemize}
+  \item \emph{Attainment.} Select rows $\{\ell, \ell+1, \dots, r\}$ and columns $\{w, b_{\ell+1} e_{\ell+1}, \dots, b_r e_r\}$. The resulting submatrix is lower triangular with diagonal entries $(c_\ell, b_{\ell+1}, \dots, b_r)$, whose valuation is
+  \[
+    C_\ell + \sum_{h=\ell+1}^r \beta_h = \sum_{h=\ell+1}^r (\alpha_h - \beta_h) + \sum_{h=\ell+1}^r \beta_h = \sum_{h=\ell+1}^r \alpha_h.
+  \]
+  For $t = r+1$, $\det M = A \prod_{h=1}^r b_h = \prod_{h=1}^r a_h$, giving valuation $\sum_{h=1}^r \alpha_h$.
+  \item \emph{Lower bound.} Consider any nonzero $t \times t$ minor of $M$. If it does not use the column $w$, it is a product of $t$ distinct entries $b_h$, whose valuation is at least the sum of the $t$ smallest valuations $\beta_h$, namely $\sum_{h=\ell}^r \beta_h \ge \sum_{h=\ell+1}^r \alpha_h$ (since $\beta_h \ge \alpha_{h+1}$).
+
+  If the minor uses the column $w$ and expands along it at row $q$ (with $q = 0$ representing the last row $z$), the remaining $t-1$ entries are distinct $b_h$'s ($h \neq q$), and the valuation is $C_q + \sum_{h \in I} \beta_h$ where $|I| = t-1$ and $q \notin I$.
+  \begin{itemize}
+    \item If $q \le \ell$ (including $q = 0$), then $C_q \ge C_\ell$ and $\sum_{h \in I} \beta_h \ge \sum_{h=\ell+1}^r \beta_h$, giving valuation at least $C_\ell + \sum_{h=\ell+1}^r \beta_h = \sum_{h=\ell+1}^r \alpha_h$.
+    \item If $q > \ell$, then the $t-1 = r - \ell$ smallest $\beta_h$ with $h \neq q$ are $\{\beta_\ell, \dots, \beta_r\} \setminus \{\beta_q\}$, so $\sum_{h \in I}\beta_h \ge \sum_{h=\ell+1}^r \beta_h + \beta_\ell - \beta_q$. Since $\alpha_h \le \beta_{h-1}$ for $h\ge2$, the telescoping sum gives
+    \[
+      C_\ell - C_q = \sum_{h=\ell+1}^q (\alpha_h - \beta_h) \le \sum_{h=\ell+1}^q (\beta_{h-1} - \beta_h) = \beta_\ell - \beta_q.
+    \]
+    Hence $C_q + \sum_{h \in I}\beta_h \ge C_\ell + \sum_{h=\ell+1}^r \beta_h = \sum_{h=\ell+1}^r \alpha_h$.
+  \end{itemize}
+\end{itemize}
+For $t = 1$, taking $w$ at row $r$ gives $c_r = 1$ (valuation $0$). Taking successive differences of the determinantal-divisor valuations gives invariant-factor valuations $0, \alpha_r, \dots, \alpha_1$ at every prime $p$. This proves the lemma.
+\end{proof}
+
+Taking the direct sum over all $k$ slots, let $A_S$ denote the block-diagonal integer matrix consisting of all permanent diagonal columns $b_\ell y_\ell$ together with the columns $w_i$ selected by a subset $S \subseteq \{1,\dots,k\} \times \{1,\dots,m\}$. For each $i$, taking $S_i = \{(j,i) : 1 \le j \le k\}$ yields $\coker A_{S_i} \cong G_i$ and $\ker A_{S_i} = 0$. For $S = \emptyset$, $\coker A_\emptyset \cong \Z^k \oplus T$ and $\ker A_\emptyset = 0$. For any transversal $S$, $\ker A_S = 0$ and $\coker A_S$ is finite (since every $A_i \ge 1$). Our simplicial realization will satisfy, for \emph{every} subset $S$,
+\begin{equation}\label{eq:AS-target}
+  \widetilde{H}_{d-1}(X_S;\Z) \cong \coker A_S, \qquad
+  \widetilde{H}_d(X_S;\Z) \cong \ker A_S, \qquad
+  f_d(X_S) = R - k + |S|,
+\end{equation}
+with all other reduced integral homology groups trivial.
+
+Here $f_d$ counts faces of dimension $d$. We will realize the entire
+matrix up to changes of integral bases and addition or removal of
+identity blocks. This distinction matters for subsets with more than
+one choice in a slot, which can have nonzero top homology.
+\section{Sparse Simplex Presentation and Transpose Rule}\label{sec:transpose}
+
+Order the vertex set as $[n] = \{0\} \sqcup U$, with root vertex $0$ and $|U| = n - 1$. For a construction dimension $2\le q\le n-1$, choose a family of active $q$-subsets $\mathcal{R} \subseteq \binom{U}{q}$ and a family of nonroot $(q+1)$-subsets $\mathcal{E} \subseteq \binom{U}{q+1}$. Form the simplicial complex $X(\mathcal{R}, \mathcal{E})$ consisting of the complete $(q-1)$-skeleton on $[n]$, the root $q$-faces $\{0\} \cup Q$ for all $Q \in \binom{U}{q} \setminus \mathcal{R}$, and the nonroot $q$-faces $\mathcal{E}$.
+
+As in Coshida~\cite[Proposition~2.1]{CoshidaV3}, projection onto $q$-subsets of $U$ identifies $(q-1)$-cycles with $\Z^{\binom{U}{q}}$, where the lift of a basis element $Q$ is $\partial[0,Q]$. This map is injective since a cycle supported on faces containing $0$ has each coefficient zero, by inspecting its boundary on faces avoiding $0$. Eliminating the unit columns corresponding to root faces $\{0\} \cup Q$ ($Q \notin \mathcal{R}$) leaves the rectangular presentation matrix $P = P(\mathcal{R}, \mathcal{E})$ indexed by $\mathcal{R} \times \mathcal{E}$ with entries
+\begin{equation}\label{eq:P-def}
+  P_{Q, F} = \begin{cases}
+    (-1)^{\pos_F(x)} & \text{if } F=Q\cup\{x\},\quad x\notin Q, \\
+    0 & \text{otherwise,}
+  \end{cases}
+\end{equation}
+where $\pos_F(x) \in \{0, \dots, q\}$ is the $0$-indexed position of $x$ in $F$. Thus $\widetilde{H}_{q-1}(X;\Z) \cong \coker P$, $\widetilde{H}_q(X;\Z) \cong \ker P$, all other reduced homology groups vanish, and $f_q(X) = \binom{n-1}{q} - |\mathcal{R}| + |\mathcal{E}|$. In degrees below $q-1$ the relevant boundary maps agree with those of the simplex. Implementing a zero relation on an active coordinate $Q \in \mathcal{R}$ is achieved by adding the root face $\{0\} \cup Q$ (i.e., deleting row $Q$ from $P$).
+
+\begin{lemma}[Transpose rule]\label{lem:transpose}
+Let $q \in \{2, \dots, n-4\}$ and set $d = n - q - 2$. Given $\mathcal{R} \subseteq \binom{U}{q}$ and $\mathcal{E} \subseteq \binom{U}{q+1}$, define
+\[
+  \mathcal{R}^* := \{U \setminus F : F \in \mathcal{E}\} \subseteq \binom{U}{d}, \qquad
+  \mathcal{E}^* := \{U \setminus Q : Q \in \mathcal{R}\} \subseteq \binom{U}{d+1}.
+\]
+Then the presentation matrix $P(\mathcal{R}^*, \mathcal{E}^*)$ equals $P(\mathcal{R}, \mathcal{E})^\top$ up to multiplying each row and each column by $\pm 1$. In particular, deleting a designated row $Q \in \mathcal{R}$ from $P(\mathcal{R}, \mathcal{E})$ corresponds in $X(\mathcal{R}^*, \mathcal{E}^*)$ to deleting the designated nonroot $d$-face $U \setminus Q \in \mathcal{E}^*$.
+\end{lemma}
+
+\begin{proof}
+We have $U \setminus F \subset U \setminus Q$ if and only if $Q \subset F$. Write $F = Q \cup \{x\}$ with $x \in U \setminus Q$. Then $\pos_F(x)$ counts elements of $Q$ less than $x$, while $\pos_{U \setminus Q}(x)$ counts elements of $U \setminus Q$ less than $x$. Their sum is $\pos_U(x)$. Using $\sigma(A) := (-1)^{\sum_{u \in A} \pos_U(u)}$, note that
+\[
+  \sigma(F) \sigma(Q) = (-1)^{\pos_U(x)} = (-1)^{\pos_F(x) + \pos_{U\setminus Q}(x)}.
+\]
+Thus $P(\mathcal{R}^*, \mathcal{E}^*)_{U\setminus F,\, U\setminus Q} = \sigma(F)\sigma(Q)\, P(\mathcal{R}, \mathcal{E})_{Q, F}$, proving the matrix identity. The deletion correspondence is immediate.
+\end{proof}
+
+This is the complement sign calculation underlying combinatorial
+Alexander duality~\cite[Theorem~1.1 and Lemma~2.1]{BjornerTancer2009}.
+It takes a row deletion to a face deletion. Section~\ref{sec:programs}
+uses the complementary set of choices before transposing to make
+each desired choice an addition.
+\section{Bounded-Register Programs on Separated Lists}\label{sec:programs}
+
+We adapt the track framework of Coshida~\cite[Definition~5.1]{CoshidaV3} to support $W = m + 3$ registers simultaneously, using
+\[
+  h := 8 + W + 9 = m + 20
+\]
+auxiliary columns (consisting of $8$ color columns, $W$ register columns, and $9$ work columns for copy/addition gadgets).
+
+A \emph{position} $\tau$ consists of a $(q-2)$-set $S_\tau$ of main vertices, a block $B_\tau$ of $h$ auxiliary vertices (one per column, with disjoint vertex pools for different columns), and distinct incoming and outgoing colors $c_\tau, c_{\tau+1}$ among the $8$ color columns. The main and auxiliary vertex sets are disjoint. All main vertices precede all auxiliary vertices in the vertex order. A \emph{separated track} of length $N$ satisfies the following conditions adapted from \cite[Definition~5.1]{CoshidaV3} to $h$ columns.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+  \item $c_\tau \neq c_{\tau+1}$ for all $1 \le \tau \le N$;
+  \item if $S_\sigma = S_\tau$ and $|B_\sigma \cap B_\tau| \ge 2$, then $\sigma = \tau$;
+  \item for each $1 \le \tau < N$ with $e = c_{\tau+1}$, one of the following holds.
+  \begin{itemize}
+    \item \emph{Move.} $B_{\tau+1} = B_\tau$, $V_\tau = S_\tau \cup S_{\tau+1}$ has size $q-1$, and if $S_\sigma \subset V_\tau$, $|B_\sigma \cap B_\tau| \ge 2$, and $e \in \{c_\sigma, c_{\sigma+1}\}$, then $\sigma \in \{\tau, \tau+1\}$.
+    \item \emph{Change of block.} $S_{\tau+1} = S_\tau$, and $B_\tau \cap B_{\tau+1}$ consists of a single vertex lying in column $e$.
+  \end{itemize}
+\end{enumerate}
+
+At position $\tau$, writing $\langle x, y \rangle$ for the signed active coordinate $S_\tau \cup \{x, y\}$ (with reversal negating the sign), a live register $r_i$ has input $\langle r_i, c_\tau \rangle$ and output $\langle r_i, c_{\tau+1} \rangle$. Only explicitly declared pairs are active, and we treat a missing pair as zero. Every included triangle $xyz$ inside $B_\tau$ (i.e., face $S_\tau \cup \{x,y,z\}$) yields the relation $\langle x,y\rangle + \langle y,z\rangle = \langle x,z\rangle$, because deleting a main vertex leaves three auxiliary vertices and vanishes.
+
+
+\subsection{Local operations}
+At each position there is one operation. A live register that it leaves
+unchanged uses the triangle $r_i c_\tau c_{\tau+1}$, with the pair of
+colors inactive. No register is declared at a position where it is
+absent on both sides. We abbreviate $\langle x,y\rangle$ by $xy$.
+A birth declares an output only, and a drop retains only the input,
+with no constraint. A zero test is a drop with the corresponding root
+face included permanently or made selectable. A birth may also be
+marked for a selectable root face.
+
+To copy $xy$ to $uv$ on four distinct vertices use two private
+vertices $a,b'$ and the pairs
+\[
+ xy,\quad ay,\quad ab',\quad ub',\quad uv.
+\]
+Insert the triangle on the union of each two successive pairs.
+The unused chords are $xa,yb',au,b'v$. They are absent since the
+only active pairs involving the private vertices are the three displayed
+internal pairs. The equations successively identify the five values.
+For an ordinary copy use a fresh register as destination, so the
+registers and the two colors give four distinct vertices.
+
+To add two inputs, take three work vertices $u,v,w$ and use separate
+copies to $uv$ and $vw$. Their triangle defines $uw$, which is copied
+to the output. These three copies use six more private vertices.
+Each individual copy has disjoint source and destination endpoints.
+The inputs may coincide, and the output can overwrite an input because
+input and output colors differ. The nine work columns therefore suffice
+also for doubling. Within a position the four triangles of each copy
+are distinct and have private vertices. The addition triangle uses
+only the three work vertices, whereas each pass uses two colors and
+one register. These faces are all distinct.
+
+\subsection{Transport and elimination}
+For each register live across a step, let $e=c_{\tau+1}$. On a move
+insert
+\[
+ V_\tau\cup\{r_i,e\}.
+\]
+Deleting an auxiliary vertex leaves just one auxiliary vertex, hence
+an inactive row. A surviving row must use the displayed pair of
+vertices. By (T3) it belongs to one of the two adjacent positions,
+because a register-color pair always uses an incident color.
+Both intended terms occur. Their relative sign depends only on the
+two deleted main vertices since the auxiliary vertices come last.
+Thus the transport sign is common to all registers on this step.
+
+On a change of block use $S_\tau\cup\{r_i^{\rm old},r_i^{\rm new},e\}$.
+The two register vertices belong to the same column, a pair never
+declared active. The remaining two terms give equality in oriented
+coordinates. Multiplying every pair at each position by the product
+of preceding transport signs makes all links equalities. Each local
+relation is homogeneous, so this only rescales its column by a sign.
+
+Condition (T2) assigns every active pair and every local triangle to a
+unique position. A move face has two auxiliary vertices, and these
+determine the color and register. Its surviving positions determine the
+step by (T3). A block link has three auxiliary vertices with a repeated
+column, which distinguishes it from a local triangle. Its two pairs
+with $e$ determine the adjacent positions by (T2). Thus there are no
+duplicated links or unintended relations.
+
+Keep the marked coordinates for the moment, adding a unit column for
+each enforced zero. A unit pivot is an integral row and column reduction
+splitting off a $1$ block. In chronological order every link defines
+a new input, every pass defines an output, and the intermediate pairs
+and outputs of a copy or addition are defined successively with unit
+coefficients. Eliminating them leaves the free births as generators
+and exactly the enforced tests as relations. Equivalently, pivoting
+first on the zero-test columns deletes the tested rows. The two
+procedures show stable integral equivalence for every selection,
+including equality of kernels and cokernels up to isomorphism and
+preservation of the difference between the column and row counts.
+\paragraph{Direct and transposed programs.}
+Multiplication by a positive integer $t$ takes a copy of the source followed by at most $\lfloor \log t \rfloor$ doublings and $\lfloor \log t \rfloor$ additions (binary expansion), using at most $1 + 2 \log t$ operations. We process slots serially, dropping all live registers between slots.
+\begin{itemize}
+  \item \textbf{Direct program ($q = d$).} For each slot, introduce $z$, compute the $m$ accumulators $A_i z$, and drop $z$. For each $\ell = 1, \dots, r$, introduce $y_\ell$, impose the permanent zero test $b_\ell y_\ell = 0$, add $c_{i,\ell} y_\ell$ to accumulator $i$ for each $i = 1,\dots,m$, and drop $y_\ell$. At the end of the slot, mark the $m$ accumulators for selectable zero tests and drop them. This directly realizes~\eqref{eq:AS-target} in dimension $d$.
+  \item \textbf{Transposed program ($q = n - d - 2$).} For each slot, create $m$ free births $x_1, \dots, x_m$ with marked output coordinates. Impose the permanent zero tests
+  \[
+    \sum_{i=1}^m A_i x_i = 0, \qquad b_\ell y_\ell + \sum_{i=1}^m c_{i,\ell} x_i = 0 \quad (1 \le \ell \le r),
+  \]
+  introducing $y_\ell$ only as needed and computing one sum at a time. To realize a subset $S$ of options, impose root faces on the marked births \emph{outside} $S$. Eliminating those births leaves the relation matrix $A_S^\top$ (up to unit summands). Applying Lemma~\ref{lem:transpose} yields~\eqref{eq:AS-target} in dimension $d$.
+\end{itemize}
+
+In detail, the low-dimensional nonroot columns in the second program
+are fixed. After imposing the permanent tests and deleting the
+unselected birth rows, the low-dimensional generators are the
+$y_\ell$ and selected $x_i$ in each slot. The displayed tests have
+coefficient matrix $A_S^\top$ on them. Transpose the actual sparse
+matrix. Transposing the integral basis changes and unit blocks gives
+stable equivalence to $A_S$. On this high-dimensional side the active
+rows are fixed and each selected birth contributes exactly the nonroot
+face complementary to its coordinate. On the direct side the choices
+are distinct root faces. In either case they are all distinct by (T2)
+and the register declarations. The column excess of the final presentation is $|S|-k$ since
+each slot starts with one more generator than permanent relations.
+This gives \eqref{eq:AS-target}, including the face count. With $m\ge2$
+the constant-label choices have no optional face in common. Their
+intersection is exactly $X_\emptyset$.
+
+\subsection{A bound on the number of positions}
+In the direct program keep the $m$ accumulators and one source.
+Compute a product in a temporary register by copying the source
+and processing the remaining binary digits in place. To add a product,
+add this temporary register into the accumulator and drop the temporary.
+In the transposed program retain the $m$ births $x_i$, one current
+$y_\ell$, a running sum and one temporary product. Start the first
+sum with $A_1x_1$ and each later sum with $b_\ell y_\ell$. Drop
+$y_\ell$ after this multiplication. This schedule uses at most $m+3$
+registers.
+
+Write $B=\sum_i\log|G_i|$. The total of all slot lengths $r$ is
+$l\le B$. In either schedule the initial copies and all other
+operations except the extra binary digits cost at most
+$10(m+1)(r+1)$ per slot. Indeed the initial and final work together
+costs at most $5m+3$ (at most $m$ births, $m$ copies, $m$ additions,
+$m$ temporary drops, $m$ final drops or tests and three other steps).
+For each row one birth, a copy, a test and a drop plus at most $m$
+triples of copy, add and drop suffice. Across slots, the logarithms
+of the $A_i$ sum to at most $B$, those of the $b_\ell$ sum to
+$\log|T|$, and for each $i$ those of the $c_{i,\ell}$ sum to at most
+$\log|T|$ by divisibility. Since $m\log|T|\le B$, all extra
+binary operations cost at most $6B$. Thus
+\begin{equation}\label{eq:prog-len}
+  \mathrm{length} \;\le\; 100(m+1)\!\left(1 + k + \sum_{i=1}^m \log |G_i|\right).
+\end{equation}
+For the degenerate case $k = 0$ (where all $G_i \cong T$), run one dummy slot with $r$ equal to the number of invariant factors of $T$ and permanently select one option, omitting all others and giving the same tree for all $i$. Equation~\eqref{eq:prog-len} still holds since the dummy slot costs at most $10(m+1)(l+1)+6B$.
+
+\begin{remark}
+For general slot presentations of the same shape with $b_\ell\ge1$,
+$A_i\ge1$ and $0\le c_{i,\ell}<b_\ell$, both schedules still realize
+\eqref{eq:AS-target} whenever the program fits. Omit zero terms and
+count the binary digits of the actual multipliers. The particular
+budget in \eqref{eq:prog-len} was derived for the interlacing data.
+\end{remark}
+
+\section{Capacity in every dimension}\label{sec:capacity}
+
+Let $q = \min(d, n - d - 2)$, so $2 \le q \le (n-2)/2$ and $\binom{n-2}{q} = \binom{n-2}{d} = b$. We construct a separated track with $s$ main vertices and $h = m + 20$ columns.
+
+\paragraph{Base list (one block).}
+For $s\ge q\ge3$, with word weight $s-q+2$ as in Appendix~\ref{app:list}, Coshida~\cite[Corollary~3.6(a)--(d)]{CoshidaV3} provides a list of $N$ distinct $(q-2)$-subsets of $[s]$ and $N+1$ colors $\gamma_1, \dots, \gamma_{N+1}$ among $8$ colors satisfying (T1), (T3) for moves, and $\gamma_1 \neq \gamma_{N+1}$, with
+\[
+  N = \binom{s-1}{q-2} + \binom{s-2}{q-3} - 2 \;\ge\; \frac{1}{3}\binom{s-1}{q-2}.
+\]
+(Since $s \ge q \ge 3$, we have $\binom{s-1}{q-2} \ge 2$ and $\binom{s-2}{q-3} \ge 1$, so the inequality holds.) For $q = 2$, use $N = 1$, $S_1 = \emptyset$, and two distinct colors $\gamma_1 \neq \gamma_2$.
+
+\paragraph{Multi-block affine track.}
+Given an odd prime $P \ge h$, label the $h$ columns by distinct elements of $\F_P$ and put the auxiliary vertex set equal to $\{1,\ldots,h\} \times \F_P$ (so $n = 1 + s + hP$). Each affine function $f : \F_P \to \F_P$ defines a block $B_f = \{(j, f(j)) : 1\le j\le h\}$. Any two distinct affine functions agree in at most one point, so $|B_f \cap B_g| \le 1$. Fix a subset $E \subset \F_P$ of size $P - 1$. Each pair in $E \times E$ uniquely specifies the values of $f$ at the two distinct endpoint color columns $\gamma_1$ and $\gamma_{N+1}$ (using Corollary~3.6(d) of~\cite{CoshidaV3}). All degrees are even and the graph is connected. Starting on the $\gamma_1$ side, following an Eulerian circuit of the complete bipartite graph $K_{P-1, P-1}$ orders $(P-1)^2$ distinct blocks so that consecutive blocks alternate between sharing the vertex in column $\gamma_{N+1}$ and sharing the vertex in column $\gamma_1$. Traversing the base list alternately forward and backward yields a separated track of length $(P-1)^2 N$ satisfying (T1)--(T3). Indeed, the reversed traversal reverses the color sequence as well, and consecutive blocks use the same main set at their junction. The common endpoint value is their only shared vertex. Distinct blocks cannot interfere with a move, since that would require two common vertices. Within a block the list conditions apply in either direction.
+
+\begin{lemma}[Uniform capacity bound]\label{lem:cap}
+Set $n_0 = 32 h^2 + 4$ and $a_h = 4^{-h} / (10000 h^4)$. For every $n \ge n_0$ and every $2 \le q \le (n-2)/2$, there exists a separated track on $n$ vertices with $h$ columns of length at least $a_h \binom{n-2}{q}$.
+\end{lemma}
+
+\begin{proof}
+Observe first that for $2 \le q \le (n-2)/2$,
+\begin{equation}\label{eq:q-ratio}
+  \frac{\binom{n-2}{q-2}}{\binom{n-2}{q}}
+  = \frac{q(q-1)}{(n-q)(n-q-1)}
+  \ge \frac{q^2/2}{n^2} = \frac{q^2}{2n^2}.
+\end{equation}
+We split into two cases.
+
+\medskip
+\noindent\textbf{Case 1: $n/q \ge 16 h^2$.}
+By Bertrand's postulate applied to $\lfloor n/(16hq) \rfloor \ge h \ge 1$, there exists a prime $P$ with
+\[
+  \frac{n}{16hq} < P \le \frac{n}{8hq}.
+\]
+In particular $P > h$ (hence $P$ is odd) and $P - 1 \ge n/(32hq)$ (as $P > h \ge 2$). Set $s = n - 1 - hP$. Then $hP \le n/(8q) \le n/16$, so $s \ge q$.
+
+We claim that
+\begin{equation}\label{eq:union-bound-exact}
+  \frac{\binom{s-1}{q-2}}{\binom{n-2}{q-2}}
+  = \frac{\binom{n-2-hP}{q-2}}{\binom{n-2}{q-2}}
+  \;\ge\; 1 - \frac{(q-2)hP}{n-2} \;\ge\; \frac{3}{4}.
+\end{equation}
+Indeed, let $A$ be a uniformly random $(q-2)$-element subset of a set of size $n-2$, and let $F_0$ consist of $hP$ forbidden elements of the same set. Then the left-hand side of~\eqref{eq:union-bound-exact} is exactly $\Prob(A \cap F_0 = \emptyset)$. By the union bound over the $hP$ elements of $F_0$,
+\[
+  \Prob(A \cap F_0 \neq \emptyset)
+  = \Prob\!\left(\bigcup_{x \in F_0} \{x \in A\}\right)
+  \le \sum_{x \in F_0} \Prob(x \in A)
+  = hP \cdot \frac{q-2}{n-2}
+  = \frac{(q-2)hP}{n-2},
+\]
+which proves the first inequality in~\eqref{eq:union-bound-exact} with exact denominator $n-2$. (For $q = 2$, both sides equal $1$.) For the second inequality, since $hP \le n/(8q)$ and $n \ge n_0 = 32h^2 + 4 \ge 100$, we have
+\[
+  \frac{(q-2)hP}{n-2} \le \frac{q \cdot n/(8q)}{n - 2} = \frac{n}{8(n-2)} < \frac{1}{4}.
+\]
+Combining $(P-1)^2 \ge n^2/(1024 h^2 q^2)$, $N \ge \frac{1}{3}\binom{s-1}{q-2} \ge \frac{1}{4}\binom{n-2}{q-2}$, and~\eqref{eq:q-ratio} gives track length at least
+\[
+  (P-1)^2 N
+  \ge \frac{n^2}{1024 h^2 q^2} \cdot \frac{1}{4} \cdot \frac{q^2}{2n^2}\, b
+  = \frac{b}{8192 h^2}
+  \ge a_h b.
+\]
+
+\medskip
+\noindent\textbf{Case 2: $n/q < 16 h^2$.}
+Use a single block with $s = n - 1 - h$. Since $n \ge 32 h^2 + 4$ and $q \le (n-2)/2$, we have $s \ge q$. Multiplying the $h$ successive avoidance probabilities gives
+\[
+  \frac{\binom{n-2-h}{q-2}}{\binom{n-2}{q-2}}
+  = \prod_{i=0}^{h-1} \left(1 - \frac{q-2}{n-2-i}\right).
+\]
+Since $n - 2 - i \ge n - 2 - h \ge \frac{3}{4}(n-2)$ and $q - 2 \le \frac{n-2}{2}$, each factor satisfies $1 - \frac{q-2}{n-2-i} \ge 1 - \frac{2}{3} = \frac{1}{3} > \frac{1}{4}$, so the product is at least $4^{-h}$. Using $q^2/n^2 > 1/(256 h^4)$ and~\eqref{eq:q-ratio}, the single-block track length satisfies
+\[
+  N \ge \frac{1}{3}\binom{s-1}{q-2}
+  \ge \frac{1}{3} \cdot 4^{-h} \cdot \frac{q^2}{2n^2}\, b
+  \ge \frac{4^{-h}}{1536 h^4}\, b
+  \ge a_h b. \qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:C1} (sufficiency)]
+Put $c_m := \min\!\bigl(2^{-n_0},\, a_h / [100(m+1)]\bigr)$, where $h = m + 20$ and $n_0 = 32 h^2 + 4$. If~\eqref{eq:C1-size} holds, then since the left-hand side is at least $1$, we have $\binom{n-2}{d} \ge 2^{n_0}$, which forces $n \ge n_0$. (For $n < n_0$, $\binom{n-2}{d} < 2^{n-2} < 2^{n_0}$, so~\eqref{eq:C1-size} is vacuous.) By Lemma~\ref{lem:cap}, a separated track of length at least $a_h b$ exists on $n$ vertices with $h$ columns. By~\eqref{eq:C1-size} and~\eqref{eq:prog-len}, the program length is at most $100(m+1)(1+k+\sum_i \log|G_i|) \le a_h b$. Running the direct program (if $d \le n - d - 2$) or transposed program (if $d > n - d - 2$) along a prefix of this track gives the required common complex and options by Section~\ref{sec:programs}. Each transversal has $R$ faces and zero top homology by \eqref{eq:AS-target}, hence is a rational tree. The complete lower skeleton uses all $n$ vertices, including any unused by the program.
+\end{proof}
+
+
+\section{Distances and the number of vertices}\label{sec:conseq}
+\begin{proof}[Proof of Corollary~\ref{cor:C2}]
+(a) By necessity in Theorem~\ref{thm:C1}, any common intersection with $R - k$ top faces satisfies $u_{p,a}(G_i) - k \le u_{p,a}(T) \le u_{p,a}(G_{i'})$ for all $i, i', p, a$, so $k \ge |u_{p,a}(G_i) - u_{p,a}(G_{i'})|$, hence $k \ge \Delta$. Conversely, define $T$ by setting $u_{p,a}(T) := \min_{1 \le i \le m} u_{p,a}(G_i)$. This is nonincreasing in $a$ and vanishes for large $a$, so it is the profile of a genuine finite abelian group (namely, the group whose padded invariant factors are the coordinatewise $\gcdop$ of those of $G_1, \dots, G_m$). With this $T$, inequality~\eqref{eq:C1-profile} holds with $k = \Delta$. Theorem~\ref{thm:C1} then yields the desired realization whenever~\eqref{eq:C1-size} holds (and for fixed $d$ with $n$ free, choosing $n$ large enough satisfies~\eqref{eq:C1-size}).
+
+
+(b) On any one vertex set let $u$ be the number of top faces in
+$X_1$ absent from $X_2$. Their actual intersection has $R-u$ top
+faces, hence free rank $u$ by independence of its boundaries.
+Necessity gives $D(G_1,G_2)\le u$ and every path must remove all
+$u$ faces. Conversely, in (a) for $m=2$ and $k=D(G_1,G_2)$, change
+one slot at a time. Every intermediate selection is a transversal,
+so all vertices of this path are rational trees. At $k=0$ the path
+is constant.
+
+(c) In the Boolean cube of transversals for $m = 2$, different options use distinct $d$-faces outside $Y$, so the face-exchange distance between any two cube vertices equals their Hamming distance. Each differing slot requires a removal, and changing just those slots gives a path. Along any monotone path $Z_0, Z_1, \dots, Z_\Delta$ from $X_1$ to $X_2$, the triangle inequality gives
+\begin{align*}
+  \Delta = D(H(Z_0), H(Z_\Delta))
+  &\le D(H(Z_0), H(Z_r)) + D(H(Z_r), H(Z_s)) + D(H(Z_s), H(Z_\Delta)) \\
+  &\le r + (s - r) + (\Delta - s) = \Delta
+\end{align*}
+for every $0 \le r \le s \le \Delta$. Thus equality holds throughout, giving $D(H(Z_r), H(Z_s)) = s - r$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C3}]
+Note that $\Delta \le L = \max_i \log |G_i|$ (since $u_{p,a}(G_i) \le \log |G_i|$). Thus the sufficient condition~\eqref{eq:C1-size} holds whenever
+\begin{equation}\label{eq:C3-suff}
+  \binom{n-2}{d} \ge \frac{(2+m)L}{c_m}.
+\end{equation}
+
+In root coordinates the square boundary matrix of a rational tree has
+columns of norm at most $\sqrt{d+1}$ and absolute determinant equal
+to the homology order. Hadamard's inequality gives
+$L\le\frac12\binom{N_d-1}d\log(d+1)$. For fixed $d,m$ this and
+\eqref{eq:C3-suff} give the two bounds of order $L^{1/d}$, since
+$\binom{n-2}d\sim n^d/d!$ as $n\to\infty$.
+
+For the uniform assertion we give details of the inversion used in
+\cite[\S7.4]{CoshidaV3}. For $x>1$,
+\[
+ \frac{d}{dx}\ln\frac{\Phi(x)}{x}=\ln\frac{x}{x-1}-\frac1x>0,
+\]
+by integrating $1/t$ from $x-1$ to $x$. Thus $\Phi$ is a continuous
+increasing bijection of $[1,\infty)$ onto itself and
+$\Phi(tx)\ge t\Phi(x)$ for $t,x\ge1$.
+For every integer $N\ge d$, with an absolute $C>0$,
+\[
+ C d^{-1/2}\Phi(N/d)^d\le\binom Nd\le\Phi(N/d)^d .
+\]
+At $N=d$ this holds for $C\le1$. Otherwise the upper bound follows
+from the probability of exactly $d$ successes in $N$ trials with
+success probability $d/N$. For the lower bound use Stirling's two-sided
+inequalities, which give a constant times
+$\sqrt{N/(d(N-d))}\,\Phi(N/d)^d$. Put $\alpha=\Phi^{-1}(L^{1/d})$.
+For the lower bound, fix $\varepsilon \in (0,1)$. If $(1-\varepsilon)\alpha \le 1$, then $N_d \ge d+1 > (1-\varepsilon)\alpha d$. Otherwise, if $N_d < (1-\varepsilon)\alpha d$, Hadamard's inequality gives
+\[
+  L \le \frac{1}{2}\log(d+1)\binom{N_d - 1}{d}
+  \le \frac{1}{2}\log(d+1)\, \Phi((1-\varepsilon)\alpha)^d
+  \le \frac{1}{2}\log(d+1)\, (1-\varepsilon)^d L,
+\]
+which fails for all sufficiently large $d$ independently of $G_1, \dots, G_m$.
+
+For the upper bound, for $d\ge2/\varepsilon$ set $n = \lceil (1+\varepsilon)\alpha d \rceil + 2$. Then $N = n - 2 \ge (1+\varepsilon)\alpha d$, so
+\[
+  \binom{n-2}{d}
+  \ge C d^{-1/2} \Phi((1+\varepsilon)\alpha)^d
+  \ge C d^{-1/2} (1+\varepsilon)^d L,
+\]
+which exceeds $(2+m)L/c_m$ for all sufficiently large $d$ depending only on $\varepsilon$ and $m$ (uniformly over all $G_1, \dots, G_m$). Thus~\eqref{eq:C3-suff} holds and $N_d \le (1+\varepsilon)\alpha d + 3$.
+\end{proof}
+
+\begin{remark}
+For $n\ge d+4$ the order of the sufficient budget in Theorem~\ref{thm:C1} cannot be
+improved uniformly, even for two labels. Any rational tree has a
+square reduced presentation of size at most $\binom{n-1}d$ and also at
+most $\binom{n-1}{d+1}$, by counting nonroot columns.
+For $q=\min(d,n-d-2)$ the smaller bound is
+$\binom{n-1}q=\frac{n-1}{n-1-q}b\le2b$. Thus an elementary abelian
+$2$-group of rank greater than $2b$ is impossible even individually.
+\end{remark}
+
+\appendix
+\section{The eight-color list}\label{app:list}
+For completeness we prove the list assertion used in
+Section~\ref{sec:capacity}, following \cite[\S3]{CoshidaV3}.
+Use $a=s-q+2$, so $2\le a<s$. For binary words of length $j$ and
+weight $u$ let $P(j,j)=(1^j)$ and
+$P(j,1)=(0^{j-1}1,10^{j-1})$ for $j>1$. For $1<u<j$ concatenate
+$0P(j-1,u)$ with $1P(j-1,u-1)$ in reverse list order in the second
+part. The two parts have different first letters. Induction with Pascal's
+identity gives distinct words, numbering
+$\binom{j-1}{u-1}+\binom{j-2}{u-1}$ for $j\ge2$.
+For $u<j$ the first and last words are $0^{j-u}1^u$ and
+$10^{j-u}1^{u-1}$, by the same recursion.
+
+Identify words with their sets of ones. Each consecutive pair in
+$P(s,a)$ is, as an unordered pair, a junction of the two parts of a
+recursive call or a pair from a weight-one leaf. Reversal preserves
+these pairs. With $p$ the prefix of the call, the endpoint formulas
+give the following descriptions, where $U$ is the intersection.
+\[
+\begin{array}{c|ccc}
+ & A&B& U\\\hline
+ \mathrm J &p01\,0^{z-1}1^{t+1}&p11\,0^z1^t&p01\,0^z1^t\\
+ \mathrm S &p0^{j-1}1&p1\,0^{j-1}&p0^j
+\end{array}
+\]
+Here $z=j-u\ge1$, $t=u-2\ge0$ for a junction. For a leaf $j\ge2$,
+and $p$ ends in $1$ because weight one is reached only in a second
+child. In either case $|U|=a-1$. Give a junction the color
+$(\mathrm J,t\bmod3,z\bmod2)$ and a leaf edge
+$(\mathrm S,j\bmod2)$.
+
+First, an endpoint and a color determine the edge. In type $\mathrm S$
+the last bit distinguishes the endpoints, and the final zero run
+(before the terminal one for $A$) determines $j$. For $\mathrm J$ the
+terminal run of ones has length $t$ at $B$, $t+1$ at $A$ for $z>1$,
+and $t+2$ at $A$ for $z=1$. The residue modulo three distinguishes
+these cases and recovers $t$. For $B$ the preceding zero run has length
+$z$, and for $A$ with $z>1$ it has length $z-1$. Thus all parameters
+and the prefix are determined.
+
+Second, any endpoint of the same color containing $U$ must be $A$ or
+$B$. It is formed by flipping one zero of $U$. For a leaf edge, flipping
+either end of the last zero run gives the desired words. Flipping an
+interior zero leaves a final zero run preceded by $01$, impossible at
+a leaf endpoint ending in zero. A flip in the prefix leaves $j$ zeros,
+forcing a leaf parameter $j+1$ of opposite parity.
+For a junction, the zero just before the displayed $1$ and the last
+zero of the displayed run give $B$ and $A$. Every other flip leaves
+exactly $t$ terminal ones, forcing the $B$ case at the same color.
+The run just before those ones would have to be preceded by $11$.
+A flip in the prefix, or inside the zero run after its first position,
+leaves $01$ there. A flip at its first position when $z>1$ leaves
+length $z-1$ of the wrong parity. This proves the assertion.
+
+Discard the first and last words and take the zero sets of the remaining
+words. There are $\binom{s-1}{q-2}+\binom{s-2}{q-3}-2$ distinct sets of
+size $q-2$. Retain all edge colors in order. Consecutive colors differ
+by the first assertion. The union of consecutive zero sets is the
+complement of $U$, so has size $q-1$. The second assertion then gives
+the separation required for a move. Finally the first edge descends
+through first children to $P(a+1,a)$, whose first edge is a junction
+with $z=1$, $t=a-2$. The last edge is the first edge of $P(s-1,a-1)$
+with an initial $1$. It has $t=a-3$ if $a>2$ and is a leaf edge if
+$a=2$. The two endpoint colors thus differ, as required.
+
+\section*{Verification and use of AI}
+GPT and Gemini systems contributed to the mathematical development,
+checking and drafting. The final review used the original proofs and
+was performed within the same model family as the initial research.
+Finite computations checked Smith forms and both directions of the
+construction, including choices that are not transversals. They do
+not replace the general argument. Earlier formal work on single-group
+realization does not verify the results here. This preprint has not
+undergone human peer review or full formal verification.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BjornerTancer2009} A.~Bj\"orner and M.~Tancer,
+\emph{Combinatorial Alexander duality---a short and elementary proof},
+\href{https://arxiv.org/abs/0710.1172}{arXiv:0710.1172}.
+\bibitem{CoshidaV3}
+T.~Coshida, \emph{The logarithmic order of the number of homotopy types of simplicial complexes},
+Hexagon 2612.07427v3 (2026).
+\url{https://hexagonmath.org/2612.07427v3}
+
+\bibitem{unsigned}
+Unsigned manuscript, \emph{Exact realization of finite abelian groups in rationally acyclic complexes} (2026), \href{https://github.com/TianYiYunYi/Newman-Question-2-Minimum-Vertices-for-Prescribed-Homology/tree/88c49e8}{GitHub, commit 88c49e8}.
+
+\bibitem{FM} A.~Fink and L.~Moci, \emph{Matroids over a ring},
+\href{https://arxiv.org/abs/1209.6571}{arXiv:1209.6571}.
+\bibitem{Houlberg2026} A.~Houlberg,
+\emph{The Markov degree of multiway tables with fixed line sums and fixed alphabet size},
+Zenodo, version 1 (2026).
+\url{https://doi.org/10.5281/zenodo.25303631}
+\bibitem{T2} \emph{LINE-SUM-FRONTIER-001}, R1 (2026), preliminary
+research report, p.~6, Corollary T2, unpublished.
+\bibitem{Thompson1979}
+R.~C.~Thompson,
+\emph{Interlacing inequalities for invariant factors},
+Linear Algebra Appl.\ \textbf{24} (1979), 1--31.
+\url{https://doi.org/10.1016/0024-3795(79)90144-7}
+
+\bibitem{Thompson1980}
+R.~C.~Thompson,
+\emph{Invariant factors under rank one perturbations},
+Canad.\ J.\ Math.\ \textbf{32} (1980), no.~1, 240--245.
+\url{https://doi.org/10.4153/CJM-1980-018-9}
+
+\end{thebibliography}
+
+\end{document}

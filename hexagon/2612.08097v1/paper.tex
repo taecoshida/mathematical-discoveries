@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\def\DoNotLoadEpstopdf{}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D56}
+\definecolor{cite}{HTML}{185C66}
+\usepackage[colorlinks,linkcolor=ink,citecolor=cite,urlcolor=cite]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\alph*)},leftmargin=2em}
+\setlist[itemize]{leftmargin=1.5em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Torsion realization in fixed dimension}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdfauthor={Tae Coshida},pdftitle={Torsion realization in fixed dimension}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Nonexistence of a Universal Asymptotic Constant for Torsion Realization in Fixed Dimension\par}
+\medskip
+{\large Tae Coshida\par}
+{\small Independent Researcher\par}
+{\small ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}\par}
+\medskip
+{\small 26 December 2026 \quad$\cdot$\quad Preprint}
+\end{center}
+
+\begin{abstract}
+Let $T_d(G)$ be the least number of vertices needed to realize a finite abelian
+group $G$ as the torsion subgroup of $H_{d-1}$ of a simplicial $d$-complex.
+For each fixed $d\ge6$ the ratio $T_d(G)/(\log_2|G|)^{1/d}$ has no limit as
+$|G|\to\infty$. The conclusion persists for rational $d$-trees. We compare
+maximizers in Kalai's enumeration with elementary abelian $2$-groups.
+The borderline dimension $6$ uses a rank bound of $1271/4000$ times the
+number of columns, valid over every field for a class of sparse integral
+matrices. In contrast, along the direct powers of each fixed nontrivial
+group both normalized vertex counts converge. We give variational formulas
+for these limits by packing complexes at a common vertex.
+\end{abstract}
+\section{The fixed-dimension question}
+Let $d\ge2$. Write $T_d(G)$ for the least number $n$ of vertices of a finite
+$d$-dimensional simplicial complex $X$ with $\Tor H_{d-1}(X;\Z)\cong G$.
+Write $T_d^*(G)$ for the same minimum over rational $d$-trees. These have the
+full $(d-1)$-skeleton and exactly $R_n=\binom{n-1}d$ top faces with
+rationally independent boundaries. Equivalently, among $d$-complexes with
+that skeleton they have vanishing reduced rational homology.
+We use base-two logarithms and finite abelian groups throughout.
+
+Newman~\cite[Theorem~1]{Newman2017} proved $T_d(G)=\Theta_d((\log|G|)^{1/d})$
+for $G\ne0$. His Question~2 concerns exact realization by rationally acyclic
+complexes. For the full-skeleton version the corresponding upper bound is
+given in \cite[Theorem~1]{unsigned} and \cite[Corollary~1.6]{CoshidaV3}.
+For growing $d$, both minima have the same first-order asymptotics, uniformly
+in $G\ne0$ \cite[Theorem~1.7]{CoshidaV3}. For fixed $d$, Coshida
+\cite[\S8]{CoshidaV3} asks whether the normalized unrestricted minimum
+converges. We obtain the following separation.
+\begin{theorem}[Nonexistence of a universal limit]\label{thm:F1}
+For every fixed integer $d \ge 6$, neither
+\[
+  \frac{T_d(G)}{(\log |G|)^{1/d}} \qquad\text{nor}\qquad \frac{T_d^*(G)}{(\log |G|)^{1/d}}
+\]
+has a limit over all nontrivial finite abelian groups $G$ as $|G| \to \infty$. That is, for both $V = T_d$ and $V = T_d^*$,
+\[
+  \liminf_{|G| \to \infty} \frac{V(G)}{(\log |G|)^{1/d}}
+  \;<\;
+  \limsup_{|G| \to \infty} \frac{V(G)}{(\log |G|)^{1/d}}.
+\]
+\end{theorem}
+
+The proof uses the loss of rank of an integral boundary matrix on reduction
+modulo $2$. Pairwise intersections of column supports control this loss,
+even when the number of faces containing a given ridge varies widely.
+\begin{theorem}[Sparse matrix rank lower bound]\label{thm:F3}
+Fix an integer $s\ge7$. Let $M$ be a matrix over $\Z$ with $N \ge 1$ rationally independent columns and entries in $\{-1,0,1\}$. Suppose that every column of $M$ contains at most $s$ nonzero entries and that the supports of any two distinct columns intersect in at most one row. Then for every field $\F$,
+\[
+  \rank_{\F}(M) \ge \alpha_s N,
+\]
+where $\alpha_7 = \frac{1271}{4000} = 0.31775$, $\alpha_8 = \frac{76627}{291720}$, $\alpha_9 = \frac{1}{5}$, $\alpha_{10} = \frac{2}{11}$, and $\alpha_s = 0$ for $s \ge 11$.
+\end{theorem}
+
+For a weight bound below seven one may simply take $s=7$.
+The value zero for $s\ge11$ records that no rank estimate is needed there.
+We make no optimality claim for these constants.
+
+The ordering argument in Section~\ref{sec:F3} is closely related to the
+disjoint recovery sets of Tamo and Barg~\cite[Theorem~1.2 and Lemma~2.1]{TB}.
+If every coordinate has $t$ disjoint recovery sets of size $r$, their rate
+bound is $\prod_{j=1}^t(1+1/(jr))^{-1}$. Here the rows through a column
+supply disjoint sets after that column is removed. Both their sizes and
+their number can vary. Even a lower bound on the number of sets is absent
+apart from nonvanishing of a column. Our proof combines a row average with
+an estimate on selected rows and an induction that preserves rational
+independence. Compare the different recovery profiles of
+\cite{BT} and the constant row and column weights for strict availability
+in \cite{BK}. The topological conclusion only needs the bound in
+characteristic two.
+
+The oscillation in Theorem~\ref{thm:F1} disappears along powers of one group.
+The following application of R\"odl's packing theorem gives the precise
+limit in terms of finite examples.
+\begin{proposition}[Packing limits]\label{prop:F2}
+Fix $d \ge 2$. Let $M_d(n) = \max_X \log |\Tor H_{d-1}(X;\Z)|$, where $X$ ranges over the $d$-dimensional complexes on $n$ vertices.
+\begin{enumerate}
+  \item Writing $R_n = \binom{n-1}{d}$, the limit
+  \[
+    \lim_{n \to \infty} \frac{M_d(n)}{R_n} = \mu_d := \sup_{v \ge d+1} \frac{M_d(v)}{R_v}
+  \]
+  exists and satisfies $L_d \le \mu_d \le \frac{1}{2}\log(d+1)$, where $L_d = \frac{1}{2}\log((d+1)/e)$.
+  \item For every fixed nontrivial finite abelian group $H$ and either $V = T_d$ or $V = T_d^*$, define
+  \[
+    \gamma_V(H) := \sup_{r \ge 1} \frac{r \log |H|}{R_{V(H^r)}}.
+  \]
+  Then $0 < \gamma_V(H) \le \mu_d < \infty$, and along the direct-power sequence $H^r$,
+  \[
+    \lim_{r \to \infty} \frac{V(H^r)}{(r \log |H|)^{1/d}} = \left(\frac{d!}{\gamma_V(H)}\right)^{1/d}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+The separation is proved in Section~\ref{sec:F1} independently of packing.
+Section~\ref{sec:F2} then gives two fixed groups whose sequences of powers
+have distinct limits. Our separation argument does not decide dimensions $2$ through $5$.
+\section{Torsion and cycle coordinates}\label{sec:prelim}
+
+Label the vertices $[n]=\{0,\ldots,n-1\}$. Throughout, fix an integer $d \ge 2$ and let $n \ge d+1$. Denote
+\[
+  R_n = \binom{n-1}{d}, \qquad B_n = \binom{n-2}{d}, \qquad F_n = \binom{n}{d+1},
+\]
+and let
+\[
+  M_d(n) = \max_{\substack{\dim X = d \\ |V(X)| = n}} \log |\Tor H_{d-1}(X;\Z)|.
+\]
+Here $X$ ranges over all finite simplicial complexes on $n$ vertices of dimension $d$. Since we always take $d \ge 2$, reduced and unreduced homology agree in degree $d-1$.
+
+\subsection{Cycle coordinates and Smith normal form}
+
+\begin{lemma}[Exact torsion identity and rational-tree reduction]\label{lem:snf}
+Let $X$ be a finite $d$-dimensional simplicial complex on $n$ vertices ($d \ge 2$), and let $\partial_d : C_d(X;\Z) \to C_{d-1}(X;\Z)$ be its top boundary map.
+\begin{enumerate}
+  \item $\Tor H_{d-1}(X;\Z) \cong \Tor(\coker \partial_d)$.
+  \item For every prime $p$, the number of nontrivial $p$-primary cyclic summands of $\Tor H_{d-1}(X;\Z)$ (i.e., $\dim_{\F_p}(\Tor H_{d-1}(X;\Z) \otimes_\Z \F_p)$) equals $\rank_\Q(\partial_d) - \rank_{\F_p}(\partial_d)$.
+  \item The maximum $M_d(n)$ is attained on a rational $d$-tree on $[n]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $H_{d-1}(X;\Z) = Z_{d-1}/B_{d-1}$ and $\coker \partial_d = C_{d-1}/B_{d-1}$, the quotient satisfies
+\[
+  \coker(\partial_d) / H_{d-1}(X;\Z) \cong C_{d-1}/Z_{d-1} \cong B_{d-2} \subseteq C_{d-2}.
+\]
+Because $C_{d-2}$ is a free abelian group, so is its subgroup $B_{d-2}$. Hence the short exact sequence $0 \to H_{d-1}(X;\Z) \to \coker\partial_d \to B_{d-2} \to 0$ splits, giving $\coker\partial_d \cong H_{d-1}(X;\Z) \oplus B_{d-2}$ and therefore $\Tor(\coker\partial_d) \cong \Tor H_{d-1}(X;\Z)$.
+
+(b) Let $\operatorname{diag}(d_1, \dots, d_\rho, 0, \dots, 0)$ be the Smith normal form of the integer matrix of $\partial_d$, where $\rho = \rank_\Q(\partial_d)$ and $d_1, \dots, d_\rho$ are positive integers with $d_1 \mid d_2 \mid \dots \mid d_\rho$. Then $\Tor(\coker\partial_d) \cong \bigoplus_{i=1}^\rho \Z/d_i\Z$. Reducing modulo a prime $p$, the number of nonzero diagonal entries is $\rank_{\F_p}(\partial_d) = \#\{i : p \nmid d_i\}$. Thus the number of indices $i$ with $p \mid d_i$—which is the number of $p$-primary cyclic summands of $\Tor H_{d-1}(X;\Z)$—equals $\rho - \rank_{\F_p}(\partial_d)$.
+
+(c) This is the reduction noted by Newman~\cite{Newman2017} after Question~3. Completing the $(d-1)$-skeleton of $X$ does not change $C_d$ or $\im\partial_d$ inside the old $C_{d-1}$, nor does it change $\Tor(\coker\partial_d)$ since the added chains are free generators in $C_{d-1}$ outside $\im\partial_d$. Retaining a maximal $\Q$-linearly independent subset $S_0$ of columns of $\partial_d$ replaces the lattice $\im\partial_d$ by a finite-index sublattice $\Lambda_0 \subseteq \im\partial_d$, which can only increase the torsion order (since the quotient $Z_{d-1}^{\mathrm{sat}}/\Lambda_0$ surjects onto $Z_{d-1}^{\mathrm{sat}}/\im\partial_d$ where $Z_{d-1}^{\mathrm{sat}}$ is the saturation of $\im\partial_d$ in $C_{d-1}$). Finally, extending $S_0$ to a basis of the rational $(d-1)$-cycle space $Z_{d-1} \otimes \Q$ (which has dimension $R_n = \binom{n-1}{d}$) by adding $d$-simplex boundaries preserves an injection of the existing torsion subgroup, because the added vectors are linearly independent modulo $\Q \cdot \Lambda_0$. The resulting complex is a rational $d$-tree with torsion order at least $|\Tor H_{d-1}(X;\Z)|$.
+\end{proof}
+
+\subsection{Kalai's formula and the maximal torsion lower bound}
+
+Kalai's higher-dimensional Cayley formula~\cite{Kalai1983} states that
+\begin{equation}\label{eq:kalai}
+  \sum_{X} |\widetilde{H}_{d-1}(X;\Z)|^2 = n^{B_n},
+\end{equation}
+where the sum ranges over all rational $d$-trees $X$ on $[n]$ and $B_n = \binom{n-2}{d}$ (see also~\cite{LP2018}). We give the derivation. Fix root $0$ and identify $(d-1)$-cycles of the complete $(d-1)$-skeleton with $\Z^{\binom{[n]\setminus\{0\}}{d}}$ (rank $R_n$) by projection onto faces avoiding $0$. Indeed each such face $\sigma$ lifts to the cycle $\partial[0,\sigma]$. A cycle supported on faces through $0$ is zero, since the coefficient of each $[0,\tau]$ can be read off from its boundary at $\tau$.  In these coordinates, the boundary matrix of the complete $d$-skeleton is $[I_{R_n} \;\; P]$, where $P$ is the oriented boundary matrix of nonroot $d$-faces. On the exterior algebra $\bigwedge^\bullet \R^{n-1}$, $P$ acts as contraction $\iota_{\mathbf{1}}$ by the all-ones vector $\mathbf{1}$, mapping degree $d+1$ to degree $d$, and $P^\top$ is exterior multiplication $\mathbf{1} \wedge (-)$. Decomposing $\R^{n-1} = \R\mathbf{1} \oplus \mathbf{1}^\perp$ yields
+\[
+  PP^\top = (n-1)\,\mathrm{id} \quad\text{on }\textstyle\bigwedge^d(\mathbf{1}^\perp)
+  \qquad\text{and}\qquad
+  PP^\top = 0 \quad\text{on }\mathbf{1} \wedge \textstyle\bigwedge^{d-1}(\mathbf{1}^\perp).
+\]
+Since $\dim \bigwedge^d(\mathbf{1}^\perp) = \binom{n-2}{d} = B_n$, the Cauchy--Binet formula yields
+\[
+  \sum_{\substack{S \subseteq \binom{[n]}{d+1} \\ |S| = R_n}} (\det [I\; P]_S)^2 = \det(I_{R_n} + PP^\top) = n^{B_n}.
+\]
+The nonzero maximal minors correspond precisely to the rational $d$-trees on $[n]$, and their absolute values equal $|\widetilde{H}_{d-1}(X;\Z)|$.
+
+\begin{lemma}[Sandwich bound and lower density $L_d$]\label{lem:kalai-lb}
+For all $d \ge 2$ and $n \ge d+1$,
+\begin{equation}\label{eq:sandwich}
+  \frac{1}{2}\!\left[B_n \log n - \log \binom{F_n}{R_n}\right]
+  \;\le\; M_d(n) \;\le\; \frac{1}{2} B_n \log n
+  \qquad\text{and}\qquad
+  \frac{M_d(n)}{R_n} \;\le\; \frac{1}{2}\log(d+1).
+\end{equation}
+Consequently, for every fixed $d \ge 2$,
+\begin{equation}\label{eq:Ld}
+  \liminf_{n \to \infty} \frac{M_d(n)}{R_n} \;\ge\; L_d := \frac{1}{2}\log\!\left(\frac{d+1}{e}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The total number of rational $d$-trees on $[n]$ is at most $\binom{F_n}{R_n}$. Thus~\eqref{eq:kalai} gives
+\[
+  2^{2M_d(n)} \le n^{B_n} \le \binom{F_n}{R_n}\, 2^{2M_d(n)}.
+\]
+Taking base-$2$ logarithms and dividing by $2$ yields the first inequality in~\eqref{eq:sandwich}. For the Hadamard upper bound, the matrix $[I\; P]_S$ of any rational $d$-tree has $R_n$ columns, each with at most $d+1$ nonzero entries (all $\pm 1$), hence Euclidean norm at most $\sqrt{d+1}$. By Hadamard's inequality, $|\det [I\; P]_S| \le (d+1)^{R_n/2}$, giving $M_d(n)/R_n \le \frac{1}{2}\log(d+1)$.
+
+For~\eqref{eq:Ld}, use the elementary estimate $\binom{F_n}{R_n} \le (e F_n / R_n)^{R_n} = (e n / (d+1))^{R_n}$, since $F_n/R_n = n/(d+1)$. Substituting into~\eqref{eq:sandwich} and noting that $B_n/R_n = 1 - d/(n-1)$ gives
+\[
+  \frac{M_d(n)}{R_n}
+  \ge \frac{1}{2}\!\left[\left(1 - \frac{d}{n-1}\right)\log n - \log n + \log\!\left(\frac{d+1}{e}\right)\right]
+  = \frac{1}{2}\log\!\left(\frac{d+1}{e}\right) - \frac{d\log n}{2(n-1)}.
+\]
+Letting $n \to \infty$ at fixed $d$ gives~\eqref{eq:Ld}.
+\end{proof}
+
+\begin{remark}
+The same lower constant, after changing logarithm bases and using
+$\binom nd/R_n\to1$, occurs for the limit in probability of the normalized
+log torsion of a determinantal hypertree~\cite[Theorem~1]{Meszaros2025}.
+The maximum could be larger. In fact the improved counting bound
+of Linial and Peled~\cite[Theorem~1.7]{LP2018} would also improve our
+elementary lower bound for fixed $d$. We only need the elementary version.
+In the range $\delta n\le d\le(1-\delta)n$ for fixed $0<\delta<1/2$,
+\eqref{eq:sandwich} gives $M_d(n)=\frac12 B_n\log n+O_\delta(B_n)$
+since $\log\binom{F_n}{R_n}\le F_n=O_\delta(B_n)$. This is a direct
+consequence of Kalai's formula.
+\end{remark}
+
+\subsection{Finiteness of the minima}
+For clarity, a construction without a size bound suffices here.
+Fix $d-2$ nonroot vertices $S$. Use only coordinates $S\cup\{x,y\}$
+with $x,y$ outside $S$ and the root, writing $xy=-yx$ for their oriented
+generators. Include the full lower skeleton and kill every unused coordinate
+by its root face. A face $S\cup\{x,y,z\}$ imposes $xy+yz=xz$, with unused
+terms read as zero, by the boundary formula. Order $S$ first among nonroot
+vertices.
+
+No quantitative bound is needed on the number of fresh vertices. For a cyclic factor of order $m\ge2$ start with a single generator on a
+fresh pair. To copy $xy$ to a fresh pair $uv$, introduce private vertices
+$a,b$ and use the consecutive pairs in
+\[
+ xy,\quad ay,\quad ab,\quad ub,\quad uv.
+\]
+Each successive equality uses the triangle on the union, with the chord
+$xa,yb,au$ or $bv$ inactive. To add two stored values, copy them to
+$uv,vw$ on three new vertices and use their triangle to define $uw$.
+Each copy has private internal vertices, so its chords stay inactive,
+even if the inputs agree. These triangles are distinct and each defines
+one new generator by a unit substitution. Compute $m$ times the initial
+value by repeated addition, then kill the result with its root face.
+This adds precisely the relation $m$ times the generator equals zero.
+Use disjoint fresh vertices for different factors. The resulting square
+presentation reduces by integral pivots to the prescribed diagonal and
+unit entries, hence gives a rational tree. This proves finiteness without
+using any quantitative realization theorem.
+\section{Rank in arbitrary characteristic}\label{sec:F3}
+We now prove Theorem~\ref{thm:F3} over an arbitrary field $\F$. Since $1$ and $-1$ remain nonzero, the supports are unchanged in every characteristic. Observe that every matrix $M$ satisfying the hypotheses of Theorem~\ref{thm:F3} can first be restricted to an $N \times N$ submatrix $A$ that is nonsingular over $\Q$. Restricting to a subset of rows preserves the maximum column weight $s$, the pairwise column-support overlap bound ($\le 1$), and the fact that all entries lie in $\{-1,0,1\}$, while only possibly decreasing $\rank_\F$. Thus it suffices to prove $\rank_\F(A) \ge \alpha_s N$ for every $N \times N$ matrix $A$ with entries in $\{-1,0,1\}$, $\det_\Q(A) \neq 0$, column weight at most $s$, and pairwise column-support intersection at most $1$.
+
+\subsection{Auxiliary functions and monotonicity}
+
+For integers $t \ge 1$ and $r \ge 1$, define
+\begin{equation}\label{eq:ft}
+  f_t(r) := \int_0^1 \bigl[1 - (1 - x^{t-1})^r\bigr]\,dx,
+\end{equation}
+and for an integer $s \ge 1$, define
+\begin{equation}\label{eq:gs}
+  g_s(t) := \frac{t}{s}\, f_t(s).
+\end{equation}
+
+\begin{lemma}[Properties of $f_t$ and $g_s$]\label{lem:fg}
+Let $t, r, s \ge 1$ be integers.
+\begin{enumerate}
+  \item $f_t(r) = 1 - \prod_{i=1}^r \frac{(t-1)i}{1 + (t-1)i}$ (in particular $f_1(r) = 1$ for all $r \ge 1$).
+  \item For each fixed $t \ge 1$, the map $r \mapsto f_t(r)$ is nondecreasing and discrete-concave on $\{1,2,\dots\}$, i.e., $f_t(r+1) - f_t(r)$ is nonincreasing in $r$.
+  \item For each fixed $s \ge 1$, the map $t \mapsto g_s(t)$ is nondecreasing on $\{1,2,\dots\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $t=1$ each factor is zero. Otherwise put $a=1/(t-1)$
+and substitute $u=x^{t-1}$. Integration by parts gives
+\[
+ 1-f_t(r)=a\int_0^1u^{a-1}(1-u)^r\,du
+ =\frac{r}{a+r}\left(a\int_0^1u^{a-1}(1-u)^{r-1}\,du\right).
+\]
+The integral with the prefactor $a$ is one at exponent zero. Iteration
+gives the product.
+
+(b) The forward difference of the integrand is
+$x^{t-1}(1-x^{t-1})^r$, nonnegative and nonincreasing in $r$.
+
+(c) For $t>1$, the same substitution gives
+\[
+ t f_t(s)=(1+a)\int_0^1 u^a\sum_{j=0}^{s-1}(1-u)^j\,du
+ =\E\sum_{j=0}^{s-1}(1-U^{1/(1+a)})^j
+\]
+for $U$ uniform on $[0,1]$. As $t$ increases, $a$ decreases and
+$U^{1/(1+a)}$ decreases weakly. This proves monotonicity, including
+$s=1$. At the first step $f_1(s)=1\le 2s/(s+1)=2f_2(s)$.
+\end{proof}
+\subsection{Random-priority pivot estimate and chord bound}
+
+\begin{lemma}[Pivot rank lower bound]\label{lem:pivot}
+Let $s\ge2$ be an integer and $B$ be a matrix over a field $\F$ whose columns have weight at most $s$ and pairwise support overlap at most $1$, with weights computed in $\F$. Denote the row weights of $B$ by $t_1, \dots, t_m$ (ignoring zero rows). Then
+\begin{equation}\label{eq:pivot-sum}
+  \rank_\F(B) \ge \sum_{i=1}^m g_s(t_i).
+\end{equation}
+Moreover, let $\mathcal{R}_0$ be any subset of nonzero rows of $B$, let $L$ be the set of columns meeting $\mathcal{R}_0$ (with $\ell = |L| \ge 1$), let $J = \sum_{i \in \mathcal{R}_0} t_i$ be the total number of nonzeros in $\mathcal{R}_0$, and suppose $t_i \le t$ for all $i \in \mathcal{R}_0$. Then the submatrix $B[\mathcal{R}_0, L]$ satisfies
+\begin{equation}\label{eq:chord}
+  \rank_\F(B[\mathcal{R}_0, L]) \ge \ell\, C_{t,s}(J/\ell),
+  \qquad\text{where}\quad
+  C_{t,s}(x) := \frac{1}{t} + (x-1)\,\frac{f_t(s) - 1/t}{s-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assign independent $\mathrm{Unif}[0,1]$ priorities $U_j$ to the columns $j$ of $B$. Call a column $j$ a \emph{pivot} if there exists at least one row $i$ incident to $j$ such that $U_j > U_{j'}$ for all other columns $j' \neq j$ incident to $i$. For each pivot column $j$, select one such row $i(j)$. These rows are distinct since each has a unique maximum almost surely. Ordering the pivot columns and their selected rows by increasing priority $U_j$ produces a square submatrix that is lower triangular with nonzero diagonal entries (since each entry $B_{i(j), j}$ is nonzero in $\F$, and every column $j'$ with $U_{j'} > U_{j}$ has $B_{i(j), j'} = 0$). Hence $\rank_\F(B)$ is at least the number of pivot columns. Taking expectations gives
+\[
+  \rank_\F(B) \ge \sum_j \Prob(j \text{ is a pivot}).
+\]
+
+Fix a column $j$, let $I(j)$ be the set of rows incident to $j$, and put $r_j = |I(j)| \le s$. With the empty comparison taken as true, conditional on $U_j=x$, the events $E_i = \{\max_{j' \in \mathrm{supp}(i)\setminus\{j\}} U_{j'} < x\}$ for $i \in I(j)$ depend on pairwise disjoint sets of columns (by the pairwise support overlap assumption), so they are mutually independent, with $\Prob(E_i \mid U_j = x) = x^{t_i - 1}$. Hence
+\[
+  \Prob(j \text{ is a pivot}) = \int_0^1 \left(1 - \prod_{i \in I(j)} (1 - x^{t_i - 1})\right) dx.
+\]
+Let $y_1, \dots, y_s \in [0,1]$ consist of the failure probabilities $1 - x^{t_i - 1}$ for $i \in I(j)$, padded with $s - r_j$ copies of $1$. Applying the AM--GM inequality to $y_1^s, \dots, y_s^s$ yields
+\[
+  \prod_{i \in I(j)} (1 - x^{t_i - 1})
+  = \prod_{k=1}^s y_k
+  = \left(\prod_{k=1}^s y_k^s\right)^{1/s}
+  \le \frac{1}{s} \sum_{k=1}^s y_k^s,
+\]
+and hence
+\[
+  1 - \prod_{i \in I(j)} (1 - x^{t_i - 1})
+  \ge 1 - \frac{1}{s}\left[(s - r_j) + \sum_{i \in I(j)} (1 - x^{t_i - 1})^s\right]
+  = \frac{1}{s} \sum_{i \in I(j)} \bigl[1 - (1 - x^{t_i - 1})^s\bigr].
+\]
+Integrating over $x \in [0,1]$ yields $\Prob(j \text{ is a pivot}) \ge \frac{1}{s}\sum_{i \in I(j)} f_{t_i}(s)$. Summing over all columns $j$ counts each row $i$ exactly $t_i$ times, giving
+\[
+  \rank_\F(B) \ge \sum_{i=1}^m \frac{t_i}{s} f_{t_i}(s) = \sum_{i=1}^m g_s(t_i).
+\]
+
+For~\eqref{eq:chord}, apply the same priority argument to the submatrix $B[\mathcal{R}_0, L]$. The row weights are unchanged (since $L$ contains all columns meeting $\mathcal{R}_0$), and every column $j \in L$ meets $r_j \in \{1, \dots, s\}$ rows of $\mathcal{R}_0$. Since $t_i \le t$ for $i \in \mathcal{R}_0$, we have $x^{t_i - 1} \ge x^{t - 1}$ for all $x \in [0,1]$, hence
+\[
+  \Prob(j \text{ is a pivot})
+  \ge \int_0^1 \bigl[1 - (1 - x^{t-1})^{r_j}\bigr]\,dx = f_t(r_j).
+\]
+By Lemma~\ref{lem:fg}(b), $f_t$ is concave on $\{1, \dots, s\}$, so for every $r \in \{1, \dots, s\}$ it lies above the chord joining $(1, f_t(1)) = (1, 1/t)$ and $(s, f_t(s))$:
+\[
+  f_t(r) \ge C_{t,s}(r).
+\]
+(Here $f_t(1) = \int_0^1 x^{t-1}\,dx = 1/t$.) Summing over $j \in L$ and using the fact that $C_{t,s}$ is affine together with $\sum_{j \in L} r_j = J$ yields~\eqref{eq:chord}.
+\end{proof}
+
+\subsection{Induction on the number of columns}
+
+\begin{lemma}[Block-triangular induction]\label{lem:ind}
+Let $\mathcal{C}$ be the class of all square $N \times N$ matrices $A$ ($N \ge 0$) with entries in $\{-1,0,1\}$, $\det_\Q(A) \neq 0$, column weight at most $s$, and pairwise column-support overlap at most $1$. Fix $\alpha \in [0,1]$. Suppose that for every nonempty $A \in \mathcal{C}$, there exists a subset of rows $\mathcal{R}_0$ meeting $\ell \ge 1$ columns $L$ such that
+\[
+  \rank_\F(A[\mathcal{R}_0, L]) \ge \alpha \ell.
+\]
+Then $\rank_\F(A) \ge \alpha N$ for every $A \in \mathcal{C}$.
+\end{lemma}
+
+\begin{proof}
+We induct on $N$. The base case $N = 0$ is trivial. For $N \ge 1$, pick $\mathcal{R}_0$ and $L$ with $\ell = |L| \ge 1$ and $\rank_\F(A[\mathcal{R}_0, L]) \ge \alpha \ell$. Let $L^c$ be the remaining $N - \ell$ columns. Because $L$ contains every column meeting $\mathcal{R}_0$, the submatrix $A[\mathcal{R}_0, L^c]$ is identically zero. Thus $A$ is block lower-triangular up to permutation,
+\[
+  A \sim \begin{pmatrix} A[\mathcal{R}_0, L] & 0 \\ A[\mathcal{R}_0^c, L] & A[\mathcal{R}_0^c, L^c] \end{pmatrix},
+\]
+where the diagonal blocks may be rectangular. Combining full-rank minors of the two diagonal blocks gives
+\[
+  \rank_\F(A) \ge \rank_\F(A[\mathcal{R}_0, L]) + \rank_\F(A[\mathcal{R}_0^c, L^c]).
+\]
+Since $A$ is nonsingular over $\Q$, the $N - \ell$ columns of $A[\mathcal{R}_0^c, L^c]$ are linearly independent over $\Q$. Extracting a nonsingular $(N - \ell) \times (N - \ell)$ submatrix $A'$ from $A[\mathcal{R}_0^c, L^c]$ yields $A' \in \mathcal{C}$ (row restriction preserves column weight, pairwise support overlap, and $\{-1,0,1\}$ entries). By the induction hypothesis, $\rank_\F(A[\mathcal{R}_0^c, L^c]) \ge \rank_\F(A') \ge \alpha (N - \ell)$. Adding $\alpha \ell$ completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F3}]
+We exhibit the rows required by Lemma~\ref{lem:ind}. Every row and column
+of $A$ is nonzero. First take $s=7$. A row of weight at most three works
+alone, since its rank divided by the number of columns it meets is at least
+$1/3$. Otherwise define $x$ and $y$ to be the proportions of rows of weight
+four and of weight at least six, respectively. The remaining rows have
+weight five.
+\begin{enumerate}
+\item If $x\ge3/5$, take the rows of weight four. They have
+$J/\ell=4xN/\ell\ge12/5$ since $\ell\le N$.
+\item If $x<3/5$ and $y<1/25$, take the rows of weights four and five.
+Then $J/\ell\ge4(1-y)>96/25$.
+\item If $x<3/5$ and $y\ge1/25$, take all rows. Then $\ell=N$, and
+\eqref{eq:pivot-sum} divided by $N$ gives at least
+\[
+ g_7(5)+x\big(g_7(4)-g_7(5)\big)+y\big(g_7(6)-g_7(5)\big).
+\]
+By monotonicity this is bounded below by its value at $x=3/5$, $y=1/25$.
+\end{enumerate}
+In the first two cases apply \eqref{eq:chord}, whose right-hand side
+per column is nondecreasing in $J/\ell$. The product formula in
+Lemma~\ref{lem:fg} gives the following bounds per column met.
+\begin{center}
+\begin{tabular}{@{}clr@{}}
+\toprule
+Case & Expression & Value\\
+\midrule
+(a) & $C_{4,7}(12/5)$ & $138829/434720$\\
+(b) & $C_{5,7}(96/25)$ & $11555183/36050625$\\
+(c) & $(15g_7(4)+9g_7(5)+g_7(6))/25$ & $277149662323/872002131000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each exceeds $1271/4000$ by cross multiplication. The argument applies
+afresh to every smaller matrix in the induction, regardless of changes in
+the row weights.
+
+For $s=8$ take any row of weight at most two if available. It gives at
+least $1/2$ per column met. Otherwise all rows together give at least
+$g_8(3)=76627/291720$ per column. For $s=9,10$ take a singleton row if
+there is one. Otherwise all rows give at least
+$g_s(2)=2(1-1/(s+1))/s=2/(s+1)$. For $s\ge11$ the stated bound is
+immediate.
+\end{proof}
+
+\section{Separation of the two sequences}\label{sec:F1}
+\begin{proof}[Proof of Theorem~\ref{thm:F1}]
+Fix $d \ge 6$ and put $s = d+1 \ge 7$. Let $G_r = (\Z/2\Z)^r$ be the elementary abelian $2$-group of rank $r$. Consider any $n$-vertex, $d$-dimensional finite simplicial complex $X$ with $\Tor H_{d-1}(X;\Z) \cong G_r$. By Lemma~\ref{lem:snf}(b) with $p = 2$,
+\[
+  r = \rank_\Q(\partial_d) - \rank_{\F_2}(\partial_d).
+\]
+Retain a subset of $N = \rank_\Q(\partial_d)$ columns of the integer boundary matrix of $\partial_d$ that are linearly independent over $\Q$, forming a submatrix $M$. Note that $N \le R_n = \binom{n-1}{d}$, because the rank of $\partial_d$ is at most the dimension of the rational $(d-1)$-cycle space of the complete $(d-1)$-skeleton on $n$ vertices. Every column of $M$ corresponds to a $d$-simplex boundary, so it has entries in $\{-1,0,1\}$ and exactly $d+1 = s$ nonzero entries. Any two distinct $d$-simplices share at most one $(d-1)$-face, so the supports of any two distinct columns of $M$ intersect in at most one row. Moreover, removing columns can only decrease the mod-$2$ rank, so $\rank_{\F_2}(\partial_d) \ge \rank_{\F_2}(M)$. Applying Theorem~\ref{thm:F3} over $\F = \F_2$ gives $\rank_{\F_2}(M) \ge \alpha_{d+1} N$, and therefore
+\begin{equation}\label{eq:elem2-bound}
+  r \le (1 - \alpha_{d+1}) N \le (1 - \alpha_{d+1}) R_n.
+\end{equation}
+This holds both for unrestricted complexes ($n = T_d(G_r)$) and for rational $d$-trees ($n = T_d^*(G_r)$). Since $\log |G_r| = r$ and $R_n = \binom{n-1}{d} \sim n^d/d!$, it follows that for either $V = T_d$ or $V = T_d^*$,
+\begin{equation}\label{eq:elem2-liminf}
+  \liminf_{r \to \infty} \frac{V(G_r)}{(\log |G_r|)^{1/d}}
+  \ge \left(\frac{d!}{1 - \alpha_{d+1}}\right)^{1/d}.
+\end{equation}
+
+On the other hand, by Lemma~\ref{lem:snf}(c), for each $n \ge d+1$ there exists a rational $d$-tree $X_n$ on $n$ vertices whose torsion group $H_n = \Tor H_{d-1}(X_n;\Z)$ satisfies $\log |H_n| = M_d(n)$. Clearly $T_d(H_n) \le T_d^*(H_n) \le n$. By Lemma~\ref{lem:kalai-lb}, $\liminf_{n \to \infty} \log |H_n|/R_n \ge L_d = \frac{1}{2}\log((d+1)/e) > 0$, which implies $|H_n| \to \infty$ and gives
+\begin{equation}\label{eq:strong-limsup}
+  \limsup_{n \to \infty} \frac{V(H_n)}{(\log |H_n|)^{1/d}}
+  \le \limsup_{n \to \infty} \frac{n}{M_d(n)^{1/d}}
+  \le \left(\frac{d!}{L_d}\right)^{1/d}.
+\end{equation}
+
+To separate~\eqref{eq:elem2-liminf} from~\eqref{eq:strong-limsup}, it suffices to verify the strict inequality
+\begin{equation}\label{eq:gap}
+  L_d = \frac{1}{2}\log\!\left(\frac{d+1}{e}\right) > 1 - \alpha_{d+1}
+  \qquad\text{for every integer } d \ge 6.
+\end{equation}
+For $d = 6$ ($s = 7$), $2(1 - \alpha_7) = 2 \cdot \frac{2729}{4000} = \frac{2729}{2000}$. Using the tail bound on the exponential series,
+\[
+  e < e_+ := \sum_{j=0}^{11} \frac{1}{j!} + \frac{1}{12!}\sum_{m=0}^{\infty} \frac{1}{13^m}
+  = \sum_{j=0}^{11} \frac{1}{j!} + \frac{13}{12 \cdot 12!} = \frac{2232105163}{821145600}.
+\]
+The inequality $L_6 > 1 - \alpha_7$ follows from the exact integer inequality
+\begin{equation}\label{eq:d6-cert}
+  \left(\frac{7}{e_+}\right)^{2000} > 2^{2729}.
+\end{equation}
+
+We give a short arithmetic certificate. Write $D=10^5$ and
+$z=7/e_+$. The table gives lower bounds $z^{2^i}>2^{b_i}a_i/D$.
+\begin{center}\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}r*{11}{r}@{}}
+\toprule
+$i$ &0&1&2&3&4&5&6&7&8&9&10\\
+$b_i$ &1&2&5&10&21&43&87&174&349&698&1397\\
+$a_i$ &128757&165783&137420&188842&178306&158965&126349&159640&127424&162368&131816\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column follows by cross multiplication. For each next column,
+$b_{i+1}-2b_i$ is zero or one, and
+$a_i^2\ge D\,a_{i+1}2^{b_{i+1}-2b_i}$. For $I=\{4,6,7,8,9,10\}$,
+\[
+ \sum_{i\in I}2^i=2000,\quad \sum_{i\in I}b_i=2726,\quad
+ \prod_{i\in I}a_i=9808425313174185586173917265920>8D^6.
+\]
+This proves \eqref{eq:d6-cert}. The difference $L_6-2729/4000$ is
+approximately $0.00007994$.
+
+For $d=7,8,9$ we have $2(1-\alpha_{d+1})\le3/2,8/5,5/3$,
+respectively. Since $e<e_+<11/4$, it suffices to check
+\[
+ 32^2>2^3\,11^2,\qquad 36^5>2^8\,11^5,\qquad 40^3>2^5\,11^3.
+\]
+For $d\ge10$, $(d+1)/e\ge11/e>4$. This completes \eqref{eq:gap}.
+Combining~\eqref{eq:elem2-liminf}, \eqref{eq:strong-limsup}, and~\eqref{eq:gap} yields
+\[
+  \liminf_{|G|\to\infty} \frac{V(G)}{(\log|G|)^{1/d}}
+  \le \left(\frac{d!}{L_d}\right)^{1/d}
+  < \left(\frac{d!}{1-\alpha_{d+1}}\right)^{1/d}
+  \le \limsup_{|G|\to\infty} \frac{V(G)}{(\log|G|)^{1/d}},
+\]
+completing the proof for both $V = T_d$ and $V = T_d^*$.
+\end{proof}
+
+\section{Limits along direct powers}\label{sec:F2}
+We use R\"odl's packing theorem~\cite{Rodl1985}, in the form stated
+in \cite[Theorem~1]{FHKS}. For fixed $w>d\ge2$, one can choose
+$w$-subsets of an $m$-set covering each $d$-subset at most once and
+all but $o(m^d)$ of them at least once, as $m\to\infty$. For $w=d$
+take every $d$-subset. A proof of the form needed here is included below.
+\begin{proof}[Proof of Proposition~\ref{prop:F2}]
+We first describe the common-root packing construction. Fix a rational $d$-tree $K$ on $v$ vertices with a distinguished root vertex $0$ and $v-1$ nonroot vertices. Let $n - 1$ be large, and take a packing $\mathcal{P}$ of $(v-1)$-element subsets of $[n]\setminus\{0\}$ in which no $d$-subset is covered twice, covering $(1 - o(1))\binom{n-1}{d} = (1-o(1))R_n$ of all $d$-subsets. On each block $S \in \mathcal{P}$, place a copy of $K$ on $\{0\} \cup S$ sharing the common root $0$. Complete the $(d-1)$-skeleton on $[n]$, and add the root $d$-faces $\{0\} \cup \sigma$ for every $d$-subset $\sigma \subseteq [n]\setminus\{0\}$ not covered by any block in $\mathcal{P}$.
+
+In root coordinates (as in Section~\ref{sec:prelim}), the resulting boundary matrix decomposes as a direct sum of the root-coordinate matrices of the copies of $K$ (since each nonroot $d$-simplex inside $\{0\} \cup S$ sees only $d$-subsets inside $S$, and blocks overlap in fewer than $d$ vertices), together with identity columns for all uncovered $d$-subsets. Consequently we obtain both properties below.
+\begin{itemize}
+  \item the resulting complex $X$ is a rational $d$-tree on $n$ vertices, and
+  \item $\widetilde{H}_{d-1}(X;\Z) \cong \widetilde{H}_{d-1}(K;\Z)^{\oplus |\mathcal{P}|}$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Proof of (a).}
+By Lemma~\ref{lem:kalai-lb}, $\mu_d = \sup_{v \ge d+1} M_d(v)/R_v$ satisfies $L_d \le \mu_d \le \frac{1}{2}\log(d+1) < \infty$. Clearly $\limsup_{n\to\infty} M_d(n)/R_n \le \mu_d$. Conversely, for any fixed $v \ge d+1$, let $K$ be a rational $d$-tree on $v$ vertices attaining $\log |\widetilde{H}_{d-1}(K;\Z)| = M_d(v)$ (Lemma~\ref{lem:snf}(c)). Applying the packing construction above yields
+\[
+  \frac{M_d(n)}{R_n} \ge \frac{|\mathcal{P}|\, M_d(v)}{R_n} = (1 - o(1))\frac{M_d(v)}{R_v}
+\]
+as $n \to \infty$ (since $|\mathcal{P}| = (1 - o(1)) R_n / R_v$). Taking $\liminf_{n\to\infty}$ and then taking the supremum over all $v \ge d+1$ gives $\lim_{n\to\infty} M_d(n)/R_n = \mu_d$.
+
+\medskip
+\noindent\textbf{Proof of (b).}
+
+Fix $H\ne0$ and $V=T_d$ or $T_d^*$. Both minima are finite by
+Section~\ref{sec:prelim}. The inequalities
+$r\log|H|\le M_d(V(H^r))\le\mu_d R_{V(H^r)}$ imply that $V(H^r)\to\infty$
+and $0<\gamma_V(H)\le\mu_d$. Now $R_n\le n^d/d!$ gives
+\[
+  \liminf_{r \to \infty} \frac{V(H^r)}{(r\log|H|)^{1/d}} \ge \left(\frac{d!}{\gamma_V(H)}\right)^{1/d}.
+\]
+For the upper bound, fix any $r_0 \ge 1$ and let $v = V(H^{r_0})$, realized by a $d$-dimensional complex $K_0$ on $v$ vertices. It is a rational $d$-tree if $V = T_d^*$. For $V = T_d$, we first complete its $(d-1)$-skeleton without altering $\Tor H_{d-1}$, so that all copies can share the full lower skeleton on $[n]$ and the resulting block-diagonal root-coordinate matrix preserves $\Tor H_{d-1}$ as a direct sum even when $\beta_{d-1}(K_0) > 0$.
+
+Given $\varepsilon > 0$ and any large $r$, write $r = a r_0 + t$ with $0 \le t < r_0$. By R\"odl's packing theorem, for all sufficiently large $a$, a set of
+\[
+  m_a = \bigl\lceil (1+\varepsilon) (d!\, a R_v)^{1/d} \bigr\rceil
+\]
+nonroot vertices supports a packing of at least $a$ blocks of size $v-1$ with pairwise overlap at most $d-1$. Indeed, the available number is asymptotic to $\binom{m_a}d/R_v\sim(1+\varepsilon)^d a$. Place a copy of $K_0$ on each of the first $a$ blocks (all sharing the common root $0$), and if $t > 0$, place a single copy of a witness for $H^t$ with completed lower skeleton on $V(H^t) - 1$ additional disjoint nonroot vertices sharing root $0$. (Because $V(H^t) = O_{H,r_0}(1)$, this adds only a bounded number of vertices.) Because the nonroot blocks have pairwise overlap at most $d-1$, the top boundary matrix in root coordinates is a direct sum of the $a$ copies of the matrix of $K_0$, the remainder matrix for $H^t$, and identity columns on uncovered $d$-sets. Hence the resulting complex has $H_{d-1}$ torsion isomorphic to $H^{a r_0 + t} = H^r$ (and is a rational $d$-tree when $V = T_d^*$). Its vertex count satisfies
+\[
+  V(H^r) \le 1 + m_a + O_{H,r_0}(1) = (1+\varepsilon + o(1)) (d!\, a R_v)^{1/d}.
+\]
+Dividing by $(r\log|H|)^{1/d} = (a r_0 \log|H| + O(1))^{1/d}$, letting $a \to \infty$, then $\varepsilon \to 0$, and finally taking the infimum of the resulting upper bounds over $r_0 \ge 1$ gives
+\[
+  \limsup_{r\to\infty} \frac{V(H^r)}{(r\log|H|)^{1/d}} \le \left(\frac{d!}{\gamma_V(H)}\right)^{1/d}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+For every $d\ge6$ there is a fixed finite abelian group $H$ such that
+for both minima the normalized limit along $H^r$ is strictly smaller
+than the one along $(\Z/2\Z)^r$.
+\end{corollary}
+\begin{proof}
+Choose a maximizing rational tree on $v$ vertices with
+$M_d(v)/R_v>1-\alpha_{d+1}$ by \eqref{eq:Ld} and \eqref{eq:gap}.
+For its group $H$, the $r=1$ term gives
+$\gamma_V(H)\ge M_d(v)/R_v$. For $\Z/2\Z$, \eqref{eq:elem2-bound}
+gives $\gamma_V(\Z/2\Z)\le1-\alpha_{d+1}$. Apply Proposition~\ref{prop:F2}.
+\end{proof}
+
+\subsection{The packing step}
+Here are details of the classical random selection argument for the
+packing theorem. Regard the $M=\binom md$ subsets of size $d$ as vertices
+and each $w$-set as an edge of size $b=\binom wd$. For $w>d$, every degree
+is $D_0=\binom{m-d}{w-d}\to\infty$ and each pair lies in at most
+$\binom{m-d-1}{w-d-1}=o(D_0)$ edges. We seek a matching covering at
+least $(1-\varepsilon)M$ vertices for any fixed $0<\varepsilon<1$.
+
+Fix a small $0<\eta<1$. At round $i$, set
+$D_i=D_0\exp(-(b-1)i\eta)$. Independently mark each remaining edge with
+probability $\eta/D_i$. Keep the marked edges meeting no other marked
+edge, and delete all vertices touched by any mark. Continue with the
+induced hypergraph. For a fixed number of rounds the following estimates
+hold with probability tending to one. At the start of round $i$ there
+are $(e^{-i\eta}+o(1))M$ vertices, and all but $o(M)$ of them have degree
+$(1+o(1))D_i$.
+
+To verify the induction, condition on any sequence of current hypergraphs
+with these properties. Maximum degree is still at most $D_0=O(D_i)$,
+and pair degrees are $o(D_i)$. Call vertices satisfying the degree estimate
+typical, taking the relative error uniform outside the exceptional set.
+For any fixed number $j$ of distinct typical vertices the number of incident
+edges in their union is $(j+o(1))D_i$, by the pair bound. Thus their joint
+survival probability is $e^{-j\eta}+o(1)$ uniformly. Taking $j=1,2$
+and computing the variance proves the vertex count by Chebyshev's inequality.
+
+Only $o(MD_i)$ incidences belong to edges meeting an exceptional vertex.
+Consequently all but $o(M)$ typical vertices $v$ have only $o(D_i)$
+such edges, by averaging (use the square root of the vanishing relative
+error as cutoff). Conditional on survival of such a $v$, each incident
+all-typical edge survives with probability $e^{-(b-1)\eta}+o(1)$ by the
+joint estimate. Two such edges meeting only at $v$ have conditional
+joint probability $e^{-2(b-1)\eta}+o(1)$. Of the ordered incident pairs,
+only $o(D_i^2)$ meet elsewhere, since each edge has at most $b-1$ other
+vertices and the pair degrees are $o(D_i)$. The surviving degree therefore
+has conditional mean $D_{i+1}+o(D_i)$ and variance $o(D_i^2)$.
+Chebyshev followed by Markov's inequality on the number of exceptions
+proves the assertion for round $i+1$. The errors can tend to zero here
+by taking cutoffs larger than the square roots of the normalized variances,
+for example their fourth roots plus $1/D_i^{1/4}$.
+
+Finally, the number of deleted vertices lost to collisions is at most
+$2b$ times the number of intersecting marked pairs. Conditional on the
+current hypergraph the expected number lost is at most
+\[
+  2b(\eta/D_i)^2\sum_v\binom{\deg(v)}2
+  \le (b+o(1))\eta^2 M
+\]
+under the degree estimates. Exceptional histories contribute $o(M)$ to
+the unconditional expectation because at most $M$ vertices can be lost.
+Take $t=\lceil\eta^{-1}\ln(4/\varepsilon)\rceil$ rounds and choose $\eta$
+so small that $bt\eta^2<\varepsilon/4$. The expected number left uncovered,
+including survivors, is then less than $\varepsilon M$ for large $m$.
+A matching as required exists.
+
+\section*{Verification and use of AI}
+AI systems from the GPT and Gemini families contributed to the research,
+proof checks, writing and revision. The final proof review used the
+original arguments and belongs to the same model family as the initial
+research. Exact arithmetic checks covered the rank estimates and the
+separation inequalities. The arguments above do not require the programs.
+This preprint has not undergone human peer review or full formal verification.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BK} S.~B. Balaji and P.~Vijay Kumar,
+\emph{Bounds on the rate and minimum distance of codes with availability},
+\href{https://arxiv.org/abs/1611.00159}{arXiv:1611.00159}.
+\bibitem{BT} S.~Bhadane and A.~Thangaraj,
+\emph{Irregular recovery and unequal locality for locally recoverable codes with availability},
+\href{https://arxiv.org/abs/1705.05005}{arXiv:1705.05005}.
+\bibitem{CoshidaV3}
+T.~Coshida, \emph{The logarithmic order of the number of homotopy types of simplicial complexes},
+Hexagon 2612.07427v3 (2026).
+\url{https://hexagonmath.org/2612.07427v3}
+
+\bibitem{unsigned}
+Unsigned manuscript, \emph{Exact realization of finite abelian groups in rationally acyclic complexes} (2026), \href{https://github.com/TianYiYunYi/Newman-Question-2-Minimum-Vertices-for-Prescribed-Homology/tree/88c49e8}{GitHub, commit 88c49e8}.
+
+\bibitem{FHKS} A.~Ferber, R.~Hod, M.~Krivelevich and B.~Sudakov,
+\emph{A construction of almost Steiner systems},
+\href{https://people.math.ethz.ch/~sudakovb/almost-steiner-systems.pdf}{author-hosted paper}.
+\bibitem{Kalai1983} G.~Kalai,
+\emph{Enumeration of $\Q$-acyclic simplicial complexes},
+Israel J. Math. \textbf{45} (1983), 337--351.
+\href{https://doi.org/10.1007/BF02804017}{doi:10.1007/BF02804017}.
+\bibitem{LP2018} N.~Linial and Y.~Peled,
+\emph{Enumeration and randomized constructions of hypertrees},
+\href{https://arxiv.org/abs/1801.02423}{arXiv:1801.02423}.
+\bibitem{Meszaros2025} A.~M\'esz\'aros,
+\emph{The homology torsion growth of determinantal hypertrees},
+\href{https://arxiv.org/abs/2506.14694}{arXiv:2506.14694}.
+\bibitem{Newman2017} A.~Newman,
+\emph{Small simplicial complexes with prescribed torsion in homology},
+Discrete Comput. Geom. \textbf{62} (2019), 433--460.
+\href{https://arxiv.org/abs/1707.09271v2}{arXiv:1707.09271v2}.
+\bibitem{Rodl1985} V.~R\"odl, \emph{On a packing and covering problem},
+European J. Combin. \textbf{6} (1985), 69--78.
+\href{https://doi.org/10.1016/S0195-6698(85)80023-8}{doi:10.1016/S0195-6698(85)80023-8}.
+\bibitem{TB} I.~Tamo and A.~Barg,
+\emph{Bounds on locally recoverable codes with multiple recovering sets},
+\href{https://arxiv.org/abs/1402.0916}{arXiv:1402.0916}.
+\end{thebibliography}
+\end{document}

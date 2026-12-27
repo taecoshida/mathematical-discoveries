@@ -1,0 +1,128 @@
+% R7 addition. Original numbering of Theorem 1 and Lemmas 2--10 is retained.
+\section{1A. Exact nonemptiness and small-dimensional circuits}\label{sec:hia}
+For \(q\ge3\), let
+\[
+ d_{\min}(q)=\min\{D\ge1:F_q(D)>0\}.
+\]
+This definition uses the equality \(\kappa(g)=\rho_q\), not the inequality
+\(\kappa(g)\ge\rho_q\).
+
+\textbf{Theorem 1A (least dimension).}
+For the matrices and primitive circuits of Section 1,
+\[
+ \boxed{d_{\min}(3)=4,\qquad d_{\min}(q)=3\quad(q\ge4).}
+\]
+In fact, \(F_q(D)>0\) if and only if \(D\ge d_{\min}(q)\).
+
+\textit{Proof.}
+For \(D=1\) every circuit is proportional to the difference of two
+coordinate vectors. For \(D=2\), negating the rows indexed by one
+of the two coordinate classes makes the line-sum matrix the oriented
+incidence matrix of the complete bipartite graph. A supported nonzero
+flow contains a directed cycle, after orienting its edges according to
+the signs of the flow. Its unit cycle flow is supported on the original
+support. Minimality therefore gives a unit-magnitude circuit after
+primitive normalization. Thus \(\kappa=1\) for \(D\le2\).
+For \(q=3,D=3\), the complete support enumeration in Appendix~\hyperref[app:hia-enum]{A}
+gives only ratios 1 and 2. A 44-cell certificate for \(q=3,D=4\)
+has \(m=1,H=3\); a 17-cell certificate on \([3]^3\), extended by zeros
+to \([4]^3\), has \(m=1,H=2\). Both are given in Appendix~\hyperref[app:hia-enum]{A}.
+For \(q\ge5\), put \(r=\lfloor(q-1)/2\rfloor\). The construction
+of Appendix~\hyperref[app:hia-family]{B} produces a primitive circuit on
+\([2r+1]^3\) with nonzero magnitudes exactly \(r,r+1\).
+Since \(2r+1\le q\), zero extension gives the required circuit.
+Zero extension in the alphabet preserves the kernel restricted to a
+given support, because added cells are zero. Finally, tensoring a circuit
+with \((1,-1,0,\ldots,0)\) in a new axis preserves the ratio and
+primitivity. Any kernel array supported on the enlarged support has two
+opposite slices, each a supported multiple of the original circuit.
+Thus the enlarged supported kernel is a line. Iteration proves the
+last assertion. \(\square\)
+
+\textbf{Theorem 1B (two-magnitude realization).}
+Let \(q\ge3\) and let \(a,b\) be positive integers with
+\(a\le b\) and \(a+b\le q\). There is a primitive circuit of
+\(A_{q,3}\) whose set of nonzero magnitudes is
+\[
+ \{a/d,b/d\},\qquad d=\gcd(a,b).
+\]
+In particular, every reduced rational number \(p/s\ge1\) with
+positive integers \(p,s\) is realized as \(\kappa\) in dimension 3
+with alphabet size \(p+s\). The sole reduced pair with \(p+s=2\)
+is \((p,s)=(1,1)\), realized by the alternating binary cube;
+this case is outside the hypothesis \(q\ge3\) of the theorem
+but does not require an additional construction.
+
+\textit{Proof.} The alternating cube handles \(a=b\). The unequal case
+is the two-parameter construction in Appendix~\hyperref[app:hia-family]{B};
+zero extension handles larger alphabets. \(\square\)
+The condition \(a+b\le q\) is sufficient, not necessary: a
+31-cell certificate on \([4]^3\) has \(\kappa=4\).
+No assertion is made about the least alphabet size for a general ratio.
+
+\textbf{Theorem 1C (critical supports).}
+Let \(q\ge4\), \(r=\lfloor(q-1)/2\rfloor\), and let \(g\)
+be a critical primitive circuit in any dimension \(D\).
+There is an axis line with \(r\) entries of magnitude \(H(g)\) of
+one sign and \(r+1\) entries of magnitude \(m(g)\) of the other sign,
+and no other nonzero entries. Consequently
+\[
+ |\operatorname{supp}g|\ \ge\ (2r+1)2^{D-1}.
+\]
+For \(q\ge5\) define \(s_{\min}(q)\) as the least support cardinality
+among critical primitive circuits in dimension 3. Then
+\[
+ \boxed{8r+4\ \le\ s_{\min}(q)\ \le\ 36r-16,\qquad
+        s_{\min}(q)=\Theta(q).}
+\]
+
+\textit{Proof.}
+If every line had the same number of positive and negative entries,
+the sign array would be a nonzero kernel element on the same support.
+Minimality would then imply \(\kappa=1\), a contradiction. On a line
+with unequal counts, reverse the signs if necessary and let \(a<b\)
+be the positive and negative counts. Both are positive, and
+\[
+ \frac{r+1}{r}=\frac Hm\ge\frac ba\ge\frac{a+1}{a}
+      \ge\frac{r+1}{r},\qquad 2a+1\le q .
+\]
+The first inequality follows from equal positive and negative sums
+and \(aH\ge bm\), the last from \(a\le r\). Equality throughout
+forces \(a=r,b=r+1\) and equality in both magnitude bounds.
+Every nonzero zero-line-sum array in dimension \(j\) has at least
+\(2^j\) support cells: this follows by induction from the one-cell
+dimension-zero case, since there must be at least two nonzero parallel
+slices and each is a lower-dimensional kernel array. The indicated line
+meets \(2r+1\) distinct nonzero slices perpendicular to it, giving
+the stated lower bound. The family in Appendix~\hyperref[app:hia-family]{B}
+starts at 56 cells for \(r=2\) and adds exactly 36 cells at each increment
+of \(r\); hence \(56+36(r-2)=36r-16\). Since \(r\) is of order \(q\),
+the two bounds imply the asymptotic claim. \(\square\)
+
+\textbf{Relation to Theorem 1.}
+Theorems 1A--1C concern nonemptiness, ratio realization and support
+cardinality. The circuits constructed for Theorem 1A have small
+heights; they do not yield the doubly exponential lower bound for
+\(F_q(D)\) as \(D\) grows. Sections 2--9, including their explicit
+dimension costs, remain necessary for that quantitative statement.
+The independent masked universality theorem is unchanged.
+
+\textbf{Relation to known work.}
+The count 795 up to sign for the \(3\times3\times3\) line-sum system
+is already reported for the Graver basis by Hemmecke [He, Section 5].
+Each primitive circuit is a Graver element: a nonzero conformal
+subvector in the kernel would have to lie on its supported line,
+and primitivity excludes a smaller integral multiple. The enumeration
+in Appendix~\hyperref[app:hia-enum]{A} therefore agrees with that count.
+Houlberg [H, Appendix B in the retrieved 25-page text, now indexed as aiXiv:2612.07830] reports maximum
+primitive height 2 in three ternary axes, also excluding ratio 3 there.
+The four-axis unrestricted height bound does not prescribe a ratio.
+The \(q=4\) case follows by zero extension of a ternary circuit
+and the two-axis lower bound. The main additional quantitative content is the
+uniform construction for \(q\ge5\), the two-magnitude realization
+with budget \(a+b\), and the resulting upper support bound.
+The known transportation universality results [DO1, DO2] and
+primitive-relation constructions [BO] supply related constructions
+but the passages compared do not give these simultaneous magnitude
+and alphabet constraints. Priority for these additional statements
+has not been established by an exhaustive search.

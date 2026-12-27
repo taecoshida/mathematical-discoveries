@@ -2,6 +2,10 @@
 
 Public research notes from Tae Coshida's AI-assisted mathematical exploration. The entries below are research artifacts for inspection, not claims of peer-reviewed publication or priority.
 
+## Hexagon
+
+[All nine versioned preprints through 27 December 2026](hexagon/) include the original PDFs, TeX sources, checksums and instructions for rebuilding. See the [Lean coverage table](https://github.com/taecoshida/lean-proofs#hexagon) for the scope of formal verification.
+
 ## Repositories
 
 The mathematical work is spread over the public repositories below. They are independent: none of them needs another one to build. They only link to each other.

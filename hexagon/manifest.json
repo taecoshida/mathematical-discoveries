@@ -1,0 +1,132 @@
+[
+  {
+    "hexagon": "2612.07427v3",
+    "title": "The Logarithmic Order of the Number of Homotopy Types of Simplicial Complexes",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.07427v3",
+    "license": "CC-BY-4.0",
+    "pages": 17,
+    "tex": "paper.tex",
+    "source_zip_sha256": "7351bf061154b25c686e4100ccb3e07f65a6fde60af6b893a5255ed8342364d8",
+    "sha256": {
+      "paper.pdf": "2b8d6bc910f886739e33210f26b6127d11b37d9ad96d486b3ecb3801691788f5",
+      "REFERENCES.bib": "ce68f1b03a78c87d4a716d5c8fbfde5917846c4496e09f31c4f6dbe647b73611",
+      "paper.tex": "e6c93327df978cb35101026a2bc78314757b843e8d205a29d7030ba8983cad00"
+    }
+  },
+  {
+    "hexagon": "2612.03617v2",
+    "title": "Exact extremal heights of integer kernels under Kronecker products",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.03617v2",
+    "license": "CC-BY-4.0",
+    "pages": 9,
+    "tex": "main.tex",
+    "source_zip_sha256": "4342b68e59199dd6f2f17d2b2b2cd390a2e69a8e9bced97078c05e32d2e147ea",
+    "sha256": {
+      "paper.pdf": "060d3af3a9b5ad1329246d8d64bccd2c8993c4d6b690fcb99994098c5f4d615b",
+      "main.tex": "257a0acc6f8a63d95a439d292aa51f4f74fc33bbca4b20fa7f9b5ab8860de6d1"
+    }
+  },
+  {
+    "hexagon": "2612.03780v1",
+    "title": "Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.03780v1",
+    "license": "CC-BY-4.0",
+    "pages": 6,
+    "tex": "main.tex",
+    "source_zip_sha256": "ed665cd877c6a2bebe47417730964898a0b67de0f03739a79950e9e889376cdd",
+    "sha256": {
+      "paper.pdf": "c59bd1ddb6b86bf00793cf078ebc1ff219ee6437fc99be8e83cde0e0ac3b2a87",
+      "main.tex": "c3b124d8d4d7bf367d245f3a4424f2b5606400767d5c4321298230a721fc7632"
+    }
+  },
+  {
+    "hexagon": "2612.05144v3",
+    "title": "Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.05144v3",
+    "license": "CC-BY-4.0",
+    "pages": 27,
+    "tex": "paper.tex",
+    "source_zip_sha256": "39edd5be12395014008bd2bcd3ea5c1204cb0e1ddc272a20496f77d6784b2cbb",
+    "sha256": {
+      "paper.pdf": "f5fd0dea35c576fcf73af8a3ae8ccce88b66267df7a5820f2fda2d0abb9e1d02",
+      "hia-appendix.tex": "df97bd1f0872ebbc96ee77d7b27a755f6bfeca3b15e7c58dbaed3af599a028c2",
+      "hia-main.tex": "ade1d427eadec701fa669d67e74d1d0d5fc416d9bac87aa7999e90d7b5b98111",
+      "hia-witness-tables.tex": "ba106f3ac6121297be15b89b22593f43c0008bc6fdd157f31891bac1d71401bd",
+      "paper.tex": "8056ac3f6ec382c36c5674affe4c6651e650a8d2e8a1c08ef396fac212dd7886"
+    }
+  },
+  {
+    "hexagon": "2612.08086v1",
+    "title": "Kochen–Specker colorability of the rational directions of norm $2^a3^b$",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.08086v1",
+    "license": "CC-BY-4.0",
+    "pages": 17,
+    "tex": "PHYSICS_NOGO_C01_PAPER_R3.tex",
+    "source_zip_sha256": "88e12a5309940ebfaeaa6891f809b5b189f8ac4eff03ca16910244387266f248",
+    "sha256": {
+      "paper.pdf": "10cf2bc4989b110c2ace98154cfa9916bf1f93b36a0b632886a7cfcb1b929b81",
+      "PHYSICS_NOGO_C01_PAPER_R3.tex": "547a18f976f751926e242e03acb4e7f2781b2ffadc92dc6eaf724fa7616be2dc"
+    }
+  },
+  {
+    "hexagon": "2612.08097v1",
+    "title": "Nonexistence of a Universal Asymptotic Constant for Torsion Realization in Fixed Dimension",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.08097v1",
+    "license": "CC-BY-4.0",
+    "pages": 12,
+    "tex": "paper.tex",
+    "source_zip_sha256": "e02acb5e756ef8b44ff68b60467486fbfde0c2a2c058b33ba559d131ad49efaa",
+    "sha256": {
+      "paper.pdf": "ac38b8a241471b9ff89994dda8db3dc0549cafc2109f1733b6fea986a34856ff",
+      "paper.tex": "e96801fa35d73e1b3cb4126f4709f4c8bf0c79978804386cbc6862e7a38efd91"
+    }
+  },
+  {
+    "hexagon": "2612.08098v1",
+    "title": "Simultaneous Realization of Finite Abelian Groups and Optimal Face-Exchange Distances in Simplicial Complexes",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.08098v1",
+    "license": "CC-BY-4.0",
+    "pages": 13,
+    "tex": "paper.tex",
+    "source_zip_sha256": "a6e2e81c58aca5124312a9bee93dc5da04fbae0966be75ff42bccd60f1792c0e",
+    "sha256": {
+      "paper.pdf": "c9cc05095d9ed3ff0c3ca812aa8c2e57b46ed7abbdc619b980c288135d599401",
+      "paper.tex": "7ea372d0d1748ed14aaca0215508f6038a4cd920bfb968d464d46da4b95e9299"
+    }
+  },
+  {
+    "hexagon": "2612.09049v1",
+    "title": "A uniform Poincaré inequality for site updates constrained by connection to a pinned source",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.09049v1",
+    "license": "CC-BY-4.0",
+    "pages": 6,
+    "tex": "main.tex",
+    "source_zip_sha256": "5600fe3560f860cb1c1dc081102d72e2225390c7debe5a941cf9d796677dbcc9",
+    "sha256": {
+      "paper.pdf": "28acbbeb4c36d689c53b7a0f52f68ec89300ae075ee67a7cc7206ab6b6dd0f13",
+      "main.tex": "5124ef5deff2cd4c10d7adbcfc7fae83e8e43debad18c7fcf29a453a1fac281c"
+    }
+  },
+  {
+    "hexagon": "2612.09051v1",
+    "title": "One homology deck for any finite list of finite abelian groups",
+    "author": "Tae Coshida",
+    "url": "https://hexagonmath.org/2612.09051v1",
+    "license": "CC-BY-4.0",
+    "pages": 9,
+    "tex": "main.tex",
+    "source_zip_sha256": "3ede1d0e1d8b3768511df8be6c054896e873efd87d8813489632bd7fe9fe10cc",
+    "sha256": {
+      "paper.pdf": "efd55d2bd02cdfcedef9eba1a9cf93bdda774c766d7ad83fc5b7cd7318bb0dee",
+      "main.tex": "2ce6497a0135b7551c4ff791a44a6757e48cf6841db12327dadb4734782de122"
+    }
+  }
+]
