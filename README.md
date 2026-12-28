@@ -2,7 +2,32 @@
 
 Public research notes from Tae Coshida's AI-assisted mathematical exploration. The entries below are research artifacts for inspection, not claims of peer-reviewed publication or priority.
 
+[Tae Coshida](https://orcid.org/0009-0005-8592-8389) · [Lean verification](https://github.com/taecoshida/lean-proofs#hexagon) · [Research protocol](https://github.com/taecoshida/mathematical-theory-genesis) · [Report a correction](CONTRIBUTING.md)
+
 ## Hexagon
+
+Select a version number to read the preprint. The source links point to fixed commits. Each Lean link opens one entry point for the result, with the full scope described in the [verification index](https://github.com/taecoshida/lean-proofs#hexagon).
+
+<!-- papers:start -->
+
+| Hexagon | Preprint | Sources |
+|---|---|---|
+| [2612.07427v4](https://hexagonmath.org/2612.07427v4) | Homotopy types of simplicial complexes | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.07427v4) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/singular/Statement.lean) |
+| [2612.09681v1](https://hexagonmath.org/2612.09681v1) | Regularization and the Knudsen–Weinberger conjecture | [TeX](https://github.com/taecoshida/knudsen-weinberger/tree/ae4328d10df43da376f1bd7a3606b97d65c523e7/paper) · [Lean](https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/CLAIMS.md) |
+| [2612.08097v2](https://hexagonmath.org/2612.08097v2) | Torsion realization in fixed dimension | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08097v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/powers/PowerLimit.lean) |
+| [2612.08098v2](https://hexagonmath.org/2612.08098v2) | Simultaneous realization and face exchanges | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08098v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/schedule/CompleteFamily.lean) |
+| [2612.09051v2](https://hexagonmath.org/2612.09051v2) | Common homology decks | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.09051v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/multi/CommonFamily.lean) |
+| [2612.09049v2](https://hexagonmath.org/2612.09049v2) | Poincaré inequality for a pinned source | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.09049v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/shore/PinnedGap.lean) |
+| [2612.08086v2](https://hexagonmath.org/2612.08086v2) | Kochen–Specker coloring of rational directions | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08086v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/descent/AnotherColoring.lean) |
+| [2612.05144v4](https://hexagonmath.org/2612.05144v4) | Line sums and sharp imbalance thresholds | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.05144v4) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/alphabet/AllThresholds.lean) |
+| [2612.03780v2](https://hexagonmath.org/2612.03780v2) | Local minima for the size-eleven Prouhet–Tarry–Escott problem | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.03780v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/prescribed/Simultaneous.lean) |
+| [2612.03617v2](https://hexagonmath.org/2612.03617v2) | Integer kernel heights under Kronecker products | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon/2612.03617v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean) |
+
+<!-- papers:end -->
+
+[Machine-readable index](editions/current.json) · [Source and update guide](editions/)
+
+### Earlier editions
 
 [All nine versioned preprints through 27 December 2026](hexagon/) include the original PDFs, TeX sources, checksums and instructions for rebuilding. See the [Lean coverage table](https://github.com/taecoshida/lean-proofs#hexagon) for the scope of formal verification.
 
@@ -19,7 +44,9 @@ The mathematical work is spread over the public repositories below. They are ind
 | [cyclic-probe-optimization](https://github.com/taecoshida/cyclic-probe-optimization) | Separating probes for cyclic words, with Lean proofs | This index; an example in SoftLean |
 | [pfaffian-query-complexity](https://github.com/taecoshida/pfaffian-query-complexity) | Two-batch recovery on a Pfaffian level, with Lean proofs | This index |
 | [softlean](https://github.com/taecoshida/softlean) | SoftLean, a tool that checks finite mathematical statements | This index |
-| [mathematical-theory-genesis](https://github.com/taecoshida/mathematical-theory-genesis) | Prompts and rubric for AI-assisted theory generation | Not linked from elsewhere in these repositories |
+| [mathematical-theory-genesis](https://github.com/taecoshida/mathematical-theory-genesis) | Prompts and rubric for AI-assisted theory generation | Research methods |
+| [lean-proofs](https://github.com/taecoshida/lean-proofs) | Lean developments and verification guides | Versioned preprints and Palomar |
+| [knudsen-weinberger](https://github.com/taecoshida/knudsen-weinberger) | Paper and six formal statements | Hexagon 2612.09681 |
 
 Please keep these repository names, and do not rewrite their history: papers and registry entries point to fixed commits.
 
@@ -55,7 +82,7 @@ The catalog links to fixed, previously public source snapshots. It does not publ
 | [Exact extremal heights of integer kernels under Kronecker products](https://github.com/taecoshida/mathematical-discoveries/blob/5d18a2dd1f88ad3ee3c8b5d17230c56b4bc2a39b/results/2026-12-18-it-a2-kronecker-height/README.md) | Unrefereed research note |
 | [Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant](https://github.com/taecoshida/mathematical-discoveries/blob/ef44768d0d12717dbf7d2f90ea1ceba127411cb6/results/2026-12-18-it-b1-pte-local-minima/README.md) | Unrefereed research note |
 
-- [Machine-readable catalog](catalog.json), with evidence-scope and review metadata. The catalog does not independently rerun mathematical proofs.
+- [Research note catalog, 18 December 2026](catalog.json), with evidence-scope and review metadata. The catalog does not independently rerun mathematical proofs.
 - [Publication and correction policy](docs/RESEARCH_PUBLICATION.md)
 - [How to reproduce, report errors or suggest related literature](CONTRIBUTING.md)
 - [Open a report](https://github.com/taecoshida/mathematical-discoveries/issues/new/choose)

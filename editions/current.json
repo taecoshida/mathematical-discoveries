@@ -1,0 +1,74 @@
+{
+  "papers": [
+    {
+      "id": "2612.07427v4",
+      "title": "Homotopy types of simplicial complexes",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.07427v4",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/singular/Statement.lean",
+      "scope": "Two proofs of Theorem 1.1 using singular homology and Vietoris comparison"
+    },
+    {
+      "id": "2612.09681v1",
+      "title": "Regularization and the Knudsen–Weinberger conjecture",
+      "source": "https://github.com/taecoshida/knudsen-weinberger/tree/ae4328d10df43da376f1bd7a3606b97d65c523e7/paper",
+      "proof": "https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/CLAIMS.md",
+      "scope": "Six formal statements. The correspondence with the literature and the examples are argued in the paper."
+    },
+    {
+      "id": "2612.08097v2",
+      "title": "Torsion realization in fixed dimension",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08097v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/powers/PowerLimit.lean",
+      "scope": "Direct-power limits. The lower-envelope deduction is in the paper."
+    },
+    {
+      "id": "2612.08098v2",
+      "title": "Simultaneous realization and face exchanges",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08098v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/schedule/CompleteFamily.lean",
+      "scope": "Joint realizations, profile criterion and distance with the stated size assumptions"
+    },
+    {
+      "id": "2612.09051v2",
+      "title": "Common homology decks",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.09051v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/multi/CommonFamily.lean",
+      "scope": "Finite-family construction with a common deck of proper induced subcomplexes"
+    },
+    {
+      "id": "2612.09049v2",
+      "title": "Poincaré inequality for a pinned source",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.09049v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/shore/PinnedGap.lean",
+      "scope": "Uniform gap in the strictly supercritical regime and vanishing when the percolation probability is zero"
+    },
+    {
+      "id": "2612.08086v2",
+      "title": "Kochen–Specker coloring of rational directions",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.08086v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/descent/AnotherColoring.lean",
+      "scope": "Second coloring construction by lattice descent for the specified directions"
+    },
+    {
+      "id": "2612.05144v4",
+      "title": "Line sums and sharp imbalance thresholds",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.05144v4",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/alphabet/AllThresholds.lean",
+      "scope": "Fixed-alphabet threshold theorem. See the coverage notes for the separate realization results."
+    },
+    {
+      "id": "2612.03780v2",
+      "title": "Local minima for the size-eleven Prouhet–Tarry–Escott problem",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.03780v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/prescribed/Simultaneous.lean",
+      "scope": "Prescribed constant and simultaneous local splitting. Global ideal solutions remain outside the claim."
+    },
+    {
+      "id": "2612.03617v2",
+      "title": "Integer kernel heights under Kronecker products",
+      "source": "https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon/2612.03617v2",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean",
+      "scope": "Extremal heights and square spectrum"
+    }
+  ]
+}
