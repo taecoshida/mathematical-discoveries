@@ -1,0 +1,794 @@
+% Version 4. Build: pdflatex, bibtex, pdflatex, pdflatex.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\Ct}{\widetilde C}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tq}{T^{\ast}}
+
+\title[Homotopy types of simplicial complexes]{The logarithmic order of the number of homotopy types of simplicial complexes}
+\author{Tae Coshida}
+\address{Independent Researcher}
+\thanks{ORCID: 0009-0005-8592-8389. This manuscript is an unreviewed preprint.}
+\date{Version 4, 28 December 2026. Preprint. Not peer reviewed.}
+\subjclass[2020]{Primary 05E45; Secondary 05A16, 55U10, 15B36}
+\keywords{simplicial complex, homotopy type, torsion in homology, $\mathbb Q$-acyclic complex, Dedekind numbers, combinatorial Gray code}
+
+\hypersetup{pdftitle={The logarithmic order of the number of homotopy types of simplicial complexes},pdfauthor={Tae Coshida}}
+
+\begin{document}
+\begin{abstract}
+Let $h(n)$ be the number of homotopy types of finite simplicial complexes on $n$ vertices. We prove that
+\[
+\log_2 h(n)=\Theta\biggl(\binom{n}{\fl{n/2}}\biggr),
+\]
+equivalently $\log_2\log_2 h(n)=n-\tfrac12\log_2 n+O(1)$. The upper bound is the classical estimate for Dedekind numbers. The lower bound follows from a realization theorem. For all $d\ge3$ and $n\ge d+13$, and all integers $m_1,\dots,m_r\ge2$ with $\sum_j\ce{\log_2m_j}\le\binom{n-14}{d-2}+\binom{n-15}{d-3}-2$, there is a $d$-dimensional complex on exactly $n$ vertices, containing every face of dimension at most $d-1$, whose only nonzero reduced integral homology group is $\bigoplus_j\Z/m_j$ in degree $d-1$. A second version of the construction has a capacity of order $n^d$ for fixed $d\ge2$. Together with a determinant bound the two versions determine, to first order as $d\to\infty$ and uniformly for all nontrivial finite abelian groups $G$, the least number $T_d(G)$ of vertices of a $d$-dimensional complex with torsion $G$ in degree $d-1$: if $\log_2|G|=x^d$, then $T_d(G)=(1+o(1))\alpha d$, where $\alpha^\alpha(\alpha-1)^{1-\alpha}=x$. In particular $T_d(G)=(\frac1e+o(1))\,d\,(\log_2|G|)^{1/d}$ if $(\log_2|G|)^{1/d}\to\infty$. The construction is explicit and short. It writes binary digits along a list of sets of constant size and transports them with blocks of twelve auxiliary vertices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The counting problem}
+
+Let $h(n)$ denote the number of homotopy types of finite simplicial complexes with exactly $n$ vertices, and write $B_n=\binom{n}{\fl{n/2}}$. The question of how $h(n)$ grows was raised by Nanda, and Kalai conjectured that the growth is doubly exponential; both are recorded in \cite[Section~1]{Newman2019v2}. An upper bound is immediate from known results. A complex on a fixed vertex set is determined by the antichain of its facets, so the number of labeled complexes is at most the Dedekind number $M(n)$, the number of antichains of subsets of an $n$-element set. Kleitman \cite{Kleitman1969} proved that $\log_2M(n)=(1+o(1))B_n$; see Kleitman and Markowsky \cite{KleitmanMarkowsky1975} for a sharper error term and \cite{JenssenMalekshahianPark2026} for recent refinements. Newman \cite{Newman2022} settled Kalai's conjecture by proving $h(n)\ge2^{2^{0.02n}}$ for all large $n$. We determine the order of magnitude of $\log_2h(n)$.
+
+\begin{theorem}\label{thm:count}
+For every $n\ge27$,
+\[
+\log_2h(n)\ \ge\ \binom{n-14}{\fl{n/2}-1}+\binom{n-15}{\fl{n/2}-2}-2 .
+\]
+Consequently
+\[
+3\cdot2^{-15}\le\liminf_{n\to\infty}\frac{\log_2h(n)}{B_n}\le\limsup_{n\to\infty}\frac{\log_2h(n)}{B_n}\le1 ,
+\]
+and in particular $\log_2h(n)=\Theta(B_n)$ and $\log_2\log_2h(n)=n-\tfrac12\log_2n+O(1)$.
+\end{theorem}
+
+The upper bound is known, as explained above; the contribution of this paper is the lower bound. We obtain it by realizing many groups as homology groups in one and the same degree.
+
+\subsection{The realization theorem}
+
+Homology is reduced and has integer coefficients unless another coefficient group is shown. Following Kalai \cite{Kalai1983}, we call a $d$-dimensional complex $T$ that contains all subsets of its vertex set of size at most $d$ a \emph{$\Q$-acyclic complex with full $(d-1)$-skeleton} if $\Ht_*(T;\Q)=0$. For $d\ge3$ and $n\ge d+13$ put
+\begin{equation}\label{eq:kappa}
+\kappa(n,d)=\binom{n-14}{d-2}+\binom{n-15}{d-3}-2 .
+\end{equation}
+
+\begin{theorem}\label{thm:T}
+Let $d\ge3$, $n\ge d+13$ and $r\ge0$, and let $m_1,\dots,m_r\ge2$ be integers with
+\begin{equation}\label{eq:capacity}
+\sum_{j=1}^r\ce{\log_2m_j}\le\kappa(n,d).
+\end{equation}
+Then there is a $d$-dimensional simplicial complex $T$ with exactly $n$ vertices such that the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.6em]
+\item $\Ht_{d-1}(T;\Z)\cong\bigoplus_{j=1}^r\Z/m_j$.
+\item $\Ht_i(T;\Z)=0$ for every $i\ne d-1$.
+\item $T$ is a $\Q$-acyclic complex with full $(d-1)$-skeleton, and it has $\binom{n-1}{d}$ faces of dimension $d$.
+\item For each $\Xi\subseteq\{1,\dots,r\}$ there is a complex $T^{(\Xi)}$, obtained from $T$ by removing $|\Xi|$ faces of dimension $d$ and adding $|\Xi|$ others, that satisfies \textup{(iii)} and has $\bigoplus_{j\notin\Xi}\Z/m_j$ as its only homology, in degree $d-1$. One face is exchanged for each $j\in\Xi$, and it does not depend on the rest of $\Xi$.
+\end{enumerate}
+\end{theorem}
+
+The list $(m_j)$ is arbitrary: repetitions are allowed and no divisibility is assumed. For $r=0$ all reduced homology of $T$ vanishes. For the counting problem we use $d=\fl{n/2}+1$, where the condition $n\ge d+13$ reads $n\ge27$.
+
+If $d$ is fixed, then $\kappa(n,d)$ has only the order $n^{d-2}$. The construction uses one block of twelve auxiliary vertices, two of which lie in each of the relevant faces. With many blocks we recover the factor $n^2$. For a prime $\pi\ge13$ put
+\begin{equation}\label{eq:lambda}
+\lambda(s,d,\pi)=(\pi-1)^2\Bigl(\binom{s-1}{d-2}+\binom{s-2}{d-3}-2\Bigr)\quad(s\ge d\ge3),\qquad \lambda(s,2,\pi)=(\pi-1)^2\quad(s\ge0).
+\end{equation}
+
+\begin{theorem}\label{thm:blocks}
+Let $\pi\ge13$ be a prime. Let $d\ge3$ and $s\ge d$, or $d=2$ and $s\ge0$, and put $n=s+12\pi+1$. Let $r\ge0$ and let $m_1,\dots,m_r\ge2$ be integers with $\sum_j\ce{\log_2m_j}\le\lambda(s,d,\pi)$. Then there is a $d$-dimensional simplicial complex $T$ with exactly $n$ vertices that has the properties \textup{(i)--(iv)} of Theorem~\textup{\ref{thm:T}}.
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+For every $\delta\in(0,\frac12)$ there are $c_\delta>0$ and $n_\delta$ such that for all $n\ge n_\delta$ and $\delta n\le d\le(1-\delta)n$ every finite abelian group of order at most $2^{c_\delta\binom nd}$ is the only nonzero reduced homology group, in degree $d-1$, of a complex on $n$ vertices as in Theorem~\textup{\ref{thm:T}}.
+\end{corollary}
+
+This is close to best possible, because of the following bound. It is known, even with the smaller exponent $\frac12\binom{n-2}{d}$: Kalai \cite{Kalai1983} proves this for $\Q$-acyclic complexes, and the general case follows; see \cite[Section~1]{Newman2018}, where a similar result attributed to Gabber is also mentioned. We include the short proof of the form that we need.
+
+\begin{lemma}\label{lem:hadamard}
+Let $X$ be a simplicial complex on $n$ vertices and $d\ge1$. The torsion subgroup of $\Ht_{d-1}(X;\Z)$ has order at most $(d+1)^{\frac12\binom{n-1}{d}}$.
+\end{lemma}
+
+So the largest value of $\log_2|G|$ among the torsion subgroups $G$ of $\Ht_{d-1}$ on $n$ vertices lies between $c_\delta\binom nd$ and $\frac12\log_2(d+1)\binom{n-1}d$ in the range of Corollary~\ref{cor:uniform}.
+
+\subsection{The number of vertices needed for given torsion}
+
+For $d\ge2$ and a finite abelian group $G$, Newman \cite{Newman2018,Newman2019v2,Newman2022} studies the least number $T_d(G)$ of vertices of a $d$-dimensional complex $X$ for which the torsion subgroup of $H_{d-1}(X)$ is isomorphic to $G$. We also consider the least number $\Tq_d(G)$ of vertices of a $\Q$-acyclic complex $T$ of dimension $d$ with full $(d-1)$-skeleton and $\Ht_{d-1}(T;\Z)\cong G$. Clearly $T_d(G)\le\Tq_d(G)$.
+
+\begin{corollary}\label{cor:fixed}
+There is an absolute constant $C$ such that $\Tq_d(G)\le C\,d\,(\log_2|G|)^{1/d}$ for all $d\ge2$ and all nontrivial finite abelian groups $G$.
+\end{corollary}
+
+In particular, for fixed $d$ every nontrivial finite abelian group is $H_{d-1}$ of a $\Q$-acyclic complex on $O_d((\log|G|)^{1/d})$ vertices. This was asked by Newman \cite[Question~2]{Newman2018}. An unsigned manuscript \cite{Unsigned2026} that became public before this version answered the question first; see Section~\ref{sec:prior}.
+
+For $\alpha>1$ let
+\begin{equation}\label{eq:phi}
+\Phi(\alpha)=\frac{\alpha^\alpha}{(\alpha-1)^{\alpha-1}} ,
+\end{equation}
+and let $\Phi(1)=1$. The function $\Phi$ is a strictly increasing bijection from $[1,\infty)$ to $[1,\infty)$; see Section~\ref{sec:count}.
+
+\begin{theorem}\label{thm:Td}
+As $d\to\infty$,
+\[
+T_d(G)=(1+o(1))\,\Phi^{-1}\bigl((\log_2|G|)^{1/d}\bigr)\,d\qquad\text{and}\qquad \Tq_d(G)=(1+o(1))\,\Phi^{-1}\bigl((\log_2|G|)^{1/d}\bigr)\,d ,
+\]
+uniformly for all nontrivial finite abelian groups $G$.
+\end{theorem}
+
+For instance, if $\log_2|G|=4^d$, then $T_d(G)=(2+o(1))d$, and if $\log_2|G|=2^d$, then $T_d(G)=(1.293\ldots+o(1))d$. In the second case \cite[Theorem~2]{Newman2019v2} gives $25d$. The uniformity means that the size of $G$ may depend on $d$ in any way.
+
+\begin{corollary}\label{cor:ratio}
+For a nontrivial finite abelian group $G$ put $x=(\log_2|G|)^{1/d}$ and $\varrho_d(G)=T_d(G)/(dx)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item As $d\to\infty$, $\varrho_d(G)=(1+o(1))\bigl(1-\frac1\alpha\bigr)^{\alpha-1}$ with $\alpha=\Phi^{-1}(x)$, uniformly in $G$. \textup{(}For $\alpha=1$ the power is read as $1$.\textup{)}
+\item $\sup_{G\ne0}\varrho_d(G)\to1$ as $d\to\infty$.
+\item If $d\to\infty$ and $x\to\infty$, then $T_d(G)=\bigl(\frac1e+o(1)\bigr)\,d\,(\log_2|G|)^{1/d}$.
+\end{enumerate}
+The same holds with $\Tq_d$ in place of $T_d$.
+\end{corollary}
+
+\begin{remark}\label{rem:conj}
+The second arXiv version \cite{Newman2019v2} of Newman's paper ends with the conjecture that, for $d\ge2$ and an arbitrary finite abelian group $G$,
+\begin{equation}\label{eq:conj}
+T_d(G)\le(1+o_d(1))\,\frac{d}{e\log2}\,(\log|G|)^{1/d}.
+\end{equation}
+The base of the logarithm in $(\log|G|)^{1/d}$ does not matter as $d\to\infty$. Everything in this remark refers to \cite{Newman2019v2}. The journal version \cite{Newman2022} has a longer list of references, so its text has apparently been revised, and we have not been able to compare it. The function $(1-\frac1\alpha)^{\alpha-1}$ decreases from $1$ to $1/e$ as $\alpha$ runs from $1$ to $\infty$. It exceeds $\frac1{e\log2}=0.5307\ldots$ if and only if $x<x^*$, where $x^*=3.2838\ldots$. So Corollary~\ref{cor:ratio} has the following consequences.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item Suppose that $o_d(1)$ stands for a quantity that tends to $0$ as $d\to\infty$ and does not depend on $G$; the symbol is used in this way in \cite[Lemma~5]{Newman2019v2}. With this reading, \eqref{eq:conj} does not hold for all $G$. For groups with $(\log_2|G|)^{1/d}\to x<x^*$ it fails for all large $d$. This follows from lower bounds for $T_d(G)$ alone. For $1<x<e\log2=1.884\ldots$ the trivial bound $T_d(G)\ge d+2$ for $G\ne0$ suffices, and for larger $x$ one needs Lemma~\ref{lem:hadamard}. The range includes $\log|G|=e^d$, the size used in the proof of \cite[Proposition~6]{Newman2019v2}, which motivates the constant in \eqref{eq:conj}. That proposition itself is not affected. The case of a fixed group $G\ne0$ and $d\to\infty$ belongs to $x=1$, so the inequality also fails if $o_d(1)$ is allowed to depend on $G$.
+\item With the same reading, \eqref{eq:conj} holds for all groups with $(\log_2|G|)^{1/d}\ge x^*$. For every $x_1>x^*$ there is a $d_1$ such that even
+\[
+T_d(G)\le\frac{d}{e\log2}\,(\log|G|)^{1/d}\qquad\text{for all $d\ge d_1$ and all $G$ with $\log_2|G|\ge x_1^d$.}
+\]
+\item Suppose that $d$ is fixed and $|G|\to\infty$ first. Then \eqref{eq:conj} is an upper bound for the numbers $L_d=\limsup_{|G|\to\infty}T_d(G)/(d\,(\log|G|)^{1/d})$, which are finite by \cite[Theorem~1]{Newman2018}. By Corollary~\ref{cor:ratio}, $L_d\to\frac1e<\frac1{e\log2}$. So the bound is true in this sense, and $\frac1{e\log2}$ can be replaced by $\frac1e$, which is optimal. For large $d$ the term $o_d(1)$ can be omitted. For $d\le5$ it cannot: there Lemma~\ref{lem:hadamard} gives $L_d\ge\frac1d\bigl(\frac{2\,d!}{\ln(d+1)}\bigr)^{1/d}>\frac1{e\log2}$.
+\item The consequence $\log_2\log_2h(n)/n\to1$ that Newman draws from \eqref{eq:conj} is true; it is contained in Theorem~\ref{thm:count}.
+\end{enumerate}
+\end{remark}
+
+\subsection{Relation to earlier work}\label{sec:prior}
+
+Newman \cite[Theorem~1]{Newman2018} proves that for each fixed $d$
+\[
+c_d(\log|G|)^{1/d}\le T_d(G)\le C_d(\log|G|)^{1/d},
+\]
+where the lower bound goes back to Kalai \cite{Kalai1983}. The dependence on $d$ is also known up to a constant factor. The first arXiv version of \cite{Newman2022} states that $T_d(G)\le91\,d\,(\log|G|)^{1/d}$ for all large $d$ and every finite abelian group $G$ \cite[Theorem~2]{Newman2018v1}, and it derives $T_d(G)\ge(1-o(1))\frac1e\,d\,(\log|G|)^{1/d}$ from Kalai's bound. The second version \cite{Newman2019v2} only remarks that such an upper bound can be proved with an absolute constant, and refers to the author's thesis for the constant $50$; for abelian $2$-groups its proof of Theorem~2 gives the bound $(12+o(1))\,d\,(\log_2|G|)^{1/d}$. So the order of magnitude $d\,(\log|G|)^{1/d}$ of $T_d(G)$ is not new. Theorem~\ref{thm:Td} adds the leading term, which depends on the size of $G$ through $\Phi^{-1}$. The lower bound for $h(n)$ in the second version rests on a version in growing dimension \cite[Theorem~2]{Newman2019v2}: for large $d$, every abelian group of order $2^{2^d}$ is the torsion subgroup of $H_{d-1}$ of a $d$-dimensional complex on $25d$ vertices. (Numbers of theorems and questions in \cite{Newman2018} refer to the arXiv version.) 
+
+Newman asks \cite[Question~2]{Newman2018} whether, for each $d\ge2$, every finite abelian group is $H_{d-1}$ of a $\Q$-acyclic complex on $O_d((\log|G|)^{1/d})$ vertices, and proves this for groups that contain $G$. The unsigned manuscript \cite{Unsigned2026}, public since 16~December 2026, answers the question affirmatively. It writes a presentation of $G$ on a long complex and reduces the number of vertices by a coloring with congruences; the skeleton is completed with a root vertex, as in Proposition~\ref{prop:presentation}. We learned of it after Theorem~\ref{thm:blocks} had been found. The AI system that drafted the present version read its proof and found no error; this is not an independent verification, and the manuscript is unreviewed, as is the present paper. Its constants are not specified, and it does not consider the dependence on $d$. Corollary~\ref{cor:fixed} is a second proof by a different construction, with the dependence on $d$ made explicit. We make no claim of priority for the answer to the question.
+
+\begin{table}[ht]
+\small\centering
+\caption{Realization of prescribed torsion. In the first two rows the torsion subgroup of $H_{d-1}$ is prescribed; in the others, the whole reduced homology.}\label{tab:compare}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+Source & Groups & Vertices $n$ and dimension \\ \midrule
+Newman \cite[Thm.~1]{Newman2018} & all finite abelian groups & dimension $d$ fixed, $n\asymp_d(\log|G|)^{1/d}$ \\
+Newman \cite[Thm.~2]{Newman2019v2} & abelian, order $2^{2^d}$ & dimension $d$ large, $n=25d$ \\
+Houlberg \cite[Sec.~4.5, Remark]{Houlberg2026} & certain cyclic groups & join of $n/3$ three-point sets, dimension $n/3-1$ \\
+Unsigned \cite[Thm.~1]{Unsigned2026} & all finite abelian groups & dimension $d$ fixed, $n\asymp_d(\log|G|)^{1/d}$, full $(d-1)$-skeleton \\
+Theorem~\ref{thm:T} & all with \eqref{eq:capacity} & dimension $d$ with $3\le d\le n-13$, full $(d-1)$-skeleton \\
+Theorem~\ref{thm:Td} & all finite abelian groups & dimension $d\to\infty$, $n\sim\Phi^{-1}((\log_2|G|)^{1/d})\,d$, full $(d-1)$-skeleton \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Three ingredients have direct predecessors.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Binary expansion.} Building $\Z/m$ from the binary digits of $m$ by repeated doubling is a standard device in this area. It is used in \cite{Newman2018}, where part of the idea is credited to Speyer.
+\item \emph{Transport along a path of sets.} Houlberg \cite[Sections~3.3--3.5]{Houlberg2026} strings many multiplications along a colored Gray path so that each connecting line meets two active entries. Our use of a colored list of sets plays an analogous role.
+\item \emph{Constant-weight lists.} Lists of fixed-weight words built by reflection are classical; see \cite[Section~4]{Mutze2023}. We use a variant in which some sublists are shortened, and we are not aware of an earlier form of the separation property in Theorem~\ref{thm:G}.
+\end{itemize}
+
+We have not found the lower bound in Theorem~\ref{thm:count}, Theorem~\ref{thm:T}, the leading term in Theorem~\ref{thm:Td}, or Theorem~\ref{thm:G} in earlier work. Our search was limited, and we make no claim of priority. We know the online discussion of the counting problem only through \cite{Newman2019v2}.
+
+\subsection{Changes from earlier versions}
+
+Version 1 \cite{CoshidaV1} proved Theorem~\ref{thm:T} for $d=\fl{n/2}+1$ and $n\ge103$, with a smaller capacity and a different construction, and obtained the constant $2^{-74}$ in Theorem~\ref{thm:count}. Version 2 \cite{CoshidaV2} introduced the present construction with one block, and contained Theorems~\ref{thm:count} and~\ref{thm:T} in their present form. Its Theorem~1.5 was the statement on $T_d$ in Theorem~\ref{thm:Td} under the additional assumptions $(\log_2|G|)^{1/d}\ge x_0>1$ and $\log\log|G|=o(d^2)$. Version 3 added the following: Theorem~\ref{thm:blocks}, Corollaries~\ref{cor:fixed} and~\ref{cor:ratio}, Theorem~\ref{thm:Td} without these assumptions and for $\Tq_d$, and parts (b), for groups of arbitrary size, and (c) of Remark~\ref{rem:conj}. The proof of Theorem~\ref{thm:T} is unchanged in substance. It is now stated for general tracks (Section~\ref{sec:proof}), so that it covers both constructions (Section~\ref{sec:tracks}).
+
+\subsection{Formal verification}\label{sec:lean}
+
+Version 4 retains the constants and hypotheses of \href{https://hexagonmath.org/2612.07427v3}{Hexagon 2612.07427v3}.
+It adds the comparison with the geometric realization to the counting
+argument and updates the fixed-dimensional question in
+Section~\ref{sec:open}. The original verification \cite{CoshidaLean}
+covered part of the realization argument. The following extensions
+are in the \href{https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87}{Lean source snapshot \texttt{8d1852c50487}}.
+
+\paragraph{Counting actual homotopy types.}
+Take a complex $X$ on the vertex set $\{0,\dots,n-1\}$ with every
+singleton present. Its realization is the subspace of the standard
+simplex consisting of points whose positive support is a face.
+The counting function is the cardinality of the quotient by continuous
+homotopy equivalence of these spaces. Labeling a complex in different
+ways cannot change its class. Conversely, every complex under
+consideration admits such a labeling. In particular the quotient
+counts neither labeled presentations nor distinct homology groups.
+
+The file \texttt{singular/Statement.lean} gives two proofs of the
+same formal statement. In the namespace \texttt{VertexCounting}
+these are
+\[
+ \texttt{paper\_via\_singular},\qquad \texttt{paper\_via\_vietoris}
+ \quad:\quad \texttt{PaperStatement}.
+\]
+The statement includes the finite inequality starting at $27$, the bounds on
+the lower and upper limits, the order estimate and the bounded error
+in the double logarithm. The former assumption comparing homology
+orders is proved within the development. The two routes share the
+realization, carrier machinery and counting argument.
+
+\paragraph{The remaining results of Section 1.}
+The files in \texttt{exchange} prove \texttt{realization\_v3} and
+\texttt{blocks\_v3} with the displayed capacities, including independent
+choices of the exchanged faces. They also give the middle-range
+realizations, the determinant estimate, the absolute upper bound
+and the uniform estimates for both minima. In particular the dimension
+threshold in the relative estimate can be chosen before the group.
+The files in \texttt{newman} treat Remark~\ref{rem:conj}, including
+the rational enclosure $3.2838<x^*<3.2839$. The proposed coefficient
+uses a natural logarithm, whereas the argument of $\Phi^{-1}$ uses
+$\log_2$. The iterated limit there takes the large-order upper limit
+first. These distinctions matter even though changing the base
+inside a $d$th root costs a factor tending to one.
+
+For reproduction with Lean 4.37.1, run \texttt{bash verification/replay.sh topology}
+and the scripts \texttt{verification/extra.sh} and
+\texttt{verification/newman.sh} from the repository root.
+Coverage is at the level of the indicated statements. Intermediate
+proofs can differ from the arguments below.
+
+\subsection{Outline of the proof}
+
+Let $o$ be the least vertex. The group $\Ht_{d-1}$ of a complex with full $(d-1)$-skeleton is generated by classes $[q]$ of the $d$-sets $q\not\ni o$, and it has one relation for each $d$-dimensional face. A face $\{o\}\cup q$ gives the relation $[q]=0$. We include these faces for all $q$ outside a chosen family $\cR$, so that only the generators in $\cR$ survive, and we impose relations among them by a family $\cE$ of $(d+1)$-sets that avoid $o$ (Section~\ref{sec:presentation}).
+
+The other vertices are $s$ main vertices and some auxiliary ones. The auxiliary vertices are distributed over twelve columns, and a block has one vertex in each column. The generators in $\cR$ have the form $S\cup\{v,w\}$, where $S$ is a $(d-2)$-set of main vertices from a list $S_1,S_2,\dots$ and $v,w$ belong to one block. At a fixed set $S$ and a fixed block, triangles on auxiliary vertices impose the equation $y=2x-\theta z$ for a binary digit $\theta$ (Section~\ref{sec:local}). Consecutive sets of the list differ by an exchange of one element, and the $(d+1)$-sets $(S_u\cup S_{u+1})\cup\{v,w\}$ carry $z$ and $y$ from $S_u$ to $S_{u+1}$. Such a relation also reads every other $S_v\subset S_u\cup S_{u+1}$. The list is designed so that eight colors prevent this interference (Section~\ref{sec:G}). Along the digits of $m$ the last value is $mz$, and setting it to zero creates the summand $\Z/m$ (Section~\ref{sec:proof}).
+
+For Theorem~\ref{thm:T} there is one block. As the number of auxiliary vertices is then fixed, the list may contain a constant proportion of $\binom nd$ digits if $d/n$ stays away from $0$ and $1$. For Theorem~\ref{thm:blocks} the blocks are lines in an affine plane. Two of them share at most one vertex, so a pair of auxiliary vertices determines its block, and different blocks do not interfere. If two blocks share a vertex, two triangles carry $z$ and $y$ from one block to the other (Section~\ref{sec:tracks}). In this way $12\pi$ auxiliary vertices carry about $\pi^2$ copies of the list, joined to one sequence.
+
+\section{A presentation of the homology}\label{sec:presentation}
+
+The vertices of a complex are totally ordered, and $[v_0,\dots,v_p]$ with $v_0<\dots<v_p$ denotes an oriented simplex. The augmented chain complex $\Ct_*$ has $\Ct_{-1}=\Z[\emptyset]$ and $\partial[v_0,\dots,v_p]=\sum_{i=0}^p(-1)^i[v_0,\dots,\widehat{v_i},\dots,v_p]$. We write $Z_p$ for the group of $p$-cycles.
+
+Let $\Omega$ be a totally ordered set of $n$ vertices with least element $o$, let $1\le d<n$, and let $\cN$ be the set of all $d$-element subsets of $\Omega\setminus\{o\}$. For a set $\cR\subseteq\cN$ and a set $\cE$ of $(d+1)$-element subsets of $\Omega\setminus\{o\}$ put
+\begin{equation}\label{eq:TRE}
+T(\cR,\cE)=\{G\subseteq\Omega:|G|\le d\}\cup\{\{o\}\cup q:q\in\cN\setminus\cR\}\cup\cE .
+\end{equation}
+This is a simplicial complex, because it contains all sets of size at most $d$. Let $\Gamma(\cR,\cE)$ be the abelian group with generators $[q]$, $q\in\cN$, and relations
+\begin{equation}\label{eq:rel}
+[q]=0\quad(q\in\cN\setminus\cR),\qquad\sum_{i=0}^d(-1)^i[F\setminus\{v_i\}]=0\quad(F=\{v_0<\dots<v_d\}\in\cE).
+\end{equation}
+
+\begin{proposition}\label{prop:presentation}
+Let $T=T(\cR,\cE)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item $\Ht_i(T)=0$ for $i\notin\{d-1,d\}$, and $\Ht_{d-1}(T)\cong\Gamma(\cR,\cE)$.
+\item Suppose that $\Gamma(\cR,\cE)$ is finite and $|\cE|\le|\cR|$. Then $|\cE|=|\cR|$, $\Ht_d(T)=0$, and $T$ is a $\Q$-acyclic complex with full $(d-1)$-skeleton and $\binom{n-1}d\ge1$ faces of dimension $d$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) In degrees at most $d-1$ the chain groups of $T$ are those of the full simplex on $\Omega$, which is acyclic, and $T$ has no faces of dimension greater than $d$. This gives the first claim. Consider the map
+\[
+\chi:Z_{d-1}(T)\to\Z^{\cN},\qquad\zeta\mapsto(\zeta(q))_{q\in\cN},
+\]
+where $\zeta(q)$ is the coefficient of $[q]$ in $\zeta$. For $q\in\cN$ the face $q$ is the only facet of $\{o\}\cup q$ that avoids $o$, and it occurs in $\partial[o,q]$ with sign $+1$, so $\chi(\partial[o,q])=e_q$ and $\chi$ is surjective. If $\chi(\zeta)=0$, then $\zeta=\sum_{q'}c_{q'}[o,q']$ with $(d-1)$-sets $q'\not\ni o$. The coefficient of $\partial\zeta$ at $q'$ is $c_{q'}$, so $\zeta=0$. Hence $\chi$ is an isomorphism. It maps the boundary of $[o,q]$ to $e_q$ and the boundary of $F\in\cE$ to $\sum_i(-1)^ie_{F\setminus\{v_i\}}$. So it maps the group of boundaries onto the subgroup generated by the relations \eqref{eq:rel}.
+
+(b) The group $\Ht_d(T)=Z_d(T)$ is the kernel of $\chi\circ\partial$ on $C_d(T)=\Z^{\cN\setminus\cR}\oplus\Z^{\cE}$. Since the elements of $\cN\setminus\cR$ map to the corresponding unit vectors, the kernel is isomorphic to the kernel of the induced map $M:\Z^{\cE}\to\Z^{\cR}$, and the cokernel of $M$ is $\Gamma(\cR,\cE)$. If the latter is finite, then $\rank M=|\cR|$, so $|\cE|\ge|\cR|$. With $|\cE|\le|\cR|$ it follows that $|\cE|=|\cR|$ and that $M$ is injective. The number of $d$-faces is $|\cN|-|\cR|+|\cE|=|\cN|=\binom{n-1}d$. All homology groups are finite, so the rational homology vanishes.
+\end{proof}
+
+\section{A list of words of constant weight}\label{sec:G}
+
+\subsection{\texorpdfstring{The list $P(j,h)$}{The list P(j,h)}}
+
+For $1\le h\le j$ we define a list $P(j,h)$ of binary words of length $j$ and weight $h$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $h=j$, it consists of the single word $1^j$.
+\item If $h=1<j$, it consists of the two words $0^{j-1}1$, $10^{j-1}$, in this order.
+\item If $2\le h<j$, then $P(j,h)=0\,P(j-1,h)\,\Vert\,1\,\rev P(j-1,h-1)$.
+\end{itemize}
+Here $\Vert$ is concatenation of lists, $\rev$ reverses a list, and $0\,P$ means that each word of $P$ is preceded by the letter $0$. If the case $h=1<j$ were also treated by the recursion, we would obtain a full list of all words of weight $h$ by reflection. We shorten it to its two end words.
+
+\begin{lemma}\label{lem:words}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $1\le h<j$, the first word of $P(j,h)$ is $0^{j-h}1^h$ and the last word is $1\,0^{j-h}1^{h-1}$.
+\item The words of $P(j,h)$ are pairwise distinct. For $j\ge2$ their number is $\binom{j-1}{h-1}+\binom{j-2}{h-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $h=1$ this is the definition. Let $h\ge2$. The first word is $0$ followed by the first word of $P(j-1,h)$, which is $0^{j-1-h}1^h$ by induction if $h<j-1$ and $1^h$ if $h=j-1$. The last word is $1$ followed by the first word of $P(j-1,h-1)$, that is, $1\,0^{j-h}1^{h-1}$, since $1\le h-1<j-1$.
+
+(b) The two sublists in the recursion have different first letters, so the words are distinct by induction. The formula gives $1$ for $h=j$ and $2$ for $h=1<j$. For $2\le h<j$ it follows from the recursion and Pascal's rule, because $j-1\ge2$.
+\end{proof}
+
+\subsection{Edges}
+
+From now on fix $2\le h<s$ and write $P(s,h)=(W_0,W_1,\dots,W_{L-1})$, where
+\[
+L=\binom{s-1}{h-1}+\binom{s-2}{h-1}.
+\]
+We identify a word with the set of positions of its ones when we write $W\cap W'$ or $W\supseteq W'$. A pair of consecutive words is called an \emph{edge}.
+
+The recursion defines a tree whose nodes are triples $(p,j,h')$ with $p\in\{0,1\}^{s-j}$. The root is $(\emptyset,s,h)$. A node with $2\le h'<j$ is \emph{internal} and has the children $(p0,j-1,h')$ and $(p1,j-1,h'-1)$; all other nodes are leaves. The node $(p,j,h')$ corresponds to the block of words $p\cdot P(j,h')$.
+
+\begin{lemma}\label{lem:edges}
+Each edge of $P(s,h)$ is of one of the following two types.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Junction edges} $\{A,B\}$ with $z\ge1$, $t\ge0$, a word $p$, and
+\[
+A=p\,01\,0^{z-1}1^{t+1},\qquad B=p\,11\,0^z1^t,\qquad A\cap B=U=p\,01\,0^z1^t .
+\]
+\item \emph{Short edges} $\{A,B\}$ with $j\ge2$, a word $p$ that is nonempty and ends in $1$, and
+\[
+A=p\,0^{j-1}1,\qquad B=p\,1\,0^{j-1},\qquad A\cap B=U=p\,0^j .
+\]
+\end{itemize}
+In both cases $|U|=h-1$.
+\end{lemma}
+\begin{proof}
+Reversing a list does not change its unordered pairs of neighbors. So by induction along the tree, the edges of $P(s,h)$ are the following pairs: one pair for each leaf $(p,j,1)$ with $j\ge2$, and for each internal node $(p,j,h')$ the pair formed by $p0$ followed by the last word of $P(j-1,h')$ and $p1$ followed by the last word of $P(j-1,h'-1)$.
+
+In the second case put $z=j-h'\ge1$ and $t=h'-2\ge0$. By Lemma~\ref{lem:words}(a) the last word of $P(j-1,h')$ is $1\,0^{j-1-h'}1^{h'-1}$ if $h'<j-1$ and $1^{h'}$ if $h'=j-1$; both equal $1\,0^{z-1}1^{t+1}$. The last word of $P(j-1,h'-1)$ is $1\,0^z1^t$. This gives the words $A$ and $B$ of a junction edge.
+
+In the first case the two words are $p\,0^{j-1}1$ and $p\,1\,0^{j-1}$. Since $h\ge2$, the leaf is not the root. It is not a first child $(p'0,\cdot,h')$ either, because $h'\ge2$ there. So it is a second child, and $p$ ends in $1$.
+\end{proof}
+
+\subsection{Colors}
+
+\begin{definition}\label{def:color}
+The \emph{color} of a junction edge is $(\mathrm J,\ t\bmod3,\ z\bmod2)$, and that of a short edge is $(\mathrm S,\ j\bmod2)$. This gives $6+2=8$ colors.
+\end{definition}
+
+The color is well defined. Indeed, an edge cannot be of both types: if $U=p\,01\,0^z$ (so that $t=0$) also has the form required for a short edge, then the word $B$ of the junction edge arises from $U$ by changing the last $0$ before the last $1$, and that of the short edge by changing the first $0$ after the last $1$. Within one type the parameters are determined by the pair; this is contained in part (b) of the following theorem.
+
+\begin{theorem}\label{thm:G}
+Let $\{A,B\}$ be an edge of $P(s,h)$ with $U=A\cap B$, and let $S$ be an endpoint of an edge $\{A',B'\}$ of the same color.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $S\supseteq U$, then $S\in\{A,B\}$.
+\item If $S\in\{A,B\}$, then $\{A',B'\}=\{A,B\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We use the notation of Lemma~\ref{lem:edges}, with primes for the parameters of $\{A',B'\}$. Both edges have the same type, since their colors agree.
+
+(a) Since $|S|=|U|+1$, the word $S$ arises from $U$ by changing one $0$, at position $i$ say, to $1$. We assume $S\notin\{A,B\}$ and derive a contradiction.
+
+\emph{Junction edges.} Let $U=p\,01\,0^z1^t$ and count positions after the prefix $p$ from $1$. If $i=1$, then $S=B$; if $i=z+2$, then $S=A$. So either (1) $3\le i\le z+1$, or (2) $i$ lies in $p$. In both cases the $0$ at position $z+2$ remains, and $S$ ends in exactly $t$ ones. Here $t'\equiv t\pmod3$ and $z'\equiv z\pmod2$.
+
+If $S=A'=p'\,01\,0^{z'-1}1^{t'+1}$, then $S$ ends in exactly $t'+1$ ones if $z'\ge2$ and in exactly $t'+2$ ones if $z'=1$. So $t-t'\in\{1,2\}$, a contradiction.
+
+If $S=B'=p'\,11\,0^{z'}1^{t'}$, then $t'=t$, and the maximal run of zeros before the final $1^t$ has length exactly $z'$ and is preceded by $11$. In case (2) that run is preceded by $01$, a contradiction. In case (1), $S=p\,01\,0^{i-3}\,1\,0^{z+2-i}1^t$. If $i\ge4$, the run is preceded by $01$, a contradiction. If $i=3$, its length is $z-1$, so $z'=z-1\not\equiv z\pmod2$, a contradiction.
+
+\emph{Short edges.} Let $U=p\,0^j$, where $p$ ends in $1$. If $i$ is the first position of $0^j$, then $S=B$; if it is the last, then $S=A$. So either (1) $i$ is an inner position of $0^j$, or (2) $i$ lies in $p$. In both cases $S$ ends in $0$, so $S\ne A'$. If $S=B'=p'\,1\,0^{j'-1}$, the final run of zeros has length exactly $j'-1$ and is preceded by $11$, because $p'$ ends in $1$. In case (1) the final run is preceded by $01$, a contradiction. In case (2) the final run has length exactly $j$, because the changed prefix still ends in $1$. So $j'-1=j$, which contradicts $j'\equiv j\pmod2$.
+
+(b) \emph{Junction edges.} The word $B$ ends in exactly $t$ ones, and $A$ in $t+1$ or $t+2$ ones according to whether $z\ge2$ or $z=1$. Since $t\equiv t'\pmod3$, the number of ones at the end of $S$ decides whether $S$ is of the form $A$ or of the form $B$, and it determines $t$, so $t=t'$. In the first case it also decides whether $z=1$. The length of the run of zeros before these ones then determines $z$, and $p$ is determined as well. So $\{A,B\}=\{A',B'\}$.
+
+\emph{Short edges.} The word $S$ is of the form $A$ if it ends in $1$ and of the form $B$ if it ends in $0$. Since $p$ ends in $1$, the length of the last run of zeros determines $j$, and hence $p$.
+\end{proof}
+
+\begin{example}\label{ex:52}
+The list $P(5,2)$ consists of the seven words
+\[
+00011,\ 00110,\ 00101,\ 01100,\ 01001,\ 11000,\ 10001 .
+\]
+Its first edge is a junction edge with $p=00$, $z=1$, $t=0$ and $U=00010$. The only other edge of the same color is $\{01001,11000\}$, with $p$ empty, $z=3$ and $t=0$. Neither of its endpoints contains $U$, as Theorem~\ref{thm:G} predicts.
+\end{example}
+
+\subsection{The list of sets}
+
+We now pass to complements. Put $k=s-h$ and $N=L-2$. For $1\le u\le N$ let $S_u\subseteq\{1,\dots,s\}$ be the set of positions of the \emph{zeros} of $W_u$. For $1\le u\le N+1$ let $\gamma_u$ be the color of the edge $\{W_{u-1},W_u\}$. For $1\le u<N$ let $V_u=S_u\cup S_{u+1}$. Thus $\gamma_u$ and $\gamma_{u+1}$ are the colors of the edges before and after $W_u$; we call them the \emph{incoming} and the \emph{outgoing} color of $S_u$.
+
+\begin{corollary}\label{cor:G}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The sets $S_1,\dots,S_N$ are distinct and have $k$ elements, and
+\[
+N=\binom{s-1}{k}+\binom{s-2}{k-1}-2 .
+\]
+\item $\gamma_u\ne\gamma_{u+1}$ for $1\le u\le N$.
+\item $|V_u|=k+1$ for $1\le u<N$. If $1\le v\le N$, $S_v\subset V_u$ and $\gamma_{u+1}\in\{\gamma_v,\gamma_{v+1}\}$, then $v\in\{u,u+1\}$.
+\item $\gamma_1\ne\gamma_{N+1}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) follows from Lemma~\ref{lem:words}(b), since $\binom{s-1}{h-1}=\binom{s-1}{k}$ and $\binom{s-2}{h-1}=\binom{s-2}{k-1}$. (b) If $\gamma_u=\gamma_{u+1}$, then the edges $\{W_{u-1},W_u\}$ and $\{W_u,W_{u+1}\}$ coincide by Theorem~\ref{thm:G}(b), but the words are distinct. (c) The complement of $V_u$ is $U=W_u\cap W_{u+1}$, which has $h-1$ elements. If $S_v\subset V_u$, then $W_v\supseteq U$. The assumption on the colors says that $W_v$ is an endpoint of an edge of color $\gamma_{u+1}$, the color of $\{W_u,W_{u+1}\}$. By Theorem~\ref{thm:G}(a), $W_v\in\{W_u,W_{u+1}\}$. (d) By the recursion, for $2\le h<j$ the first edge of $P(j,h)$ is, up to initial zeros, that of $P(h+1,h)$, which is the junction edge with $z=1$ and $t=h-2$. So $\gamma_1=(\mathrm J,(h-2)\bmod3,1)$. The last edge of $P(s,h)$ is the first edge of $P(s-1,h-1)$, preceded by the letter $1$. If $h\ge3$, it has the color $(\mathrm J,(h-3)\bmod3,1)\ne\gamma_1$. If $h=2$, it is a short edge.
+\end{proof}
+
+\section{The local relations}\label{sec:local}
+
+\subsection{Vertices}
+
+Let $s\ge0$ and let
+\[
+\Omega=\{o\}\sqcup\{1,\dots,s\}\sqcup\cA
+\]
+with a finite set $\cA$. The elements of $\{1,\dots,s\}$ are the \emph{main} vertices, and those of $\cA$ are the \emph{auxiliary} vertices. We order $\Omega$ so that $o<1<\dots<s$ and all auxiliary vertices are larger than $s$; the order on $\cA$ is arbitrary. Let $\cC$ be the set of the eight colors, and let $\cK=\{a,b,p,q\}\sqcup\cC$. Every auxiliary vertex belongs to one of the twelve \emph{columns} $v\in\cK$. A \emph{block} is a set $B\subseteq\cA$ that contains exactly one vertex from each column. We write $v_B$ for the vertex of $B$ in the column $v$.
+
+Let $k\ge0$ and $d=k+2$. Suppose that a set $\cR\subseteq\cN$ is given all of whose members have the form $S\cup\{v,w\}$ with a $k$-set $S$ of main vertices and two auxiliary vertices $v\ne w$. We compute in the group in which $[q]=0$ for all $q\in\cN\setminus\cR$. For auxiliary vertices $v,w$ and a $k$-set $S$ of main vertices put
+\[
+\br vw_S=\begin{cases}[S\cup\{v,w\}]&\text{if }v<w,\\-[S\cup\{v,w\}]&\text{if }v>w,\\0&\text{if }v=w.\end{cases}
+\]
+
+\begin{lemma}\label{lem:relations}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Let $S$ be a $k$-set of main vertices and let $v,w,y$ be distinct auxiliary vertices. The relation of $F=S\cup\{v,w,y\}$ in \eqref{eq:rel} is equivalent to $\br vw_S+\br wy_S+\br yv_S=0$.
+\item Let $V$ be a $(k+1)$-set of main vertices and let $v\neq w$ be auxiliary vertices. The relation of $F=V\cup\{v,w\}$ is equivalent to $\sum_{i\in V}\sigma_V(i)\br vw_{V\setminus\{i\}}=0$, where $\sigma_V(i)=(-1)^{\#\{i'\in V:i'<i\}}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The main vertices precede the auxiliary ones. (a) If a main vertex is removed from $F$, three auxiliary vertices remain, and the resulting set is not in $\cR$. The expression $\br vw_S+\br wy_S+\br yv_S$ changes only its sign under permutations of $v,w,y$, so we may assume $v<w<y$. The three remaining terms are $(-1)^k\bigl([S\cup\{w,y\}]-[S\cup\{v,y\}]+[S\cup\{v,w\}]\bigr)$. (b) If an auxiliary vertex is removed from $F$, only one remains, and the resulting set is not in $\cR$. The sign of $V\setminus\{i\}\cup\{v,w\}$ is $\sigma_V(i)$.
+\end{proof}
+
+\subsection{The relations at one set and one block}
+
+Fix a $k$-set $S$ of main vertices, a block $B$, two different colors $c,e\in\cC$, and a digit $\theta\in\{0,1\}$. For columns $v,w$ we write $\br vw$ for $\br{v_B}{w_B}_S$. The \emph{basic pairs} of columns are
+\begin{equation}\label{eq:pairs}
+ac,\ ae,\ bc,\ be,\ bp,\ qc,\ qe,\ pe,\qquad\text{and, if }\theta=1,\ ap,\ qp ,
+\end{equation}
+and the \emph{basic triangles} of columns are
+\begin{equation}\label{eq:triangles}
+ace,\ bcp,\ bqc,\ qce,\ bpe,\ qpe,\qquad\text{and, if }\theta=1,\ acp,\ aqp .
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+Consider the abelian group generated by the basic pairs, where all other pairs of vertices of $B$ are zero, with the relations of the sets $S\cup\{u_B,v_B,w_B\}$ for the basic triangles $uvw$. It is free with basis $z=\br ac$, $x=\br bc$, and
+\[
+\br ae=z,\quad\br bp=\br qc=\br qe=x,\quad\br ap=\br qp=\theta z,\quad\br pe=x-\theta z,\quad\br be=2x-\theta z .
+\]
+\end{lemma}
+\begin{proof}
+The pairs $ce,cp,bq,aq$ are not basic, and $ap,qp$ are not basic if $\theta=0$. We go through the triangles in the following order. Each relation contains exactly one pair that has not occurred before, with coefficient $\pm1$, and it expresses this pair by earlier ones.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+triangle & relation & result\\ \midrule
+$ace$ & $\br ac+\br ce+\br ea=0$ & $\br ae=z$\\
+$bcp$ & $\br bc+\br cp+\br pb=0$ & $\br bp=x$\\
+$bqc$ & $\br bq+\br qc+\br cb=0$ & $\br qc=x$\\
+$qce$ & $\br qc+\br ce+\br eq=0$ & $\br qe=x$\\
+$acp$ (if $\theta=1$) & $\br ac+\br cp+\br pa=0$ & $\br ap=z$\\
+$aqp$ (if $\theta=1$) & $\br aq+\br qp+\br pa=0$ & $\br qp=z$\\
+$qpe$ & $\br qp+\br pe+\br eq=0$ & $\br pe=x-\theta z$\\
+$bpe$ & $\br bp+\br pe+\br eb=0$ & $\br be=2x-\theta z$\\ \bottomrule
+\end{tabular}
+\end{center}
+So the relations eliminate all pairs except $ac$ and $bc$, and they impose no condition on these two.
+\end{proof}
+
+\subsection{Digits}
+
+\begin{lemma}\label{lem:digits}
+Let $\ell\ge0$ and $1\le m\le2^\ell$. There are $\theta_0,\dots,\theta_{\ell-1}\in\{0,1\}$ such that the numbers defined by $X_0=1$ and $X_{t+1}=2X_t-\theta_t$ satisfy $X_\ell=m$.
+\end{lemma}
+\begin{proof}
+We have $X_\ell=2^\ell-\sum_{t=0}^{\ell-1}\theta_t2^{\ell-1-t}$. Take for $\theta_0\theta_1\cdots\theta_{\ell-1}$ the binary expansion of $2^\ell-m\in\{0,\dots,2^\ell-1\}$.
+\end{proof}
+
+\section{Realization along a track}\label{sec:proof}
+
+\subsection{Tracks}
+
+We separate the computation of the homology from the combinatorics of sets and blocks.
+
+\begin{definition}\label{def:track}
+Let $k\ge0$ and $N\ge1$. A \emph{track} with $N$ positions consists of $k$-sets $S_1,\dots,S_N$ of main vertices, blocks $B_1,\dots,B_N$ and colors $c_1,\dots,c_{N+1}$ with the following properties.
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.8em]
+\item $c_\tau\ne c_{\tau+1}$ for $1\le\tau\le N$.
+\item If $S_\sigma=S_\tau$ and $|B_\sigma\cap B_\tau|\ge2$, then $\sigma=\tau$.
+\item Let $1\le\tau<N$ and $e=c_{\tau+1}$. Then one of the following holds.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Move.} $B_{\tau+1}=B_\tau$, the set $V_\tau=S_\tau\cup S_{\tau+1}$ has $k+1$ elements, and if $S_\sigma\subset V_\tau$, $|B_\sigma\cap B_\tau|\ge2$ and $e\in\{c_\sigma,c_{\sigma+1}\}$, then $\sigma\in\{\tau,\tau+1\}$.
+\item \emph{Change of block.} $S_{\tau+1}=S_\tau$, and $B_\tau\cap B_{\tau+1}$ consists of one vertex, which lies in the column $e$.
+\end{itemize}
+\end{enumerate}
+We call $c_\tau$ the \emph{incoming} and $c_{\tau+1}$ the \emph{outgoing} color of the position $\tau$.
+\end{definition}
+
+\begin{theorem}\label{thm:track}
+Suppose that there is a track with $N$ positions, and let $d=k+2$ and $n=1+s+|\cA|$. Let $r\ge0$ and let $m_1,\dots,m_r\ge2$ be integers with $\sum_j\ce{\log_2m_j}\le N$. Then there is a $d$-dimensional complex $T$ on the $n$ vertices of $\Omega$ with the properties \textup{(i)--(iv)} of Theorem~\textup{\ref{thm:T}}.
+\end{theorem}
+
+In the rest of this section we prove Theorem~\ref{thm:track}. Let $\ell_j=\ce{\log_2m_j}\ge1$. Choose disjoint intervals $I_1,\dots,I_r$ of consecutive integers in $\{1,\dots,N\}$ with $|I_j|=\ell_j$. Write $I_j=\{\tau_j,\tau_j+1,\dots,\tau_j+\ell_j-1\}$ and call $\tau_j$ the \emph{first} and $\tau_j+\ell_j-1$ the \emph{last} position of $I_j$. Choose digits $\theta_0,\dots,\theta_{\ell_j-1}$ for $m=m_j$ and $\ell=\ell_j$ by Lemma~\ref{lem:digits} and assign $\theta_t$ to the position $\tau_j+t$. Let $X_t^{(j)}$ be the corresponding numbers.
+
+\subsection{\texorpdfstring{The families $\cR$ and $\cE$}{The families R and E}}
+
+For a position $\tau\in I=I_1\cup\dots\cup I_r$ we use \eqref{eq:pairs} and \eqref{eq:triangles} with $S=S_\tau$, $B=B_\tau$, $c=c_\tau$, $e=c_{\tau+1}$ and the digit of $\tau$. By (T1), $c\ne e$. For columns $v,w$ we write $\br vw_\tau$ for $\br{v_{B_\tau}}{w_{B_\tau}}_{S_\tau}$.
+
+\begin{definition}\label{def:RE}
+\begin{itemize}[leftmargin=1.6em]
+\item $\cR$ consists of the sets $S_\tau\cup\{v_{B_\tau},w_{B_\tau}\}$, where $\tau\in I$ and $vw$ is a basic pair at $\tau$, except that the pair $be$ is omitted if $\tau$ is the last position of its interval.
+\item $\cE$ consists of the following sets.
+\begin{itemize}[leftmargin=1.4em]
+\item The sets $S_\tau\cup\{u_{B_\tau},v_{B_\tau},w_{B_\tau}\}$, where $\tau\in I$ and $uvw$ is a basic triangle at $\tau$, and also for $uvw=abc_\tau$ if $\tau$ is the first position of an interval.
+\item The \emph{links} $L_\tau(a)$ and $L_\tau(b)$, where $\tau$ and $\tau+1$ belong to the same interval. With $e=c_{\tau+1}$ we put
+\[
+L_\tau(v)=\begin{cases}V_\tau\cup\{v_{B_\tau},e_{B_\tau}\}&\text{for a move},\\ S_\tau\cup\{v_{B_\tau},v_{B_{\tau+1}},e_{B_\tau}\}&\text{for a change of block}.\end{cases}
+\]
+\end{itemize}
+\end{itemize}
+For $\Xi\subseteq\{1,\dots,r\}$ let $\cR^\Xi$ arise from $\cR$ as follows: for each $j\in\Xi$, remove the generator with the pair $ac$ at the first position of $I_j$, where $c$ is its incoming color, and add the one with the pair $be$ at the last position of $I_j$, where $e$ is its outgoing color. Put $T=T(\cR,\cE)$ and $T^{(\Xi)}=T(\cR^\Xi,\cE)$.
+\end{definition}
+
+The members of $\cR$ and $\cR^\Xi$ have $k+2=d$ elements, and none contains $o$. The members of $\cE$ have $d+1$ elements and do not contain $o$; for a change of block, $v_{B_\tau}\ne v_{B_{\tau+1}}$ because $v$ is not the column $e$.
+
+\begin{lemma}\label{lem:decode}
+A set $S_\tau\cup\{v_{B_\tau},w_{B_\tau}\}$ with $\tau\in I$ and columns $v\ne w$ determines $\tau$ and $\{v,w\}$. In particular $|\cR^\Xi|=|\cR|$, and $\br vw_\tau=0$ if $S_\tau\cup\{v_{B_\tau},w_{B_\tau}\}$ is not one of the generators introduced at $\tau$.
+\end{lemma}
+\begin{proof}
+The columns of the two auxiliary vertices are $v$ and $w$. If the same set arises at $\sigma$, then $S_\sigma=S_\tau$ and $B_\sigma\cap B_\tau$ contains both auxiliary vertices, so $\sigma=\tau$ by (T2).
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+$|\cE|\le|\cR|$.
+\end{lemma}
+\begin{proof}
+Let an interval have length $\ell$ and let $\vartheta$ be the sum of its digits. It contributes $8\ell+2\vartheta-1$ elements to $\cR$ and at most $(6\ell+2\vartheta)+1+2(\ell-1)=8\ell+2\vartheta-1$ elements to $\cE$.
+\end{proof}
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $\tau$ and $\tau+1$ belong to the same interval, let $v\in\{a,b\}$ and $e=c_{\tau+1}$. Let $[q]=0$ for all $q\in\cN\setminus\cR^\Xi$. Then the relation of $L_\tau(v)$ is equivalent to
+\[
+\br ve_{\tau+1}=\eta_\tau\,\br ve_\tau
+\]
+with a sign $\eta_\tau\in\{1,-1\}$ that depends only on $\tau$.
+\end{lemma}
+\begin{proof}
+\emph{Move.} Write $B=B_\tau=B_{\tau+1}$ and $V=V_\tau$. By Lemma~\ref{lem:relations}(b) the relation is
+\[
+\sum_{i\in V}\sigma_V(i)\br{v_B}{e_B}_{V\setminus\{i\}}=0 .
+\]
+If a term is not zero, then $(V\setminus\{i\})\cup\{v_B,e_B\}$ is a generator introduced at some position $\sigma\in I$. Then $S_\sigma=V\setminus\{i\}$, and $B_\sigma$ contains $v_B$ and $e_B$. All basic pairs at $\sigma$ that contain a color use one of the colors $c_\sigma$, $c_{\sigma+1}$, so $e\in\{c_\sigma,c_{\sigma+1}\}$. By (T3), $\sigma\in\{\tau,\tau+1\}$. Two terms remain, and their signs do not depend on $v$.
+
+\emph{Change of block.} Write $S=S_\tau=S_{\tau+1}$, $B=B_\tau$ and $B'=B_{\tau+1}$, so that $e_B=e_{B'}$. By Lemma~\ref{lem:relations}(a) the relation is $\br{v_B}{v_{B'}}_S+\br{v_{B'}}{e_{B'}}_S+\br{e_B}{v_B}_S=0$. The first term is zero, because the two auxiliary vertices of a generator lie in different columns. So $\eta_\tau=1$.
+\end{proof}
+
+\subsection{Computation of the group}
+
+We compute $\Gamma(\cR,\cE)$. By Lemmas~\ref{lem:decode} and~\ref{lem:transport} no relation involves generators of two different intervals. So $\Gamma(\cR,\cE)$ is the direct sum of groups $\Gamma_j$, one for each interval $I_j$. Fix $j$ and write $\ell=\ell_j$, $m=m_j$, $X_t=X^{(j)}_t$. For $0\le t<\ell$ let $z_t$ and $x_t$ be the values of $\br ac_\tau$ and $\br bc_\tau$ at $\tau=\tau_j+t$, where $c=c_\tau$, and let $y_t=\br be_\tau$ with $e=c_{\tau+1}$, so that $y_{\ell-1}=0$, because the pair $be$ is omitted there. Then $\Gamma_j$ is described as follows.
+\begin{itemize}[leftmargin=1.6em]
+\item By Lemma~\ref{lem:local}, the triangles at $\tau_j+t$ express all generators at this position by $z_t$ and $x_t$, and they give $\br ae_\tau=z_t$ and $y_t=2x_t-\theta_tz_t$. For $t<\ell-1$ they give no condition on $z_t,x_t$. For $t=\ell-1$ the pair $be$ is zero, and the condition is $2x_{\ell-1}-\theta_{\ell-1}z_{\ell-1}=0$.
+\item The triangle $abc$ at the first position gives $x_0=z_0$, since $ab$ is not a basic pair.
+\item By Lemma~\ref{lem:transport}, the links give, for $0\le t<\ell-1$ and with signs $\eta_t$,
+\[
+z_{t+1}=\eta_tz_t,\qquad x_{t+1}=\eta_t(2x_t-\theta_tz_t),
+\]
+because the outgoing color of a position is the incoming color of the next one.
+\end{itemize}
+Put $\varepsilon_t=\eta_0\cdots\eta_{t-1}$. By induction $z_t=\varepsilon_tz_0$ and $x_t=\varepsilon_tX_tz_0$. All generators are therefore multiples of $z_0$, every relation except the last one has been used to eliminate a generator, and the last one reads $\varepsilon_{\ell-1}X_\ell z_0=\pm m z_0=0$. Hence $\Gamma_j\cong\Z/m_j$ and
+\[
+\Gamma(\cR,\cE)\cong\bigoplus_{j=1}^r\Z/m_j .
+\]
+
+This group is finite, and $|\cE|\le|\cR|$ by Lemma~\ref{lem:count}. Proposition~\ref{prop:presentation} now gives (i), (ii) and (iii).
+
+For (iv) we compute $\Gamma(\cR^\Xi,\cE)$ in the same way. For $j\notin\Xi$ nothing changes. For $j\in\Xi$ the generator $z_0$ is set to zero, while the pair $be$ at the last position is a new generator. The relations are the same as before with $z_0=0$, except that the triangle $bpe$ at the last position now expresses the new generator by the others: $y_{\ell-1}=2x_{\ell-1}-\theta_{\ell-1}z_{\ell-1}$. So all $z_t$, $x_t$ and $y_t$ vanish, and $\Gamma_j=0$. Hence $\Gamma(\cR^\Xi,\cE)\cong\bigoplus_{j\notin\Xi}\Z/m_j$. Since $|\cR^\Xi|=|\cR|\ge|\cE|$, Proposition~\ref{prop:presentation} applies again. By \eqref{eq:TRE}, passing from $\cR$ to $\cR^\Xi$ means that for each $j\in\Xi$ the face $\{o\}\cup q$ is removed from $T$, where $q$ is the added generator with the pair $be$, and the face $\{o\}\cup q'$ is added, where $q'$ is the removed generator with the pair $ac$.
+
+If $r=0$, then $\cR=\cE=\emptyset$, and $T$ is the cone with apex $o$ over the $(d-1)$-skeleton of the simplex on $\Omega\setminus\{o\}$.\qed
+
+\section{Two tracks}\label{sec:tracks}
+
+\subsection{\texorpdfstring{One block: proof of Theorem~\ref{thm:T}}{One block: proof of Theorem 1.2}}
+
+Let $d\ge3$ and $n\ge d+13$, and put
+\[
+s=n-13,\qquad k=d-2,\qquad h=s-k=n-d-11 .
+\]
+Then $k\ge1$ and $2\le h<s$, so Section~\ref{sec:G} applies. By Corollary~\ref{cor:G}(a), $N=\kappa(n,d)$. Let $\cA=\cK$, with one vertex in each column. Then $\Omega$ has $s+13=n$ elements, and $\cA$ is the only block. The sets $S_1,\dots,S_N$ of Corollary~\ref{cor:G} with the block $\cA$ at each position and the colors $\gamma_1,\dots,\gamma_{N+1}$ form a track: (T1) is Corollary~\ref{cor:G}(b), (T2) holds because the sets are distinct, and by Corollary~\ref{cor:G}(c) every step is a move. Theorem~\ref{thm:track} gives Theorem~\ref{thm:T}.\qed
+
+\begin{example}
+Let $m=13$. Then $\ell=4$ and $2^4-13=3=0011_2$, so the digits are $0,0,1,1$ and $(X_0,\dots,X_4)=(1,2,4,7,13)$. The interval uses $31+4=35$ generators and as many relations. For $n=18$ and $d=5$ we have $s=5$, $k=3$, $h=2$ and $\kappa(18,5)=\binom43+\binom32-2=5$. So the group $\Z/13$ and also the group $\Z/13\oplus\Z/2$ occur as the only homology of a complex on $18$ vertices with full $4$-skeleton. The list of words is that of Example~\ref{ex:52}.
+\end{example}
+
+\subsection{\texorpdfstring{Many blocks: proof of Theorem~\ref{thm:blocks}}{Many blocks: proof of Theorem 1.3}}
+
+Let $\pi\ge13$ be a prime.
+
+\emph{Blocks.} Let $\cA=\cK\times\F_\pi$, where the first coordinate of a vertex is its column. Then $n=s+12\pi+1=|\Omega|$. Choose an injective map $\iota:\cK\to\F_\pi$, which exists because $\pi\ge13>12$. For an affine function $f:\F_\pi\to\F_\pi$, $f(t)=\mu t+\nu$, let $B_f=\{(v,f(\iota(v))):v\in\cK\}$. This is a block. Two different affine functions agree in at most one point, so
+\begin{equation}\label{eq:line}
+|B_f\cap B_g|\le1\qquad\text{for }f\ne g .
+\end{equation}
+
+\emph{The list.} If $d\ge3$, let $k=d-2$ and $h=s-k\ge2$, and take the sets $S_1,\dots,S_N$ and the colors $\gamma_1,\dots,\gamma_{N+1}$ of Corollary~\ref{cor:G}, where $N=\binom{s-1}{d-2}+\binom{s-2}{d-3}-2\ge1$. If $d=2$, let $k=0$, $N=1$ and $S_1=\emptyset$, and let $\gamma_1,\gamma_2$ be two different colors. In all cases
+\begin{equation}\label{eq:NN}
+\gamma_{N+1}\ne\gamma_1\qquad\text{and}\qquad(\pi-1)^2N=\lambda(s,d,\pi),
+\end{equation}
+by Corollary~\ref{cor:G}(d) and \eqref{eq:lambda}.
+
+\emph{The order of the blocks.} An affine function is determined by its values at $\iota(\gamma_1)$ and $\iota(\gamma_{N+1})$, and these can be prescribed. Let $D$ be a subset of $\F_\pi$ with $\pi-1$ elements, and view the pairs $(f(\iota(\gamma_1)),f(\iota(\gamma_{N+1})))\in D\times D$ as the edges of the complete bipartite graph $K_{\pi-1,\pi-1}$. This graph is connected and its degrees are even, so it has a closed Eulerian trail. Starting at a vertex that stands for a value at $\iota(\gamma_1)$, the trail gives an enumeration $f_0,f_1,\dots,f_{(\pi-1)^2-1}$ of these functions, in which $f_i$ and $f_{i+1}$ agree at $\iota(\gamma_{N+1})$ if $i$ is even, and at $\iota(\gamma_1)$ if $i$ is odd.
+
+\emph{The track.} It has $(\pi-1)^2N$ positions. For $i=0,1,\dots,(\pi-1)^2-1$ in turn, run through the list with the block $B_{f_i}$. For even $i$ run forwards: the sets are $S_1,\dots,S_N$ and the colors before, between and after them are $\gamma_1,\dots,\gamma_{N+1}$. For odd $i$ run backwards: the sets are $S_N,\dots,S_1$ and the colors are $\gamma_{N+1},\dots,\gamma_1$. The last color of each run is the first color of the next one, so the colors of the track are well defined. We verify the conditions of Definition~\ref{def:track}.
+
+(T1) holds by Corollary~\ref{cor:G}(b) for $d\ge3$, and by the choice of $\gamma_1,\gamma_2$ for $d=2$. If $|B_\sigma\cap B_\tau|\ge2$, then $B_\sigma=B_\tau$ by \eqref{eq:line}, so $\sigma$ and $\tau$ belong to the same run. As the sets of a run are distinct, (T2) follows. Consider a step inside a run. The two sets are $S_u$ and $S_{u+1}$ in one of the two orders, and the color between them is $e=\gamma_{u+1}$. Suppose that $S_\sigma\subset V=S_u\cup S_{u+1}$, $|B_\sigma\cap B_\tau|\ge2$ and $e\in\{c_\sigma,c_{\sigma+1}\}$. Then $\sigma$ belongs to the same run, its set is $S_w$ for some $w\le N$, and its two colors are $\gamma_w$ and $\gamma_{w+1}$ in some order. By Corollary~\ref{cor:G}(c), $w\in\{u,u+1\}$. So the step is a move. Finally, between the runs $i$ and $i+1$ the set does not change, and the color is $\gamma_{N+1}$ if $i$ is even and $\gamma_1$ if $i$ is odd. By the choice of the order, $B_{f_i}$ and $B_{f_{i+1}}$ share the vertex in the column of this color, and by \eqref{eq:line} they share no other vertex. So this is a change of block.
+
+By \eqref{eq:NN} there are enough positions, and Theorem~\ref{thm:track} gives Theorem~\ref{thm:blocks}.\qed
+
+\section{Consequences}\label{sec:count}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:count}}{Proof of Theorem 1.1}}
+
+\emph{Lower bound.} Let $n\ge27$, $d=\fl{n/2}+1$ and $\kappa=\kappa(n,d)$. Then $3\le d\le n-13$. For $m=1$ take $r=0$ in Theorem~\ref{thm:T}, and for $2\le m\le2^\kappa$ take $r=1$ and $m_1=m$, which is allowed because $\ce{\log_2m}\le\kappa$. We obtain $2^\kappa$ complexes on exactly $n$ vertices whose homology groups in degree $d-1$ have the orders $1,2,\dots,2^\kappa$. To see explicitly why these orders count different topological
+types, put $j=d-1$. For every witness $X$ we use
+\[
+ \widetilde H_j^{\rm simp}(X;\Z)
+ \ \cong\ H_j^{\rm sing}(|X|;\Z).
+\]
+Here $j>0$, so the use of reduced homology on the left does not
+change the group. The formal simplicial chain group indexed by
+$j+1$ uses faces of cardinality $j+1$. The singular group on the
+right has index $j$.
+
+One way to obtain the comparison is to use singular chains small
+for the cover by the open vertex stars. Subdivision makes any finite
+chain small after sufficiently many steps. The subdivision homotopy
+preserves already small chains, so every homology class has a small representative.
+If a small cycle bounds, subdivide a bounding chain until it is
+small. The homotopy from the original cycle to its subdivision
+then gives a filling in small chains as well. For a small simplex take the subcomplex generated
+by the supports of its points. A vertex common to all those supports
+makes this subcomplex a cone. Restriction to a face only shrinks the
+carrier. In the reverse direction assign to each face the small chains
+in its closed simplex, acyclic in the augmented complex by the same
+subdivision argument and contractibility. Filling the boundary of
+each successive generator in these carriers defines the comparison
+maps. For the simplicial composite the carrier is the original face.
+For the singular composite it is the small chains of the indicated
+cone. Both carriers are acyclic, so the same filling induction on
+the difference from the identity gives chain homotopies. This is
+the comparison used by \texttt{VertexCounting.integral\_comparison}.
+
+A continuous homotopy equivalence now forces equality of the two
+orders in degree $j$. Thus the map sending $m$ to the type of its
+witness is injective, including the trivial group at $m=1$, and
+$h(n)\ge2^\kappa$.
+
+Write $f=\fl{n/2}$ and $(u)_i=u(u-1)\cdots(u-i+1)$. As $n\to\infty$,
+\[
+\frac{1}{B_n}\binom{n-14}{f-1}=\frac{f\,(n-f)_{13}}{(n)_{14}}\to2^{-14},\qquad
+\frac{1}{B_n}\binom{n-15}{f-2}=\frac{(f)_2\,(n-f)_{13}}{(n)_{15}}\to2^{-15}.
+\]
+So $\kappa/B_n\to3\cdot2^{-15}$.
+
+\emph{Upper bound.} Every complex with $n$ vertices is isomorphic to one with vertex set $\{1,\dots,n\}$, and such a complex is determined by the antichain of its facets. So $h(n)\le M(n)$, and $\log_2M(n)=(1+o(1))B_n$ by \cite{Kleitman1969}. By Stirling's formula $\log_2B_n=n-\frac12\log_2n+O(1)$, and the last assertion follows.\qed
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:uniform}}{Proof of Corollary 1.3}}
+
+For $\delta n\le d\le(1-\delta)n$ we have
+\begin{equation}\label{eq:ratio}
+\binom{n-14}{d-2}\Big/\binom nd=\frac{(d)_2\,(n-d)_{12}}{(n)_{14}},
+\end{equation}
+which is at least $\frac12\delta^{14}$ for large $n$. Since $\binom{n-15}{d-3}\ge2$ for large $n$, $\kappa(n,d)\ge\frac12\delta^{14}\binom nd$. Write $G\cong\bigoplus_j\Z/m_j$ with $m_j\ge2$. As $\ce{\log_2m}\le2\log_2m$ for $m\ge2$, we have $\sum_j\ce{\log_2m_j}\le2\log_2|G|$. So $c_\delta=\frac14\delta^{14}$ is a possible choice.\qed
+
+\subsection{\texorpdfstring{Proof of Lemma~\ref{lem:hadamard}}{Proof of Lemma 1.4}}
+
+Let $M$ be the matrix of $\partial:\Ct_d(X)\to\Ct_{d-1}(X)$ and let $\rho$ be its rank. The torsion subgroup of $\Ht_{d-1}(X)=\ker\partial_{d-1}/\im\partial_d$ is contained in that of $\Ct_{d-1}(X)/\im\partial_d$, whose order is the greatest common divisor of the $\rho\times\rho$ minors of $M$. Hence it is at most the absolute value of any nonzero minor of this size. The columns of $M$ have at most $d+1$ nonzero entries, all equal to $\pm1$, so by Hadamard's inequality the minor is at most $(d+1)^{\rho/2}$. Finally, $\rho$ is at most the rank of the group of $(d-1)$-cycles of the full simplex on $n$ vertices, which is $\binom{n-1}{d}$.\qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:Td}}{Proof of Theorem 1.7}}
+
+Put $\varphi=\log_2\Phi$, that is, $\varphi(\alpha)=\alpha\log_2\alpha-(\alpha-1)\log_2(\alpha-1)$ for $\alpha>1$ and $\varphi(1)=0$. Then $\varphi$ is continuous, $\varphi'(\alpha)=\log_2\frac\alpha{\alpha-1}>0$ for $\alpha>1$, and $\varphi(\alpha)\to\infty$ as $\alpha\to\infty$. So $\Phi:[1,\infty)\to[1,\infty)$ is a strictly increasing bijection. If $n=\beta d$ with $\beta\ge1$, the usual estimates for binomial coefficients say
+\begin{equation}\label{eq:entropy}
+\frac{1}{n+1}\,\Phi(\beta)^d\le\binom nd\le\Phi(\beta)^d ,
+\end{equation}
+because $\varphi(\beta)=\beta H(1/\beta)$ for the binary entropy function $H$; for $\beta=1$ this is trivial. Since $\ln\frac{\beta}{\beta-1}\ge\frac1\beta$ for $\beta>1$, integration of $\varphi'$ gives
+\begin{equation}\label{eq:growth}
+\Phi(\mu\alpha)\ge\mu\,\Phi(\alpha)\qquad(\alpha\ge1,\ \mu\ge1).
+\end{equation}
+Moreover $\Phi(\alpha)=\alpha\bigl(1+\frac1{\alpha-1}\bigr)^{\alpha-1}$ for $\alpha>1$, so
+\begin{equation}\label{eq:linear}
+\alpha\le\Phi(\alpha)\le e\alpha\qquad(\alpha\ge1).
+\end{equation}
+
+Let $G$ be a nontrivial finite abelian group, $x=(\log_2|G|)^{1/d}\ge1$ and $\alpha=\Phi^{-1}(x)\ge1$. Fix $\epsilon\in(0,1)$. We show that there is a $d_0(\epsilon)$, which does not depend on $G$, such that $(1-\epsilon)\alpha d\le T_d(G)\le\Tq_d(G)\le(1+\epsilon)\alpha d+1$ for $d\ge d_0(\epsilon)$. As $\alpha d\ge d$, this proves the theorem. In the following, ``for large $d$'' means for all $d$ larger than a bound that depends only on $\epsilon$.
+
+\emph{Upper bound.} Let $n=\ce{(1+\epsilon)\alpha d}$. As in the proof of Corollary~\ref{cor:uniform}, $G\cong\bigoplus_j\Z/m_j$ with $m_j\ge2$ and $\sum_j\ce{\log_2m_j}\le2\log_2|G|=2x^d$. We show that one of the two realization theorems gives a complex on $n$ vertices.
+
+\emph{Case 1: $\alpha\le e^{\sqrt d}$.} Since $n/d\ge1+\epsilon$, for large $d$ we have $n\ge d+13$, and the ratio \eqref{eq:ratio} is at least $c_\epsilon(d/n)^2$ with a constant $c_\epsilon>0$. Also $n\le3\alpha d$. For $d\ge4$ we have $\kappa(n,d)\ge\binom{n-14}{d-2}$, because then $\binom{n-15}{d-3}\ge2$. By \eqref{eq:entropy} and \eqref{eq:growth},
+\[
+\kappa(n,d)\ge\frac{c_\epsilon}{9\alpha^2}\binom nd\ge\frac{c_\epsilon}{9\alpha^2(3\alpha d+1)}\,(1+\epsilon)^dx^d .
+\]
+Since $\alpha\le e^{\sqrt d}$, the right-hand side is at least $2x^d$ for large $d$, and Theorem~\ref{thm:T} applies.
+
+\emph{Case 2: $\alpha>e^{\sqrt d}$.} Then $n/d>e^{\sqrt d}>d$. By Bertrand's postulate there is a prime $\pi$ with $\frac n{24d}<\pi\le\frac n{12d}$, and $\pi\ge13$ for large $d$. Let $s=n-12\pi-1$. The smallest factor of the falling factorial $(s-1)_{d-2}$ is $s-d+2\ge n-\frac nd-d\ge n\bigl(1-\frac2d\bigr)$. In particular $s\ge d$ for large $d$, and
+\[
+\binom{s-1}{d-2}\ge\frac{\bigl(1-\frac2d\bigr)^{d-2}n^{d-2}}{(d-2)!}\ge\frac{n^{d-2}}{e^4\,(d-2)!},\qquad(\pi-1)^2\ge\frac{\pi^2}2\ge\frac{n^2}{1152\,d^2} .
+\]
+As $\lambda(s,d,\pi)\ge(\pi-1)^2\binom{s-1}{d-2}$ for $d\ge4$, and $d(d-1)\ge\frac12d^2$, we get $\lambda(s,d,\pi)\ge c\,n^d/d!$ with an absolute constant $c>0$. Since $d!\le e\sqrt d\,(d/e)^d$, \eqref{eq:linear} gives
+\[
+\lambda(s,d,\pi)\ge\frac{c}{e\sqrt d}\Bigl(\frac{en}d\Bigr)^d\ge\frac{c}{e\sqrt d}\,(1+\epsilon)^d(e\alpha)^d\ge\frac{c}{e\sqrt d}\,(1+\epsilon)^dx^d ,
+\]
+which is at least $2x^d$ for large $d$. So Theorem~\ref{thm:blocks} applies.
+
+\emph{Lower bound.} If $(1-\epsilon)\alpha\le1$, then $T_d(G)\ge d+2>(1-\epsilon)\alpha d$, because $G\ne0$ and a $d$-dimensional complex on $d+1$ vertices is a simplex. Let $(1-\epsilon)\alpha>1$, suppose that $T_d(G)<(1-\epsilon)\alpha d$, and let $n=\fl{(1-\epsilon)\alpha d}\ge d$. The bound of Lemma~\ref{lem:hadamard} is increasing in the number of vertices. By \eqref{eq:entropy} and \eqref{eq:growth},
+\[
+x^d=\log_2|G|\le\tfrac12\log_2(d+1)\binom nd\le\tfrac12\log_2(d+1)\,\Phi\bigl((1-\epsilon)\alpha\bigr)^d\le\tfrac12\log_2(d+1)\,(1-\epsilon)^dx^d ,
+\]
+which is false for large $d$.\qed
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:fixed}}{Proof of Corollary 1.6}}
+
+By Theorem~\ref{thm:Td} and $\Phi^{-1}(x)\le x$ there is a $d_0$ with $\Tq_d(G)\le2d\,(\log_2|G|)^{1/d}$ for all $d\ge d_0$ and all $G\ne0$. It remains to find a suitable constant for each fixed $d$ with $2\le d<d_0$. Let $n$ be large. By Bertrand's postulate there is a prime $\pi$ with $\frac n{48}<\pi\le\frac n{24}$. Let $s=n-12\pi-1\ge\frac n2-1$. Then $\lambda(s,d,\pi)\ge c_dn^d$ with a constant $c_d>0$, by \eqref{eq:lambda}. For large $n$ we also have $\pi\ge13$ and $s\ge d$. So for $n\ge n_d$, Theorem~\ref{thm:blocks} realizes on $n$ vertices all $G$ with $2\log_2|G|\le c_dn^d$. Given $G\ne0$, choose for $n$ the least integer with this property and $n\ge n_d$. As $\log_2|G|\ge1$, $n=O_d((\log_2|G|)^{1/d})$.\qed
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:ratio}}{Proof of Corollary 1.8}}
+
+Let $\rho(\alpha)=\alpha/\Phi(\alpha)$. For $\alpha>1$ this is $(1-\frac1\alpha)^{\alpha-1}$, and $\rho(1)=1$. The logarithm $(\alpha-1)\ln(1-\frac1\alpha)$ has derivative $\ln(1-\frac1\alpha)+\frac1\alpha<0$, and it tends to $0$ as $\alpha\to1$ and to $-1$ as $\alpha\to\infty$. So $\rho$ decreases from $1$ to $1/e$. By Theorem~\ref{thm:Td}, $\varrho_d(G)=(1+o(1))\,\alpha/x=(1+o(1))\rho(\alpha)$ uniformly, which is (a). Part (c) follows because $\alpha\to\infty$ if $x\to\infty$. For (b), $\rho\le1$ gives the upper bound, and for $|G|=2$ we have $x=\alpha=1$ and $\rho(\alpha)=1$.\qed
+
+\subsection{\texorpdfstring{On Remark~\ref{rem:conj}}{On Remark 1.9}}
+
+The quotient of $T_d(G)$ and $\frac d{e\log2}(\log|G|)^{1/d}$ is $\varrho_d(G)\,e\log2\,(\log2)^{-1/d}$, and $(\log2)^{-1/d}\to1$. With $\rho$ as above, the value $\rho(\alpha)=\frac{1}{e\ln2}$ is attained at $\alpha=1.7428\ldots$, where $\Phi(\alpha)=x^*=3.2838\ldots$. Since $\rho$ is strictly decreasing, Corollary~\ref{cor:ratio}(a) gives (a) and (b) of the remark. If $d$ is fixed and $|G|\to\infty$, then $x\to\infty$ and $\rho(\Phi^{-1}(x))\to\frac1e$. So the uniformity in Corollary~\ref{cor:ratio}(a) gives $L_d=\frac{1+\delta_d}e$ with $\delta_d\to0$ as $d\to\infty$, which is the first part of (c). For the last statement, Lemma~\ref{lem:hadamard} on $n=T_d(G)$ vertices gives $\ln|G|\le\frac12\ln(d+1)\frac{n^d}{d!}$. The values of $\bigl(\frac{2\,d!}{\ln(d+1)}\bigr)^{1/d}$ for $d=2,3,4,5$ are $1.908$, $2.053$, $2.337$ and $2.663$, rounded to three decimals, and those of $\frac d{e\ln2}$ are $1.061$, $1.592$, $2.123$ and $2.654$. For $\log|G|=e^d$ we have $(\log_2|G|)^{1/d}\to e$. In this case $T_d(G)=(1.5422\ldots+o(1))\,d$, and the lower bound follows from Lemma~\ref{lem:hadamard} alone, while the right-hand side of \eqref{eq:conj} is $(1+o(1))\,d/\ln2=(1.4426\ldots+o(1))\,d$.
+
+\section{Limits of the method and open questions}\label{sec:open}
+
+\subsection*{The leading constant}
+The ratio $\kappa(n,\fl{n/2}+1)/B_n$ converges to $3/32768$.
+This is the capacity of one encoding. The injection in Section~\ref{sec:count}
+gives no reverse inequality for $\log_2 h(n)/B_n$, whose convergence
+remains open here. In particular we do not determine $\log_2h(n)$ asymptotically. The factor $2^{-15}$ reflects the root, the twelve auxiliary vertices, and the shortening of the list. We made no attempt to minimize it. The lower bound distinguishes homotopy types only by the order of one cyclic homology group, and we do not know how much finer invariants would add.
+
+\subsection*{Extreme torsion}
+In the range $\delta n\le d\le(1-\delta)n$ there remains a factor of order $\log n$ between Corollary~\ref{cor:uniform} and Lemma~\ref{lem:hadamard}. We do not know the order of magnitude of the largest $\log_2|G|$. The question of the largest torsion group for given $n$ and $d$ is \cite[Question~3]{Newman2018}.
+
+\subsection*{Fixed dimension}
+The question asked in version 3 now has a negative answer for
+$d\ge6$. The companion paper
+\href{https://hexagonmath.org/2612.08097v1}{Hexagon 2612.08097v1}
+shows that neither $T_d(G)$ nor $\Tq_d(G)$, divided by
+$(\log_2|G|)^{1/d}$, has a limit over all groups of growing order.
+For every fixed $d\ge2$ and nontrivial finite abelian $H$, both
+ratios do converge along $G=H^r$. Their limits can depend on $H$.
+This leaves the unrestricted convergence question in dimensions
+$2$ through $5$ open in these results. Theorem~\ref{thm:Td}
+concerns a different limit in which the dimension itself grows.
+
+\subsection*{Changing several summands}
+The exchanges of Theorem~\ref{thm:T} remove a prescribed sublist of
+cyclic factors. For arbitrary pairs of finite abelian groups one may
+instead minimize over both endpoint representatives. The resulting
+distance for sufficiently many vertices is computed in
+\href{https://hexagonmath.org/2612.08098v1}{Hexagon 2612.08098v1}.
+That optimization does not assert that the representatives produced
+here minimize the distance for every pair.
+
+\subsection*{Lower-order terms}
+Theorem~\ref{thm:Td} determines $T_d(G)$ up to a factor $1+o(1)$. We have not studied the error term. It decides, for instance, whether $T_d(G)\le\frac d{e\log2}(\log|G|)^{1/d}$ holds without a factor $1+o_d(1)$ if $(\log_2|G|)^{1/d}$ is close to $x^*$.
+
+\section*{Status of this preprint and use of AI}
+This is a preprint that has not been peer reviewed. AI systems, including models in Anthropic's Claude family, OpenAI's GPT family, and Google's Gemini family, contributed to version 1, including mathematical exploration, construction and proof development, verification, and manuscript preparation. Anthropic's Claude found the constructions of versions 2 and 3, the extension to general $d$, Theorems~\ref{thm:blocks} and~\ref{thm:Td} and their corollaries, wrote the original formal proofs in \cite{CoshidaLean}, and drafted versions 2 and 3. The author directed the project and is responsible for the manuscript. A separate Claude session, which had not taken part in the work, audited the proofs of Theorems~\ref{thm:blocks} and~\ref{thm:Td} and of Corollaries~\ref{cor:fixed} and~\ref{cor:ratio} in a preliminary form, and recomputed Theorem~\ref{thm:blocks} in small cases with a program of its own. It found no error in these statements. Following its report, Corollary~\ref{cor:G}(d) was added, and part (c) of Remark~\ref{rem:conj} was corrected.
+
+Google's Gemini (helium) then made two audits. The first one concerned the complete draft of version~3. It searched for counterexamples to Theorems~\ref{thm:blocks} and~\ref{thm:Td}, Corollaries~\ref{cor:fixed} and~\ref{cor:ratio} and Remark~\ref{rem:conj} from the statements alone, and then checked the proofs. With programs of its own it tested Theorem~\ref{thm:G} and Corollary~\ref{cor:G}(b),(d) for $s\le12$, the conditions of Definition~\ref{def:track} for three tracks with $\pi=13$, and the Smith normal form for two groups, for one of them also after three exchanges as in part (iv). It compared Remark~\ref{rem:conj} with \cite{Newman2019v2}, but not with \cite{Newman2022}. It reported no counterexample and no gap. The formal proof was not public at that time and was not part of this audit. The second audit compared five of the seven theorems of the Lean development, in the commit cited in \cite{CoshidaLean}, with this paper by reading the definitions and statements; it did not run the proofs again. It judged the formal statements to be faithful, up to the differences recorded in version 3 and minor differences of formulation. Before version 3 was released, after these audits only the present section and the two sentences on rational homology in Section~\ref{sec:lean} were changed.
+
+The audits by Claude and Gemini started from the written proofs. They are not independent derivations of the results, and none of them is a human review. Besides the formal proof, the checks consisted of exact integer computations. For Theorem~\ref{thm:T}, for $229$ choices of $(n,d)$ and $(m_j)$ with $16\le n\le21$, and for $179$ choices of $\Xi$, the Smith normal form of the relation matrix agreed with the statement, and Theorem~\ref{thm:G} and Corollary~\ref{cor:G}(b) were confirmed for all $s\le13$. For Theorem~\ref{thm:blocks} the group was computed in $138$ examples with $2\le d\le7$, among them a cyclic group with $2016$ binary digits, and agreed with the statement. No step of the proof relies on a computation.
+
+The later formal developments and this revision were prepared with
+AI assistance. The earlier reviews refer to the versions identified
+above. They do not cover the new comparison discussion.
+
+\bibliographystyle{amsplain}
+\bibliography{REFERENCES}
+
+\end{document}

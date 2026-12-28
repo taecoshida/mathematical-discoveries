@@ -1,0 +1,963 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HQ}{\mathbb{H}}
+\newcommand{\Pro}{\mathbb{P}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newcommand{\hgt}{\mathrm{ht}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+% Public address of the Lean archive (fixed commit).
+\newcommand{\leanarchive}{\url{https://github.com/taecoshida/lean-proofs/tree/522b80aa47455ad610dd5dac6fe351a5e2674442/kochen-specker-s3-6}}
+
+\title[Kochen--Specker colorability of $S_3(6)$]{Kochen--Specker colorability of the rational directions of norm $2^a3^b$}
+\author{Tae Coshida}
+\address{Independent Researcher}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}}
+\date{Version 2. Preprint, 28 December 2026. Not peer reviewed.}
+\subjclass[2020]{Primary 81P13; Secondary 05C15, 11E57, 20E08, 68V20}
+\keywords{Kochen--Specker theorem, contextuality, arithmetic group, tree, integer vectors, formal proof}
+
+\hypersetup{pdftitle={Kochen-Specker colorability of the rational directions of norm 2\textasciicircum a 3\textasciicircum b},pdfauthor={Tae Coshida}}
+
+\begin{document}
+
+\begin{abstract}
+Let $S_3(6)$ be the set of directions in $\Q^3$ spanned by primitive integer vectors $v$ with $v_1^2+v_2^2+v_3^2=2^a3^b$ for some $a,b\ge 0$. We prove that $S_3(6)$ admits a Kochen--Specker coloring: a map to $\{0,1\}$ that takes the value $1$ exactly once on every triple of pairwise orthogonal directions in $S_3(6)$. This gives an affirmative answer to a question of Ben-Zvi, Ma and Reyes and settles a case that Cortez, Morales and Reyes left open. A direction is replaced by the rotation through $\pi$ about it, so that orthogonal triples become Klein four-subgroups of $\Gamma=\SO_3(\Z[1/6])$. We build a tree directly from cosets of two finite subgroups of $\Gamma$, of orders $24$ and $12$, and extend a coloring from vertex to vertex along it. That the graph is a tree follows from congruences modulo $3$ and $9$; neither quaternions nor $3$-adic numbers are needed. We also show that the tree is the barycentric subdivision of the Bruhat--Tits tree of $\PGL_2(\Q_3)$, which gives a second proof. Lean~4 verifies two proofs of the main theorem, one by height and one by lattice descent. The result concerns a restricted set of directions and is consistent with the Kochen--Specker theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Kochen--Specker theorem \cite{KochenSpecker} says that the directions of a real or complex Hilbert space of dimension at least three cannot be assigned values in $\{0,1\}$ so that every orthogonal basis contains exactly one direction of value $1$. In dimension three this already fails for finite sets of directions; see \cite{Peres} for a set of $33$ directions, and \cite{Budroni} for a survey. A set of directions that admits such an assignment is called \emph{Kochen--Specker colorable}, and otherwise \emph{uncolorable}. Precise definitions are given in \cref{sec:definitions}.
+
+A restricted set of directions may be colorable even if it is infinite. For example, the directions of rational unit vectors in $\R^3$ are colorable; this is due to Godsil and Zaks \cite{GodsilZaks}, and was discussed in connection with the Kochen--Specker theorem by Meyer \cite{Meyer} and by Havlicek, Krenn, Summhammer and Svozil \cite{Havlicek}. The set of all directions in $\Q^3$, on the other hand, is uncolorable. It is therefore natural to ask how the arithmetic of the coordinates governs colorability.
+
+For a positive integer $N$, let $S_3(N)$ be the set of integer vectors $v\in\Z^3$ for which $v_1^2+v_2^2+v_3^2$ is a unit in $\Z[1/N]$. The directions spanned by these vectors are exactly the rational directions for which the matrix of the orthogonal projection has entries in $\Z[1/N]$. The following facts are known.
+
+\begin{itemize}[leftmargin=2em]
+\item If $2\nmid N$ or $3\nmid N$, then $S_3(N)$ is colorable. This follows from the colorability of the projections over $\F_2$ and $\F_3$, proved by Ben-Zvi, Ma and Reyes \cite[Theorem 3.4]{BenZviMaReyes}; see \cite[Section 2.1]{CortezMoralesReyes}.
+\item If $30\mid N$, then $S_3(N)$ is uncolorable. Ben-Zvi, Ma and Reyes proved this for the projections over $\Z[1/30]$ \cite[Theorem 3.2]{BenZviMaReyes}, using vectors that go back to Sch\"utte; see also Bub \cite{Bub} and \cite[Section 2.1]{CortezMoralesReyes}.
+\item $S_3(462)$ is uncolorable, by a theorem of Cortez, Morales and Reyes \cite[Theorem 3]{CortezMoralesReyes}.
+\end{itemize}
+
+The smallest case not covered is $N=6$. It appears in two places in the literature.
+
+\begin{itemize}[leftmargin=2em]
+\item Ben-Zvi, Ma and Reyes asked whether the set $\Proj(\M_3(\Z[1/6]))$ of symmetric idempotent matrices has a Kochen--Specker coloring \cite[Question 3.8(B)]{BenZviMaReyes}.
+\item Cortez, Morales and Reyes asked for which squarefree $N$ and which $d\ge3$ the analogous set $S_d(N)$ of vectors in $\Z^d$ is uncolorable \cite[Question 2]{CortezMoralesReyes}. About $S_3(6)$ they first wrote that it would be natural to guess that it has no coloring, and that they had found neither a proof nor a refutation \cite[Section 2.1]{CortezMoralesReyes}. Later in the paper they noted that their computer searches had found no uncolorable subset, which suggested that a coloring might exist \cite[Section 3]{CortezMoralesReyes}.
+\end{itemize}
+
+We prove that $S_3(6)$ is colorable (\cref{thm:main}). The answer to the first question is therefore \emph{yes} (\cref{rem:proj}). For the second question, the answer in the case $d=3$, $N=6$ is that $S_3(6)$ is \emph{not} uncolorable. We are not aware of an earlier proof or refutation, but our search of the literature was limited, and we make no claim of priority.
+
+There is a related question about matrix rings, and it has a different answer. It concerns an algebraic form of contextuality, which has to be distinguished from the Kochen--Specker property of projections studied here. Cortez, Morales and Reyes proved that the partial ring $\M_3(\Z[1/N])_{\sym}$ of symmetric matrices admits no morphism of partial rings to a nonzero commutative ring if and only if $6\mid N$ \cite[Theorem 1(1)]{CortezMoralesReyes}. Such a morphism, which they call an algebraic hidden state, must be compatible with addition and multiplication of all commuting symmetric matrices, and not only with orthogonality of projections. Its nonexistence for $N=6$ does not imply that $S_3(6)$ is uncolorable, and there is no conflict with \cref{thm:main}.
+
+There is also no conflict with the Kochen--Specker theorem. The known uncolorable sets in dimension three contain directions outside $S_3(6)$. For instance, the $49$ directions with coordinates in $\{0,\pm1,\pm2\}$ form an uncolorable set (see, for example, \cite{Kernaghan}), but this set contains $(1,2,0)$, whose norm is $5$. \Cref{thm:main} makes no statement about such directions. Kernaghan \cite{Kernaghan} studies in detail how uncolorability of finite sets depends on the coordinates that are allowed.
+
+\subsection*{Outline of the proof}
+We replace a direction $[v]$ by the rotation $R_v$ through the angle $\pi$ about $v$. Orthogonal triples then correspond to Klein four-subgroups of $\Gamma=\SO_3(\Z[1/6])$. Let $O=\SO_3(\Z)$ be the rotation group of the cube, let $K\le O$ be the subgroup of order $6$ that preserves the line through $(1,1,1)$, and let $D$ be the group of order $12$ generated by $K$ and $R_{(1,1,1)}$. We form a graph whose vertices are the cosets of $O$ and of $D$ in $\Gamma$, two cosets being adjacent if they intersect. The key point is that this graph is a tree. To prove it we use the \emph{height} of $g\in\Gamma$, the least $k\ge0$ for which $3^kg$ is an integer matrix. A coset of $O$ of positive height has four neighboring cosets of $O$, and exactly one of them has smaller height (\cref{thm:height}).
+
+The group $\Gamma$ acts on the tree, and the vertex stabilizers are conjugates of $O$ and $D$. Every Klein four-subgroup of $\Gamma$ fixes a vertex. Along each edge the two stabilizers share a conjugate of $K$, which contains three involutions. A coloring can be extended across the tree as long as these three involutions never all receive the value $1$, and we show that this condition maintains itself.
+
+\subsection*{What the proof uses}
+The proof in \cref{sec:rotations,sec:groups,sec:height,sec:tree,sec:local,sec:global} uses only integer matrices, congruences modulo $3$, $4$ and $9$, finite groups of order at most $24$, and elementary facts about trees. The tree was first found in a different way, as the barycentric subdivision of the Bruhat--Tits tree of $\PGL_2(\Q_3)$, on which $\Gamma$ acts through rational quaternions. This explains why such a tree should exist: the form $x^2+y^2+z^2$ is anisotropic over $\Q_2$ and isotropic over $\Q_3$. \Cref{sec:BT} describes this interpretation, and \cref{app:BT} gives a proof of it. Together they form a second proof of \cref{thm:main}, independent of the height function. For the general theory of groups acting on trees we refer to Serre \cite{Serre}. Related descriptions of subgroups of $\SO(3)$ as amalgamated products appear in work of Radin and Sadun \cite{RadinSadun}, but they are not used here.
+
+Both routes to the tree and the resulting coloring have been formalized in Lean~4. \Cref{sec:lean} states precisely what has been verified and what has not.
+
+\section{Definitions and main theorem}\label{sec:definitions}
+
+For vectors $u,v$ with rational coordinates, $u\cdot v=u_1v_1+u_2v_2+u_3v_3$ and $\abs{v}^2=v\cdot v$. We call $\abs{v}^2$ the \emph{norm} of $v$.
+
+\begin{definition}\label{def:direction}
+A \emph{rational direction} is a point $[v]\in\Pro^2(\Q)$, that is, a nonzero vector $v\in\Q^3$ up to nonzero rational multiples. An integer vector is \emph{primitive} if its coordinates have greatest common divisor $1$. Every rational direction contains exactly one primitive integer vector whose first nonzero coordinate is positive. We denote it by $\pr(v)$.
+\end{definition}
+
+\begin{definition}\label{def:S}
+$S_3(6)=\bigl\{[v]\in\Pro^2(\Q):\abs{\pr(v)}^2=2^a3^b\text{ for some integers }a,b\ge0\bigr\}$.
+\end{definition}
+
+\begin{definition}\label{def:orth}
+Directions $[u]$ and $[v]$ are \emph{orthogonal}, written $[u]\perp[v]$, if $u\cdot v=0$. An \emph{orthogonal triple} in $S_3(6)$ is a set of three pairwise orthogonal directions in $S_3(6)$.
+\end{definition}
+
+\begin{definition}\label{def:KS}
+A \emph{Kochen--Specker coloring} of $S_3(6)$ is a map $c\colon S_3(6)\to\{0,1\}$ such that $c([u])+c([v])+c([w])=1$ for every orthogonal triple $\{[u],[v],[w]\}$ in $S_3(6)$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+There exists a map $c\colon S_3(6)\to\{0,1\}$ such that
+\[
+c([u])+c([v])+c([w])=1
+\]
+for every triple of pairwise orthogonal directions $[u],[v],[w]$ in $S_3(6)$.
+\end{theorem}
+
+The proof is completed at the end of \cref{sec:global}. It does not use the axiom of choice; see \cref{rem:choice}.
+
+\begin{remark}\label{rem:defs}
+We compare these definitions with those in the literature.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item In \cite{CortezMoralesReyes}, $S_3(6)$ denotes the set of integer vectors $v$ for which $\abs{v}^2$ is a unit in $\Z[1/6]$, and collinear vectors must receive the same color. The norm of $\pr(v)$ divides that of any integer vector in the same direction, and so the directions of these vectors are exactly the elements of $S_3(6)$ in \cref{def:S}.
+\item A coloring in \cite{CortezMoralesReyes} is also required to give the value $1$ to at most one of two orthogonal vectors. This is implied by \cref{def:KS}. If $[u]\perp[v]$ in $S_3(6)$, then $\abs{u\times v}^2=\abs{u}^2\abs{v}^2$, hence $[u\times v]\in S_3(6)$ and the three directions form an orthogonal triple.
+\item The square of an integer is $0$ or $1$ modulo $4$, and so the norm of a primitive vector is not divisible by $4$. Thus $a\in\{0,1\}$ in \cref{def:S}.
+\end{enumerate}
+\end{remark}
+
+\section{Directions and rotations}\label{sec:rotations}
+
+Let
+\[
+\Gamma=\SO_3(\Z[1/6])=\bigl\{g\in\M_3(\Z[1/6]):g^{\T}g=1,\ \det g=1\bigr\}.
+\]
+An \emph{involution} is an element of order $2$. The involutions of $\SO_3(\R)$ are the rotations through the angle $\pi$. For a nonzero vector $v$, let
+\[
+R_v=\frac{2}{\abs{v}^2}\,vv^{\T}-1 .
+\]
+This is the rotation through $\pi$ about $v$, and it depends only on $[v]$. We write $V_4$ for a Klein four-group, that is, a group $\{1,r,s,rs\}$ in which $r\neq s$ are commuting involutions.
+
+\begin{lemma}\label{lem:dictionary}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The map $[v]\mapsto R_v$ is a bijection from $S_3(6)$ to the set of involutions of $\Gamma$.
+\item If $[u]\neq[v]$, then $u\cdot v=0$ if and only if $R_uR_v=R_vR_u$.
+\item The map $\{[u],[v],[w]\}\mapsto\{1,R_u,R_v,R_w\}$ is a bijection from the set of orthogonal triples in $S_3(6)$ to the set of subgroups $V_4\le\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $v$ be primitive. If $\abs{v}^2=2^a3^b$, then $R_v$ has entries in $\Z[1/6]$, and so $R_v\in\Gamma$. Conversely, let $r\in\Gamma$ be an involution. Its axis is the kernel of the rational matrix $r-1$. Hence $r=R_v$ for a primitive integer vector~$v$. Since $2$ is invertible in $\Z[1/6]$, the matrix $\frac12(r+1)=vv^{\T}/\abs{v}^2$ has entries in $\Z[1/6]$. The integers $v_iv_j$ have greatest common divisor $1$, because a prime dividing all $v_i^2$ divides all $v_i$. Therefore $1/\abs{v}^2\in\Z[1/6]$, and $\abs{v}^2$ has no prime factors other than $2$ and $3$. The map is injective because the axis determines the direction.
+
+(b) If $R_u$ and $R_v$ commute, then $R_u$ preserves the axis $\R v$ of $R_v$. The lines preserved by $R_u$ are $\R u$ and the lines orthogonal to $u$. As $[u]\ne[v]$, we get $u\cdot v=0$. Conversely, if $u\cdot v=0$, then $R_u$ and $R_v$ are both diagonal in the basis $u,v,u\times v$, and they commute.
+
+(c) If $u\cdot v=0$, the same basis shows that $R_uR_v=R_{u\times v}$. So an orthogonal triple gives a subgroup $V_4$. Conversely, the axes of the three involutions of a subgroup $V_4\le\Gamma$ are pairwise orthogonal by (b), and they lie in $S_3(6)$ by (a). The two constructions are inverse to each other.
+\end{proof}
+
+\begin{definition}\label{def:groupcoloring}
+Let $G$ be a subgroup of $\Gamma$. A \emph{KS coloring} of $G$ is a map from the set of involutions of $G$ to $\{0,1\}$ whose values on the three involutions of each subgroup $V_4\le G$ have sum $1$.
+\end{definition}
+
+By \cref{lem:dictionary}, \cref{thm:main} is equivalent to the existence of a KS coloring of $\Gamma$.
+
+\section{The finite groups \texorpdfstring{$O$, $K$ and $D$}{O, K and D}}\label{sec:groups}
+
+Let $O=\SO_3(\Z)$. Its elements are the signed permutation matrices of determinant $1$, and $\abs{O}=2^3\cdot3!/2=24$. The four \emph{body diagonals} are
+\[
+\ell_0=(1,1,1),\quad \ell_1=(1,1,-1),\quad \ell_2=(1,-1,1),\quad \ell_3=(1,-1,-1).
+\]
+They satisfy
+\begin{equation}\label{eq:diag}
+\abs{\ell_d}^2=3,\qquad \ell_d\cdot\ell_{d'}=\pm1\quad(d\ne d').
+\end{equation}
+Put $R_d=R_{\ell_d}=\frac23\ell_d\ell_d^{\T}-1$ and $z=R_0$. The entries of $3R_d$ are integers, and so $R_d\in\Gamma$. Let $K$ be the subgroup of all $t\in O$ that preserve the line $\R\ell_0$.
+
+\begin{lemma}\label{lem:diagonals}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $t\in O$ there is exactly one $d$ with $t\ell_0=\pm\ell_d$, and then $tz=R_dt$. Every $d$ occurs for some $t\in O$.
+\item An element $t\in O$ commutes with $z$ if and only if $t\in K$.
+\item $K$ has order $6$. Its involutions are $s_1=R_{(0,1,-1)}$, $s_2=R_{(1,0,-1)}$ and $s_3=R_{(1,-1,0)}$.
+\item $R_d\notin O$ for all $d$, and $R_dR_{d'}\notin O$ if $d\neq d'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A signed permutation matrix maps $\ell_0$ to a vector with entries $\pm1$, that is, to $\pm\ell_d$ for a unique $d$. As $tR_vt^{-1}=R_{tv}$ for every $v$, we get $tzt^{-1}=R_d$. The matrices $1$, $R_{e_3}$, $R_{e_2}$, $R_{e_1}$ map $\ell_0$ to $\ell_0$, $-\ell_1$, $-\ell_2$, $\ell_3$.
+
+(b) By (a), $t$ commutes with $z$ if and only if $R_d=R_0$, that is, $d=0$.
+
+(c) By (a), $O$ acts transitively on the four lines $\R\ell_d$, and so $\abs{K}=24/4=6$. The three cyclic permutation matrices (including the identity) and $s_1,s_2,s_3$ are six elements of $K$, and the nontrivial cyclic permutations have order $3$.
+
+(d) The off-diagonal entries of $R_d$ are $\pm\frac23$. For $d\ne d'$ we have
+\[
+9R_dR_{d'}=4(\ell_d\cdot\ell_{d'})\,\ell_d\ell_{d'}^{\T}-6\,(\ell_d\ell_d^{\T}+\ell_{d'}\ell_{d'}^{\T})+9 .
+\]
+By \eqref{eq:diag} the entries of the first matrix on the right are $\pm4$, and those of the other two are divisible by $3$. Hence no entry of $9R_dR_{d'}$ is divisible by $9$.
+\end{proof}
+
+\begin{lemma}\label{lem:KD}
+Let $D=K\cup zK$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $D$ is a group of order $12$, $z$ lies in its center, and $O\cap D=K$.
+\item $D$ has exactly seven involutions, $z$, $s_1,s_2,s_3$, $zs_1,zs_2,zs_3$. Its subgroups $V_4$ are exactly $\{1,z,s_i,zs_i\}$ for $i=1,2,3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The element $z$ has order $2$, commutes with $K$ by \cref{lem:diagonals}(b), and is not in $K$ by \cref{lem:diagonals}(d). If $t\in K$ and $zt\in O$, then $z\in O$, which is false.
+
+(b) If $t\in K$ has order $3$, then $zt$ has order $6$. This leaves the seven involutions listed. The quotient $D/\langle z\rangle\cong K$ is a nonabelian group of order $6$, and it contains no $V_4$. Therefore every subgroup $V_4\le D$ contains $z$, and it equals $\{1,z,s_i,zs_i\}$ for some $i$.
+\end{proof}
+
+\section{The height}\label{sec:height}
+
+\subsection{The prime 2}
+
+\begin{lemma}\label{lem:twopow}
+Let $m\ge0$ and $a,b,c\in\Z$. If $4^m$ divides $a^2+b^2+c^2$, then $2^m$ divides $a$, $b$ and $c$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $m$; the case $m=0$ is trivial. Let $m\ge1$. Squares are $0$ or $1$ modulo $4$. As $a^2+b^2+c^2$ is divisible by $4$, the numbers $a,b,c$ are even. Now apply the induction hypothesis to $a/2$, $b/2$, $c/2$, whose squares have a sum divisible by $4^{m-1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+$\SO_3(\Z[1/6])=\SO_3(\Z[1/3])$. In other words, for every $g\in\Gamma$ there is $k\ge0$ such that $3^kg$ is an integer matrix.
+\end{proposition}
+
+\begin{proof}
+Choose $n$ such that $6^ng$ is an integer matrix. Let $r$ be a row of $g$ and put $u=6^nr\in\Z^3$. As $r\cdot r=1$, we have $u\cdot u=36^n=4^n9^n$. By \cref{lem:twopow}, $2^n$ divides $u$, and so $3^nr=2^{-n}u$ is an integer vector.
+\end{proof}
+
+\subsection{Definition and first properties}
+
+\begin{definition}\label{def:height}
+The \emph{height} $\hgt(g)$ of $g\in\Gamma$ is the least $k\ge0$ such that $3^kg$ is an integer matrix.
+\end{definition}
+
+\begin{lemma}\label{lem:height}
+Let $g\in\Gamma$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\hgt(gt)=\hgt(g)$ for all $t\in O$. Thus the height is a function on $\Gamma/O$.
+\item $\hgt(g)=0$ if and only if $g\in O$.
+\item $\hgt(gR_d)\le\hgt(g)+1$ and $\hgt(g)\le\hgt(gR_d)+1$ for all $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $t$ and $t^{-1}$ are integer matrices, and (b) is clear. The first inequality in (c) holds because $3R_d$ is an integer matrix. The second one follows from the first, because $R_d^2=1$.
+\end{proof}
+
+\subsection{Two congruences}
+
+\begin{lemma}\label{lem:mod3}
+Let $r\in\Z^3$ with $r\cdot r\equiv0\pmod3$. Then either $r\equiv0\pmod3$, or no coordinate of $r$ is divisible by $3$. In the second case $r\equiv\pm\ell_d\pmod3$ for exactly one $d$.
+\end{lemma}
+
+\begin{proof}
+The square of an integer is $0$ or $1$ modulo $3$. Three such numbers have a sum divisible by $3$ only if they are all $0$ or all $1$. A vector with coordinates $\pm1$ is $\pm\ell_d$ for exactly one $d$.
+\end{proof}
+
+\begin{lemma}\label{lem:mod9}
+Let $\ell$ be a body diagonal, and let $r\in\Z^3$ with $r\cdot r\equiv0\pmod9$ and $r\equiv\pm\ell\pmod3$. Then
+\[
+2(r\cdot\ell)\,\ell\equiv3r\pmod9 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $r=c\ell+3m$ with $c=\pm1$ and $m\in\Z^3$. Then
+\[
+0\equiv r\cdot r=3+6c\,(\ell\cdot m)+9\,m\cdot m\pmod9 ,
+\]
+hence $1+2c\,(\ell\cdot m)\equiv0\pmod3$, which means $\ell\cdot m\equiv c\pmod3$. Moreover $r\cdot\ell=3c+3\,\ell\cdot m$. Therefore
+\[
+2(r\cdot\ell)\,\ell-3r=6c\ell+6(\ell\cdot m)\ell-3c\ell-9m\equiv3c\ell+6c\ell=9c\ell\equiv0\pmod9.\qedhere
+\]
+\end{proof}
+
+The hypothesis modulo $9$ cannot be weakened to $r\cdot r\equiv0\pmod3$. For $r=\ell=(1,1,1)$ the two sides of the congruence are $6\ell$ and $3\ell$.
+
+\subsection{Heights of neighbors}
+
+\begin{theorem}\label{thm:height}
+Let $g\in\Gamma$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If $\hgt(g)=0$, then $\hgt(gR_d)=1$ for all four $d$.
+\item If $\hgt(g)=k+1$ with $k\ge0$, then $\hgt(gR_d)=k$ for exactly one $d$, and $\hgt(gR_{d'})=k+2$ for the three other indices $d'$.
+\end{enumerate}
+In particular $\hgt(gR_d)=\hgt(g)\pm1$ for all $g$ and $d$.
+\end{theorem}
+
+\begin{proof}
+(a) By \cref{lem:height}(c), $\hgt(gR_d)\le1$. If the height were $0$, then $g$ and $gR_d$ would lie in $O$, and so would $R_d$. This contradicts \cref{lem:diagonals}(d).
+
+(b) Let $N=3^{k+1}g$. This is an integer matrix, and not all of its entries are divisible by $3$. Since $gg^{\T}=g^{\T}g=1$, we have
+\begin{equation}\label{eq:N}
+NN^{\T}=N^{\T}N=9^{k+1}\cdot1 .
+\end{equation}
+Let $N_1,N_2,N_3$ be the rows of $N$.
+
+\emph{No row of $N$ is divisible by $3$.} Choose a column of $N$ that contains an entry not divisible by $3$. By \eqref{eq:N} its norm is divisible by $3$. By \cref{lem:mod3} none of its three entries is divisible by $3$, and each row contains one of them.
+
+\emph{All rows select the same body diagonal.} By \eqref{eq:N} the norm of each row is divisible by $3$. By \cref{lem:mod3}, $N_i\equiv\pm\ell_{d_i}\pmod3$ for a unique $d_i$. For $i\neq j$ we have $N_i\cdot N_j=0$, hence $\ell_{d_i}\cdot\ell_{d_j}\equiv0\pmod3$, and $d_i=d_j$ by \eqref{eq:diag}. Let $d$ be the common value.
+
+\emph{A formula.} Since $R_{d'}=\frac23\ell_{d'}\ell_{d'}^{\T}-1$, the $i$-th row of $3^{k+1}gR_{d'}=NR_{d'}$ is
+\begin{equation}\label{eq:row}
+\tfrac13\bigl(2(N_i\cdot\ell_{d'})\,\ell_{d'}-3N_i\bigr)
+\end{equation}
+for every index $d'$.
+
+\emph{The indices $d'\ne d$.} Here $N_i\cdot\ell_{d'}\equiv\pm\ell_d\cdot\ell_{d'}=\pm1\pmod3$. The vector in the parentheses of \eqref{eq:row} is not divisible by $3$, and so $3^{k+1}gR_{d'}$ is not an integer matrix. Hence $\hgt(gR_{d'})\ge k+2$, and equality holds by \cref{lem:height}(c).
+
+\emph{The index $d$.} The norm of $N_i$ is divisible by $9$, because $k+1\ge1$. By \cref{lem:mod9} the vector in the parentheses of \eqref{eq:row} is divisible by $9$ for $d'=d$. So $3^{k}gR_d=\frac13NR_d$ is an integer matrix, and $\hgt(gR_d)\le k$. Equality holds by \cref{lem:height}(c).
+\end{proof}
+
+\section{The coset tree}\label{sec:tree}
+
+\subsection{The graph}
+Let $X$ be the graph with vertex set $\Gamma/O\sqcup\Gamma/D$ in which a coset $aO$ and a coset $bD$ are adjacent if $aO\cap bD\neq\emptyset$. There are no other edges. The cosets of $O$ are called \emph{old vertices}, and the cosets of $D$ are called \emph{midpoints}. This definition does not involve a choice of representatives. The edges of $X$ are the pairs $\{gO,gD\}$ with $g\in\Gamma$, because $aO\cap bD\ni g$ means $aO=gO$ and $bD=gD$. The group $\Gamma$ acts on $X$ by left multiplication and preserves the two kinds of vertices.
+
+\begin{lemma}\label{lem:neighbors}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The midpoint $gD$ has exactly two neighbors, $gO$ and $gzO$.
+\item The neighbors of the old vertex $gO$ are the midpoints $gtD$ with $t\in O$. If $t\ell_0=\pm\ell_d$, then the other neighbor of $gtD$ is $gR_dO$. The midpoints $gtD$ and $gt'D$ are equal if and only if they belong to the same $d$.
+\item The four old vertices $gR_0O,\dots,gR_3O$ are pairwise different and different from $gO$. They are the old vertices $a\ne gO$ that have a common neighbor with $gO$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The neighbors of $gD$ are the cosets $ghO$ with $h\in D$. If $h\in K$, then $ghO=gO$. If $h=zt$ with $t\in K$, then $ghO=gzO$. The two are different because $z\notin O$.
+
+(b) The first statement is clear. By (a), the neighbors of $gtD$ are $gtO=gO$ and $gtzO$, and $gtzO=gR_dtO=gR_dO$ by \cref{lem:diagonals}(a). If $t$ and $t'$ belong to the same $d$, then $t^{-1}t'$ preserves $\R\ell_0$, hence $t^{-1}t'\in K\subset D$ and $gtD=gt'D$. If $gtD=gt'D$, then $t^{-1}t'\in O\cap D=K$, and $t$, $t'$ belong to the same $d$.
+
+(c) This follows from (b) and \cref{lem:diagonals}(d).
+\end{proof}
+
+\subsection{A criterion for trees}
+
+\begin{lemma}\label{lem:criterion}
+Let $Y$ be a graph, let $x_0$ be a vertex of $Y$, and let $H$ be a function from the vertices of $Y$ to the nonnegative integers. Suppose that
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item adjacent vertices have different values of $H$;
+\item every vertex $v\ne x_0$ has a neighbor $u$ with $H(u)<H(v)$;
+\item no vertex $v$ has two different neighbors $u,u'$ with $H(u)<H(v)$ and $H(u')<H(v)$.
+\end{enumerate}
+Then $Y$ is a tree.
+\end{lemma}
+
+\begin{proof}
+By (ii) one can move from any vertex to neighbors with smaller and smaller values of $H$. This process can stop only at $x_0$, and so $Y$ is connected. Suppose that $Y$ contains a cycle, and let $v$ be a vertex of the cycle at which $H$ is largest. The two neighbors of $v$ on the cycle are different, and by (i) the value of $H$ at each of them is smaller than $H(v)$. This contradicts (iii).
+\end{proof}
+
+\begin{theorem}\label{thm:tree}
+$X$ is a tree.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+H(gO)=2\hgt(g),\qquad H(gD)=\hgt(g)+\hgt(gz).
+\]
+The first value is well defined by \cref{lem:height}(a). For the second one, let $t\in K$. Then $\hgt(gt)=\hgt(g)$ and $\hgt(gtz)=\hgt(gzt)=\hgt(gz)$. Replacing $g$ by $gz$ interchanges the two summands. As $D=K\cup zK$ and $z$ is central in $D$, the value depends only on $gD$.
+
+We verify the conditions of \cref{lem:criterion} with $x_0=O$. By \cref{thm:height}, $\hgt(gz)=\hgt(g)\pm1$. For an edge $\{gO,gD\}$ we therefore have
+\begin{equation}\label{eq:diff}
+H(gD)-H(gO)=\hgt(gz)-\hgt(g)=\pm1 ,
+\end{equation}
+and (i) holds.
+
+\emph{Midpoints.} By \cref{lem:neighbors}(a) the neighbors of $gD$ are $gO$ and $gzO$. The numbers $H(gO)=2\hgt(g)$ and $H(gzO)=2\hgt(gz)$ are $H(gD)-1$ and $H(gD)+1$ in some order. So $gD$ has exactly one neighbor at which $H$ is smaller, and (ii) and (iii) hold at midpoints.
+
+\emph{Old vertices.} By \cref{lem:neighbors}(b) the neighbors of $gO$ are four midpoints $w_0,\dots,w_3$, where $w_d$ is also adjacent to $gR_dO$. If $w_d=gtD$, then $\hgt(gt)=\hgt(g)$ and $\hgt(gtz)=\hgt(gR_dt)=\hgt(gR_d)$. Hence
+\[
+H(w_d)-H(gO)=\hgt(gR_d)-\hgt(g).
+\]
+If $gO\ne O$, then $\hgt(g)\ge1$ by \cref{lem:height}(b), and by \cref{thm:height}(b) this difference is negative for exactly one $d$. If $gO=O$, it is positive for all $d$. So (ii) and (iii) hold at old vertices.
+\end{proof}
+
+\begin{remark}\label{rem:distance}
+By \eqref{eq:diff}, $H$ changes by exactly $1$ along each edge, and every vertex other than $O$ has a neighbor with smaller $H$. Hence $H(v)$ is the distance from $O$ to $v$ in $X$. In particular, the distance between the old vertices $O$ and $gO$ is $2\hgt(g)$.
+\end{remark}
+
+\subsection{Stabilizers}
+We write $x_0=O$ and $m=D$ for the two vertices given by the subgroups themselves. For a vertex $v$ of $X$, let $\Gamma_v$ be its stabilizer in $\Gamma$.
+
+\begin{proposition}\label{prop:stabilizers}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\Gamma_{gO}=gOg^{-1}$ and $\Gamma_{gD}=gDg^{-1}$. In particular $\Gamma_{x_0}=O$, $\Gamma_m=D$ and $\Gamma_{x_0}\cap\Gamma_m=K$.
+\item Every edge of $X$ has the form $\{gx_0,gm\}$ with $g\in\Gamma$.
+\item If $y\neq y'$ are the two neighbors of a midpoint $w$, then $\Gamma_y\cap\Gamma_w=\Gamma_{y'}\cap\Gamma_w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is the usual description of stabilizers of cosets, together with $O\cap D=K$. (b) was noted above. (c) An element that fixes $w$ permutes its two neighbors. If it fixes one of them, it fixes the other one.
+\end{proof}
+
+For an edge $\{y,w\}$ of $X$ we call $\Gamma_y\cap\Gamma_w$ its \emph{edge group}. By \cref{prop:stabilizers} it is $gKg^{-1}$ if $y=gx_0$ and $w=gm$, and it contains exactly three involutions $gs_ig^{-1}$.
+
+\begin{remark}\label{rem:subdivision}
+The midpoints are necessary. The rotation $z=R_{(1,1,1)}\in\Gamma$ fixes no old vertex. Indeed, if $zgO=gO$, then $g^{-1}zg=R_{g^{-1}\ell_0}$ is an involution of $O$. The direction of $g^{-1}\ell_0$ then contains one of the vectors $e_i$, $e_i\pm e_j$, whose norms are $1$ and $2$. As $\abs{g^{-1}\ell_0}^2=3$, one of the numbers $3$ and $\frac32$ would be the square of a rational number, which is false. A construction that uses only the old vertices would therefore assign no value to the direction $[(1,1,1)]$.
+\end{remark}
+
+\section{Local colorings}\label{sec:local}
+
+For $\{i,j,k\}=\{1,2,3\}$ with $j<k$, let
+\[
+a_i=R_{e_i},\qquad t_i^{+}=R_{e_j+e_k},\qquad t_i^{-}=R_{e_j-e_k}.
+\]
+These nine rotations are the involutions of $O$. In the notation of \cref{lem:diagonals}, $s_i=t_i^{-}$. Two of the nine axes are orthogonal exactly when both are coordinate axes, or one is $\R e_i$ and the other is spanned by $e_j\pm e_k$, or they are spanned by $e_j+e_k$ and $e_j-e_k$ for the same pair $j,k$. Hence $O$ has exactly four subgroups $V_4$,
+\begin{equation}\label{eq:V4O}
+\{1,a_1,a_2,a_3\}\qquad\text{and}\qquad\{1,a_i,t_i^{+},t_i^{-}\}\quad(i=1,2,3).
+\end{equation}
+
+\begin{lemma}\label{lem:atmosttwo}
+Let $f$ be a KS coloring of $O$. Then at least one of the values $f(s_1)$, $f(s_2)$, $f(s_3)$ is $0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:V4O} there is an index $i$ with $f(a_i)=1$. The subgroup $\{1,a_i,t_i^+,t_i^-\}$ gives $f(s_i)=f(t_i^-)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:extendO}
+Let $(\xi_1,\xi_2,\xi_3)\in\{0,1\}^3$ be different from $(1,1,1)$. Then there is a KS coloring $f$ of $O$ with $f(s_i)=\xi_i$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be the smallest index with $\xi_i=0$. Put $f(a_i)=1$ and $f(a_j)=0$ for $j\ne i$. Put $f(t_i^+)=f(t_i^-)=0$. For $j\neq i$, put $f(t_j^-)=\xi_j$ and $f(t_j^+)=1-\xi_j$. This defines $f$ on the nine involutions, and $f$ has the prescribed values. The sums over the four subgroups in \eqref{eq:V4O} are $1+0+0$ for $\{1,a_1,a_2,a_3\}$, $1+0+0$ for the index $i$, and $0+(1-\xi_j)+\xi_j$ for each $j\neq i$. All of them equal $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:extendD}
+For every $(\xi_1,\xi_2,\xi_3)\in\{0,1\}^3$ there is a KS coloring $f$ of $D$ with $f(s_i)=\xi_i$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+Put $f(z)=0$ and $f(zs_i)=1-\xi_i$. By \cref{lem:KD}(b), the subgroups $V_4$ of $D$ are $\{1,z,s_i,zs_i\}$, and the corresponding sums are $0+\xi_i+(1-\xi_i)=1$.
+\end{proof}
+
+Conjugation by an element of $\Gamma$ carries involutions to involutions and subgroups $V_4$ to subgroups $V_4$. By \cref{prop:stabilizers}, the three lemmas therefore give the following statements for every edge $\{y,w\}$ of $X$, where $y$ is an old vertex and $w$ is a midpoint.
+\begin{enumerate}[label=(E\arabic*),leftmargin=3em]
+\item\label{E1} A KS coloring of $\Gamma_y$ does not take the value $1$ on all three involutions of $\Gamma_y\cap\Gamma_w$.
+\item\label{E2} Values in $\{0,1\}$ on the three involutions of $\Gamma_y\cap\Gamma_w$ that are not all equal to $1$ extend to a KS coloring of $\Gamma_y$.
+\item\label{E3} Arbitrary values in $\{0,1\}$ on the three involutions of $\Gamma_y\cap\Gamma_w$ extend to a KS coloring of $\Gamma_w$.
+\end{enumerate}
+
+These statements refer to actual subgroups of $\Gamma$ and not only to their isomorphism types. For example, $D$ has a second subgroup of order $6$ that is isomorphic to $K$, with involutions $zs_1,zs_2,zs_3$. These involutions interchange the two neighbors $O$ and $zO$ of $m$, and they do not lie in an edge group at $m$.
+
+\section{Global construction and proof of the main theorem}\label{sec:global}
+
+\subsection{Fixed vertices}
+
+\begin{lemma}\label{lem:path}
+If $g\in\Gamma$ fixes two vertices of $X$, then $g$ fixes every vertex on the path between them.
+\end{lemma}
+
+\begin{proof}
+In a tree, the path without backtracking between two vertices is unique.
+\end{proof}
+
+\begin{lemma}\label{lem:fixedpoint}
+Every involution of $\Gamma$, and every subgroup $V_4\le\Gamma$, fixes a vertex of $X$.
+\end{lemma}
+
+\begin{proof}
+Let $s$ be an involution, let $x$ be a vertex, and let $P$ be the path from $x$ to $sx$. The vertices $x$ and $sx$ are of the same kind, and the two kinds alternate along $P$. Hence $P$ has even length, and it has a middle vertex. As $s$ interchanges the ends of $P$, it maps $P$ to itself with the direction reversed. So $s$ fixes the middle vertex of $P$.
+
+Now let $\{1,r,s,rs\}$ be a subgroup $V_4$, and let $x$ be a vertex fixed by $r$. Since $r$ and $s$ commute, $r$ also fixes $sx$. By \cref{lem:path}, $r$ fixes every vertex on the path from $x$ to $sx$. The middle vertex of this path is fixed by $s$ as well.
+\end{proof}
+
+\subsection{The recursion}
+We regard $X$ as a tree with root $x_0=O$ and write $\delta(v)$ for the distance from $x_0$ to $v$. Every vertex $v\neq x_0$ has a unique neighbor that is closer to $x_0$. We call it the \emph{parent} of $v$ and denote it by $p(v)$.
+
+\begin{lemma}\label{lem:star}
+Let $x\neq v$ be vertices with $\delta(x)\le\delta(v)$, and suppose that $r\in\Gamma$ fixes $x$ and $v$. Then $r$ fixes $p(v)$.
+\end{lemma}
+
+\begin{proof}
+Consider the path from $v$ to $x$. Suppose that its first step does not lead to $p(v)$. Then this step leads away from the root. Since a vertex has only one neighbor that is closer to the root, and the path does not backtrack, every further step also leads away from the root. This gives $\delta(x)>\delta(v)$, a contradiction. So the path passes through $p(v)$, and $r$ fixes $p(v)$ by \cref{lem:path}.
+\end{proof}
+
+\begin{proposition}\label{prop:global}
+There are KS colorings $f_v$ of $\Gamma_v$, one for each vertex $v$ of $X$, with the following properties.
+\begin{enumerate}[label=(\Alph*),leftmargin=2.5em]
+\item\label{A} If an involution $r$ lies in $\Gamma_x\cap\Gamma_y$, then $f_x(r)=f_y(r)$.
+\item\label{B} If $w$ is a midpoint, then $f_w$ does not take the value $1$ on all three involutions of the edge group $\Gamma_{p(w)}\cap\Gamma_w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We define $f_v$ by recursion on $\delta(v)$ in such a way that \ref{B} holds and
+\begin{equation}\label{eq:parent}
+f_v(r)=f_{p(v)}(r)\quad\text{for every involution }r\in\Gamma_{p(v)}\cap\Gamma_v,\ v\neq x_0 .
+\end{equation}
+For $v=x_0$ let $f_{x_0}$ be a KS coloring of $O$, which exists by \cref{lem:extendO}. Let $v\neq x_0$, put $u=p(v)$, and suppose that $f_u$ has been defined.
+
+\emph{Case 1: $v$ is a midpoint.} Then $u$ is an old vertex. By \ref{E3}, the values of $f_u$ on the three involutions of $\Gamma_u\cap\Gamma_v$ extend to a KS coloring $f_v$ of $\Gamma_v$. By \ref{E1}, these values are not all equal to $1$, and so \ref{B} holds for $v$.
+
+\emph{Case 2: $v$ is an old vertex.} Then $u$ is a midpoint, and $u\ne x_0$. The two neighbors of $u$ are $v$ and $p(u)$. By \cref{prop:stabilizers}(c), $\Gamma_u\cap\Gamma_v=\Gamma_{p(u)}\cap\Gamma_u$. By \ref{B} for $u$, the coloring $f_u$ does not take the value $1$ on all three involutions of this group. By \ref{E2}, its values there extend to a KS coloring $f_v$ of $\Gamma_v$.
+
+It remains to prove \ref{A}. We use induction on $\delta(x)+\delta(y)$. Let $r$ be an involution in $\Gamma_x\cap\Gamma_y$. We may assume that $x\neq y$ and $\delta(x)\le\delta(y)$. Then $y\ne x_0$, and $r$ fixes $p(y)$ by \cref{lem:star}. By \eqref{eq:parent}, $f_y(r)=f_{p(y)}(r)$. By the induction hypothesis for $x$ and $p(y)$, $f_{p(y)}(r)=f_x(r)$.
+\end{proof}
+
+\begin{remark}\label{rem:choice}
+No form of the axiom of choice is needed. Fix an enumeration of the countable set $\Gamma\subset\M_3(\Z[1/3])$. It induces an order on the finitely many involutions of each $\Gamma_v$, and hence a lexicographic order on the finitely many KS colorings of $\Gamma_v$. In each step of the recursion, take the first coloring that is suitable.
+\end{remark}
+
+\begin{remark}\label{rem:root}
+The root is an old vertex. This matters, because condition \ref{B} is then provided by \ref{E1}. If one started at the midpoint $m$ with the KS coloring of $D$ that takes the value $1$ on $s_1,s_2,s_3$ and the value $0$ on the other four involutions, then the coloring could not be extended to the old vertex $x_0$.
+\end{remark}
+
+\subsection{Proof of the main theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $f_v$ be the colorings of \cref{prop:global}. Let $r$ be an involution of $\Gamma$. By \cref{lem:fixedpoint}, $r$ fixes some vertex $v$ of $X$. Define $f(r)=f_v(r)$. By property \ref{A}, this value does not depend on the choice of $v$.
+
+Let $V\le\Gamma$ be a subgroup $V_4$. By \cref{lem:fixedpoint}, $V$ fixes some vertex $v$, that is, $V\le\Gamma_v$. The values of $f$ on the three involutions of $V$ are those of $f_v$. Their sum is $1$, because $f_v$ is a KS coloring of $\Gamma_v$. Hence $f$ is a KS coloring of $\Gamma$.
+
+For $[v]\in S_3(6)$, define $c([v])=f(R_v)$. By \cref{lem:dictionary}(a), $R_v$ is an involution of $\Gamma$, and so $c$ is defined on all of $S_3(6)$. If $[u],[v],[w]$ are pairwise orthogonal directions in $S_3(6)$, then $\{1,R_u,R_v,R_w\}$ is a subgroup $V_4$ of $\Gamma$ by \cref{lem:dictionary}(c). Therefore $c([u])+c([v])+c([w])=1$.
+\end{proof}
+
+\begin{remark}\label{rem:proj}
+The coloring $c$ also gives a coloring of the set $\Proj(\M_3(\Z[1/6]))$ of symmetric idempotent matrices in the sense of \cite[Definition 2.7]{BenZviMaReyes}, where ``white'' corresponds to the value $1$. The elements of rank $1$ are the matrices $P_v=vv^{\T}/\abs{v}^2$ with $[v]\in S_3(6)$, as shown in the proof of \cref{lem:dictionary}(a). The elements of rank $2$ are the matrices $1-P_v$. Assign the value $c([v])$ to $P_v$, the value $1-c([v])$ to $1-P_v$, the value $0$ to the zero matrix and the value $1$ to the identity matrix. A set of pairwise orthogonal nonzero projections consists of the identity alone, or is contained in $\{P_v,1-P_v\}$ for some $v$, or is contained in $\{P_u,P_v,P_w\}$ for an orthogonal triple. In each case at most one member has the value $1$, and exactly one does if the sum of the members is the identity. This answers \cite[Question 3.8(B)]{BenZviMaReyes} in the affirmative.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+The proof of \cref{thm:main} in \cref{sec:rotations,sec:groups,sec:height,sec:tree,sec:local,sec:global} has been formalized in Lean~4 \cite{Lean4} on the basis of the library Mathlib \cite{Mathlib}. This section states what has been verified and lists the exceptions. The proof in the preceding sections is complete without it.
+
+\subsection*{The formal theorem}
+The final theorem is \lean{KSProbe.T1\_full}. Its statement is the definition \lean{T1Statement}, which expresses \cref{thm:main} with the following ingredients: points of the projective space $\Pro^2(\Q)$ as defined in Mathlib; the set of all points spanned by a primitive integer vector $v$ with $v\cdot v=2^a3^b$ for natural numbers $a,b$; orthogonality as vanishing of the dot product; and a map to a set with the two elements $0$ and $1$. The theorem has no hypotheses. A second theorem, \lean{KSProbe.T1\_full\_explicit}, states the same proposition with all project definitions unfolded. A third one, \lean{KSProbe.T1\_elementary}, avoids projective space. It says that there is a function $c\colon\Z^3\to\{0,1\}$ with $c(-v)=c(v)$ for all $v$ such that $c(u)+c(v)+c(w)=1$ for all primitive, pairwise orthogonal $u,v,w\in\Z^3$ whose norms have the form $2^a3^b$.
+
+\subsection*{The tree}
+In a first stage the results of \cref{sec:local,sec:global} were verified under a hypothesis called \lean{ArithmeticTree}. It collects the required properties of the tree: it is a tree on which $\Gamma$ acts by automorphisms that preserve the two kinds of vertices; the kinds alternate along edges; a midpoint has at most two neighbors; the stabilizers of $x_0$ and $m$ are $O$ and $D$; and every edge is a translate of $\{x_0,m\}$. In the second stage this hypothesis was removed. The theorem \lean{KSProbe.arithmeticTree\_coset} proves that the graph $X$ of \cref{sec:tree} has all these properties. \Cref{tab:lean} lists the correspondence between this paper and the formal development.
+
+\begin{table}[ht]
+\caption{Main statements and Lean declarations (namespace \lean{KSProbe}). Some names contain the numbers of an earlier draft of this paper.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+This paper & Lean declarations\\
+\midrule
+\Cref{def:S,def:KS}, \cref{thm:main} & \lean{S36}, \lean{T1Statement}, \lean{T1\_full}\\
+\Cref{lem:dictionary} (parts used) & \lean{rot\_mem\_Gam}, \lean{rot\_isInvol}, \lean{rotM\_mul}\\
+\Cref{def:groupcoloring} & \lean{IsKS}, \lean{isKS\_iff\_kleinFour}\\
+\Cref{lem:diagonals} & \lean{conj\_exists}, \lean{exists\_conj}, \lean{mem\_K\_of\_comm},\\
+ & \lean{card\_Kline}, \lean{invol\_Kline\_iff}, \lean{Rd\_not\_mem\_Octa}\\
+\Cref{lem:KD} & \lean{card\_Dih}, \lean{z\_central}, \lean{Octa\_inf\_Dih}, \lean{tableD}\\
+\Cref{lem:twopow}, \cref{prop:two} & \lean{two\_pow\_dvd}, \lean{exists\_intAt}\\
+\Cref{lem:height} & \lean{ht\_mul\_Octa}, \lean{ht\_eq\_zero\_iff}, \lean{ht\_mul\_Rd\_le}, \lean{ht\_le\_mul\_Rd}\\
+\Cref{lem:mod3} & \lean{isotropic\_all}, \lean{existsUnique\_diag}, \lean{same\_diag}\\
+\Cref{lem:mod9} & \lean{descent\_mod9}\\
+\Cref{thm:height} & \lean{height\_zero\_claim}, \lean{height\_claim}\\
+\Cref{lem:neighbors} & \lean{neighbors\_mid}, \lean{old\_neighbors\_iff}, \lean{neighbors\_distinct}\\
+\Cref{lem:criterion}, \cref{thm:tree} & \lean{isTree\_of\_height}, \lean{cosetGraph\_isTree}\\
+\Cref{prop:stabilizers} & \lean{arithmeticTree\_coset}, \lean{edgeGroup\_root}, \lean{edgeGroup\_eq}\\
+\Cref{lem:atmosttwo,lem:extendO,lem:extendD} & \lean{lemma\_4\_6}, \lean{lemma\_4\_7}, \lean{lemma\_4\_8}\\
+\ref{E1}--\ref{E3} & \lean{ArithmeticTree.localData}\\
+\Cref{lem:path,lem:fixedpoint,lem:star} & \lean{lemma\_3\_8}, \lean{kleinFour\_fixes\_vertex}, \lean{lemma\_5\_2}\\
+\Cref{prop:global} & \lean{prop\_5\_3}\\
+KS coloring of $\Gamma$ & \lean{global\_coloring}, \lean{isKS\_Gam}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Differences between the text and the formal proof}
+The formal proof follows the argument of the text. In the congruences modulo $3$, $4$ and $9$ and in the computations with $O$ and $D$, some steps are replaced by a check of all residues or of all elements of the finite groups. These checks are evaluated by the Lean kernel. No statement about the infinite group $\Gamma$ is inferred from a finite sample. \Cref{lem:neighbors}(b) is not a separate formal statement; its content appears inside the proofs of the two conditions on lower neighbors, \lean{exists\_lower} and \lean{lower\_unique}.
+
+\subsection*{Checks on the original height proof}
+The original development uses Lean 4.37.1 (commit \lean{6be762c4573d}) and Mathlib v4.37.1 (commit \lean{58f6e1abecd1}). It consists of eight modules. It contains no \lean{sorry}, no axioms of its own, and no use of \lean{native\_decide}. According to \lean{\#print axioms}, the final theorem depends only on the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The verification was carried out twice, the second time in a separate environment by a different AI system from the one that wrote the development. Both runs started from an empty directory, used the official precompiled files of Mathlib, and gave the same results.
+\begin{itemize}[leftmargin=2em]
+\item All eight modules were built without errors.
+\item The tool \lean{leanchecker} replayed the eight modules through the Lean kernel without errors.
+\item The final theorem and $24$ other theorems were exported together with everything they depend on, $24408$ declarations in total. The independent type checker \lean{nanoda} (version 0.4.31) found no type errors, with only the three axioms above permitted. The export files of the two runs are identical.
+\end{itemize}
+The second run also confirmed twelve theorems that refute false variants of the definitions and lemmas; two of them are described at the end of this section. Two kinds of messages should be mentioned. The build log of the second run has $446$ lines with warnings, of which $422$ repeat a notice about the import of Mathlib and $24$ concern style or deprecated names. The checker \lean{nanoda} reported that it was unable to print the axioms; this concerns its output and not the type check, and the axioms were determined by Lean as stated above.
+
+To repeat the verification, install Lean 4.37.1, copy the archive to an empty directory, and run
+\begin{verbatim}
+    lake exe cache get
+    lake build
+    bash verify.sh
+\end{verbatim}
+The last command repeats the build and runs both checkers.
+
+{\raggedright Archive: \leanarchive.\par}
+
+\newpage
+\subsection*{Two proofs and their common inputs}
+Version 2 of \href{https://hexagonmath.org/2612.08086v1}{Hexagon 2612.08086v1} incorporates the \href{https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87}{Lean source snapshot \texttt{8d1852c50487}}.
+There are two distinct questions concerning the second proof.
+One asks whether the two graphs are equivariantly isomorphic.
+The other asks whether the coloring can be constructed without
+using the height descent. The second question requires checking
+the dependencies of the proof of the tree property itself.
+
+\begin{itemize}[leftmargin=2em]
+\item The modules in \lean{directions} and \lean{projections} extend
+the dictionary to primitive representatives, the pair rule, the
+distance and root calculations, and symmetric idempotents over
+$\Z[1/6]$. The module \lean{bruhat/TreeComparison.lean} proves the
+equivariant identification of \cref{thm:BT}, respecting both kinds
+of vertices.
+\item The project in \lean{hamilton} constructs quaternion lifts
+on all rational rotations. Using these lifts, the proof
+\lean{coloring\_by\_lattices} in \lean{descent/AnotherColoring.lean}
+has the same target \lean{T1Statement} as the original proof.
+The dependency test in \lean{CheckRoute.lean} excludes the original
+height descent, its coset tree theorem and its final coloring theorem.
+It checks the use of determinant depth and the lattice predecessor.
+Both arguments still use the local coloring tables, stabilizer
+calculations and compatibility across an edge.
+\item For \cref{rem:choice}, the abstract recursion \lean{Rules.glue}
+in \lean{enumerate/GlueRules.lean} needs a covering enumeration,
+decidable tests and the specified local and geometric facts. It
+selects the first admissible witnesses and glues the tables without
+\lean{Classical.choice}. The concrete Mathlib setup and even the
+original projective formulation retain a dependence on choice.
+The claim about the recursion does not extend to the complete
+formal development.
+\end{itemize}
+
+Run the scripts \lean{descent.sh}, \lean{bruhat.sh} and
+\lean{enumerate.sh} under \lean{verification} with Lean 4.37.1 for the later
+checks. The original AI audit concerned the height proof. Neither
+the dependency test nor the audit establishes novelty or replaces
+a mathematical review of the definitions.
+
+\subsection*{A test of the definitions}
+To test whether the formal definitions could make the statement trivially true, the same statement was considered for larger sets of directions. If $2^a3^b$ is replaced by $2^a3^b5^c$, or if all rational directions are allowed, its negation is a theorem of the development (\lean{Checks2.S30\_not\_colorable} and \lean{Checks2.all\_directions\_not\_colorable}). These are not new results. The uncolorability for $N=30$ is \cite[Theorem 3.2]{BenZviMaReyes}; see also \cite{Bub} and \cite[Section 2.1]{CortezMoralesReyes}. The formal proof uses directions with coordinates in $\{0,\pm1,\pm2\}$, which are known to form an uncolorable set \cite[Theorem 8]{Kernaghan}.
+
+\section{Interpretation: the Bruhat--Tits tree}\label{sec:BT}
+
+The coset tree has a structural origin. By Bruhat--Tits theory the group $\PGL_2(\Q_3)$ acts on a tree $T$ in which every vertex has degree $4$. The vertices of $T$ are the classes of lattices in $\Q_3^2$ up to scaling \cite[Chapter II, Section 1]{Serre}. The rational quaternions give a homomorphism from $\SO_3(\Q)$ to $\PGL_2(\Q_3)$, and so $\Gamma$ acts on $T$. Let $T'$ be the barycentric subdivision of $T$.
+
+\begin{theorem}\label{thm:BT}
+There is a $\Gamma$-equivariant isomorphism of graphs from $X$ to $T'$. It maps the cosets of $O$ to the vertices of $T$ and the cosets of $D$ to the midpoints of the edges of $T$.
+\end{theorem}
+
+The proof is given in \cref{app:BT}. It does not use the height function or \cref{thm:tree}; from \cref{sec:height} it needs only \cref{prop:two}. As $T'$ is a tree (\cref{lem:BTtree}), it gives a second proof of \cref{thm:tree}, and hence of \cref{thm:main}: \cref{lem:diagonals,lem:KD,lem:neighbors}, \cref{prop:stabilizers} and \cref{sec:local,sec:global} remain as they are.
+
+The interpretation explains several features of the elementary proof.
+\begin{itemize}[leftmargin=2em]
+\item \emph{The role of the primes.} The form $x^2+y^2+z^2$ is anisotropic over $\Q_2$; this is the content of \cref{lem:twopow}, and it is why the prime $2$ contributes no tree. The form is isotropic over $\Q_3$, and the four isotropic lines of its reduction modulo $3$ are spanned by the four body diagonals. They correspond to the four neighbors of a vertex.
+\item \emph{The height.} By \cref{thm:BT,rem:distance}, $\hgt(g)$ is the distance in $T$ between the vertices that correspond to $O$ and $gO$. \Cref{thm:height} expresses that in a $4$-regular tree one neighbor of a vertex is closer to the root and three are farther away.
+\item \emph{Finite stabilizers.} The stabilizers are finite because $\Gamma$ is a discrete subgroup of $\SO_3(\R)\times\PGL_2(\Q_3)$ and $\SO_3(\R)$ is compact.
+\end{itemize}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection*{The questions in the literature}
+\Cref{tab:questions} summarizes the relation of \cref{thm:main} to the questions quoted in the introduction.
+
+\begin{table}[ht]
+\caption{Questions in the literature and what \cref{thm:main} says about them.}\label{tab:questions}
+\small
+\begin{tabular}{@{}p{0.45\textwidth}p{0.47\textwidth}@{}}
+\toprule
+Question & Status\\
+\midrule
+Does $\Proj(\M_3(\Z[1/6]))$ have a Kochen--Specker coloring? \cite[Question 3.8(B)]{BenZviMaReyes} & Yes, by \cref{thm:main,rem:proj}.\\[1ex]
+Is the least common multiple of the norms in an uncolorable set of vectors in $\Z^3$ always divisible by $30$? \cite[Question 3.8(A)]{BenZviMaReyes} & Not decided by \cref{thm:main}. The answer is no by \cite[Theorem 3]{CortezMoralesReyes}, because the norms used there are $1,2,3,6,21,33,77$, with least common multiple $462$.\\[1ex]
+For which squarefree $N$ and $d\ge3$ is $S_d(N)$ uncolorable? \cite[Question 2]{CortezMoralesReyes} & Decided here only for $d=3$, $N=6$: $S_3(6)$ is not uncolorable.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, divisibility of $N$ by $6$ is necessary but not sufficient for $S_3(N)$ to be uncolorable. The necessity was known \cite{BenZviMaReyes,CortezMoralesReyes}.
+
+\subsection*{Comparison with matrix rings}
+If $\M_3(\Z[1/N])_{\sym}$ has an algebraic hidden state, then its projections have a Kochen--Specker coloring: compose the morphism with a homomorphism from the target ring to a field, and restrict it to idempotents. \Cref{thm:main} and \cite[Theorem 1(1)]{CortezMoralesReyes} together show that the converse fails for $N=6$. The obstruction found by Cortez, Morales and Reyes for $N=6$ is therefore not visible on projections alone. In this sense the algebraic form of contextuality occurs over $\Z[1/6]$ without the Kochen--Specker form for projections.
+
+\subsection*{Limitations}
+The theorem concerns only directions whose primitive integer vectors have norm $2^a3^b$. The condition is on the norm, and not merely on the ring that contains the coordinates. Every rational direction is spanned by an integer vector, and the set of all rational directions is uncolorable. The result does not restrict or modify the Kochen--Specker theorem. It is a statement of pure mathematics, and we claim no direct consequence for the laws of physics or for the predictions of experiments.
+
+The argument uses in an essential way that the vertex stabilizers are finite. It does not apply to $S_3(30)$, which is known to be uncolorable \cite[Theorem 3.2]{BenZviMaReyes}. In the setting of \cref{sec:BT}, the stabilizer in $\SO_3(\Z[1/30])$ of the vertex of $T$ that corresponds to $O$ contains the rotation
+\[
+\frac15\begin{pmatrix}5&0&0\\0&3&-4\\0&4&3\end{pmatrix},
+\]
+whose entries lie in $\Z_3$. Its trace $11/5$ is not an algebraic integer, and so it has infinite order.
+
+\subsection*{A question not answered here}
+The following question is open as far as we know, and nothing in this paper decides it. For which squarefree multiples $N>6$ of $6$ that are not divisible by $30$ is $S_3(N)$ uncolorable? This is what remains of \cite[Question 2]{CortezMoralesReyes} in dimension three. Cortez, Morales and Reyes showed that $N=462$ is such a number, and their computations for $N=6p$ with primes $7\le p\le103$ found no uncolorable subset within the range that they tested \cite[Table 1]{CortezMoralesReyes}.
+
+\subsection*{Use of AI tools}
+This work was produced mainly with generative AI, in the following roles.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Claude Opus 5.6} (Anthropic) selected the problem within the research programme of the author, found both proofs, wrote the Lean development including the formal statement, and drafted this paper.
+\item \emph{Gemini Helium} carried out audits: a blind attempt to refute the theorem, an audit of the original proof, an audit of the formal statement, an audit of the previous draft of this paper, and an assessment before publication.
+\item \emph{GPT-6.2 Sol Medium}, running in Codex, repeated the Lean verification in a separate environment.
+\end{itemize}
+The author set the research theme and its direction, directed and managed the individual steps, and reviewed the reported results of the audits and of the repeated verification. The author did not write the mathematical proofs and has not checked them independently, and has not independently compared the formal statement with \cref{thm:main}. The audits were made by AI systems. They are not peer review, and no human expert has reviewed this paper.
+
+The accounts above describe the first version. The later formal
+developments and this revision, including the determinant-depth
+proof in \cref{app:BT}, were prepared with AI assistance.
+
+\appendix
+\section{Proof of \texorpdfstring{\cref{thm:BT}}{the comparison theorem}}\label{app:BT}
+
+This appendix does not use the height function or \cref{thm:tree}. From \cref{sec:height} it uses only \cref{prop:two}, which says that the entries of an element of $\Gamma$ lie in $\Z[1/3]$.
+
+\subsection{Quaternions}
+Let $\HQ=\Q\langle1,i,j,k\rangle$ be the rational Hamilton quaternions, with norm $N(q)=q\bar q$. We identify $\Q^3$ with the space of pure quaternions by $e_1\mapsto i$, $e_2\mapsto j$, $e_3\mapsto k$.
+
+The congruence $b^2\equiv-2\pmod 3$ has the simple root $b\equiv1$. By Hensel's lemma there is $b\in\Z_3$ with $b^2=-2$. Put $a=1$, so that $a^2+b^2=-1$, and let
+\[
+I=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+J=\begin{pmatrix}a&b\\b&-a\end{pmatrix},\qquad
+IJ=\begin{pmatrix}-b&a\\a&b\end{pmatrix}.
+\]
+Then $I^2=J^2=-1$ and $IJ=-JI$, and there is a ring homomorphism $\varphi\colon\HQ\to\M_2(\Q_3)$ with $\varphi(i)=I$, $\varphi(j)=J$, $\varphi(k)=IJ$. The matrices $I,J,IJ$ have trace $0$. Hence $\varphi(\bar q)=\tr(\varphi(q))-\varphi(q)$ is the adjugate of $\varphi(q)$, and
+\begin{equation}\label{eq:det}
+\det\varphi(q)=N(q).
+\end{equation}
+If $q\neq0$ then $N(q)>0$, and so $\varphi(q)\in\GL_2(\Q_3)$. By \eqref{eq:det}, the form $x^2+y^2+z^2$ corresponds to the determinant on matrices of trace $0$. It vanishes on nonzero nilpotent matrices, and so the form is isotropic over $\Q_3$.
+
+\begin{lemma}\label{lem:basis}
+The matrices $1,I,J,IJ$ form a $\Z_3$-basis of $\M_2(\Z_3)$. Consequently $I,J,IJ$ form a $\Z_3$-basis of the module $M^0$ of matrices of trace $0$ in $\M_2(\Z_3)$.
+\end{lemma}
+
+\begin{proof}
+Since $2$ is a unit in $\Z_3$, the functions $x_{11}+x_{22}$, $x_{12}-x_{21}$, $x_{11}-x_{22}$, $x_{12}+x_{21}$ are coordinates on $\M_2(\Z_3)$ over $\Z_3$. In these coordinates the four matrices are $(2,0,0,0)$, $(0,-2,0,0)$, $(0,0,2a,2b)$, $(0,0,-2b,2a)$. Their determinant is $-16(a^2+b^2)=16$, a unit in $\Z_3$. (In the coordinates $x_{11},x_{12},x_{21},x_{22}$ the determinant is $\pm4$, again a unit.) A combination of the four matrices has trace $0$ exactly when the coefficient of $1$ vanishes.
+\end{proof}
+
+We extend the identification to $\Q_3^3$: the vector $(x,y,z)$ corresponds to $xI+yJ+zIJ$. By \cref{lem:basis}, $\Z_3^3$ corresponds to $M^0$.
+
+\begin{lemma}\label{lem:lift}
+For every $g\in\SO_3(\Q)$ there is a nonzero $q\in\HQ$ with $g(x)=qxq^{-1}$ for all pure quaternions $x$, and $q$ is unique up to multiplication by $\Q^\times$. If $v$ is a nonzero pure quaternion, then $x\mapsto vxv^{-1}$ is the rotation $R_v$.
+\end{lemma}
+
+\begin{proof}
+A pure quaternion $x$ orthogonal to $v$ satisfies $vx=-xv$, and so $vxv^{-1}=-x$, whereas $vvv^{-1}=v$. This proves the last statement. It also shows that the reflection in the plane orthogonal to $v$ is $s_v(x)=-vxv^{-1}$.
+
+For $g=1$ take $q=1$. Let $g\ne1$, and choose a rational vector $x$ with $g(x)\neq x$. Put $y=g(x)-x$. As $\abs{g(x)}=\abs{x}$, we have $s_y(x)=g(x)$, and hence $s_yg$ fixes $x$. The map $s_yg$ is orthogonal and rational with determinant $-1$. On the rational plane orthogonal to $x$ it is therefore an orthogonal map of determinant $-1$. Such a map has eigenvalues $1$ and $-1$ with rational eigenvectors, so $s_yg=s_v$ for a rational vector $v$. Then $g=s_ys_v$ is conjugation by the quaternion $yv$. If $q$ and $q'$ induce the same map, then $q'^{-1}q$ commutes with all pure quaternions, and so it lies in $\Q$.
+\end{proof}
+
+By the uniqueness in \cref{lem:lift}, the assignment $g\mapsto[\varphi(q)]$ defines a homomorphism $\rho$ from $\SO_3(\Q)$ to $\PGL_2(\Q_3)$. We call $q$ a \emph{lift} of $g$.
+
+\subsection{The tree}
+A \emph{lattice} is a finitely generated $\Z_3$-submodule of $\Q_3^2$ that spans $\Q_3^2$. Let $[L]$ denote the class of a lattice $L$ up to multiplication by $\Q_3^\times$. Let $T$ be the graph whose vertices are the classes $[L]$, where $[L]$ and $[L']$ are adjacent if representatives can be chosen with
+\[
+3L\subset L'\subset L,\qquad [L:L']=3 .
+\]
+This relation is symmetric, because then $3L'\subset3L\subset L'$ and $[L':3L]=3$. The following fact is standard \cite[Chapter II, Section 1]{Serre}. We include a proof for completeness.
+
+\begin{lemma}\label{lem:BTtree}
+$T$ is a tree in which every vertex has degree $4$.
+\end{lemma}
+
+\begin{proof}
+Take $L_0=\Z_3^2$. For a lattice class choose a matrix $A$
+whose columns are a basis of a representative, scaling so that
+$A$ is integral and $\overline A\ne0$ modulo $3$. Define
+\[
+             \delta([L])=v_3(\det A).
+\]
+A change of basis on the right belongs to $\GL_2(\Z_3)$ and
+preserves primitivity. Two primitive representatives of the same
+class differ, apart from this basis change, by a unit scalar.
+Thus $\delta$ is well defined and is the smallest determinant
+valuation among integral representatives. It is zero exactly at
+$[L_0]$.
+
+The index-three sublattices between $3L$ and $L$ correspond to the
+four lines $\ell$ of $L/3L$. In the chosen basis take an integral
+matrix $B_\ell$ with determinant of valuation one whose reduction
+has image $\ell$. For example, lift a basis of $\F_3^2$ starting
+on $\ell$ and multiply its second column by three. The four
+sublattices represented by $AB_\ell$ give distinct classes:
+a homothety between two of equal index has unit scalar. All
+neighbors arise this way.
+
+At depth zero all four products are primitive, of depth one.
+At positive depth $\overline A$ has rank one. Exactly one line,
+$\ker\overline A$, gives $\overline{AB_\ell}=0$.
+For this line the product is divisible by three but not by nine:
+its image contains $3A\Z_3^2$, which is not contained in
+$9\Z_3^2$. Dividing the matrix by three subtracts two from its
+determinant valuation, giving depth $\delta([L])-1$. For each
+other line the depth is $\delta([L])+1$. Iterating the unique
+decreasing step reaches the root. A vertex of maximal depth on
+a simple cycle would have two distinct predecessors. This proves
+connectedness and excludes cycles.
+
+\end{proof}
+
+The group $\Gamma$ acts on $T$ through $\rho$. Let $T'$ be obtained from $T$ by adding the midpoint of each edge as a new vertex. Then $T'$ is also a tree, and $\Gamma$ acts on it. We write $\xi_0=[\Z_3^2]$.
+
+\subsection{Stabilizers and orbits}
+
+\begin{lemma}\label{lem:BTO}
+The stabilizer of $\xi_0$ in $\Gamma$ is $O$.
+\end{lemma}
+
+\begin{proof}
+Let $g\in\Gamma_{\xi_0}$ have the lift $q$. Then $\varphi(q)\Z_3^2=c\,\Z_3^2$ for some $c\in\Q_3^\times$. Conjugation by $\varphi(q)$ preserves $\End(\Z_3^2)=\M_2(\Z_3)$ and its submodule $M^0$ of matrices of trace $0$. By \cref{lem:basis}, $g$ preserves $\Z_3^3$, that is, $g$ has entries in $\Z_3$. By \cref{prop:two} the entries of $g$ lie in $\Z[1/3]$. So they are integers, and $g\in O$.
+
+Conversely, let $g\in O$ have the lift $q$. Then $g$ preserves $\Z_3^3$, and conjugation by $\varphi(q)$ preserves $M^0$ and also $\Z_3\oplus M^0=\M_2(\Z_3)$. Hence $\End(\varphi(q)\Z_3^2)=\End(\Z_3^2)$. We claim that lattices with the same endomorphism ring lie in the same class. Let $\End(L)=\End(L')$. By elementary divisors, and after scaling, there is a basis $f_1,f_2$ of $L$ such that $f_1,3^df_2$ is a basis of $L'$, with $d\ge0$. The endomorphism of $L$ with $f_1\mapsto f_2$, $f_2\mapsto0$ preserves $L'$ only if $d=0$, and then $L'=L$. This proves the claim, and so $g$ fixes $\xi_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:transitive}
+$O$ acts transitively on the four neighbors of $\xi_0$.
+\end{lemma}
+
+\begin{proof}
+Let $g\in O$ have the lift $q$. By \cref{lem:BTO}, $\varphi(q)\Z_3^2=c\,\Z_3^2$ with $c=3^ku$, $k\in\Z$, $u\in\Z_3^\times$. After replacing $q$ by $3^{-k}q$, we may assume that $\varphi(q)\in\GL_2(\Z_3)$. Two such lifts differ by a rational number that is a unit in $\Z_3$. Hence the reduction of $\varphi(q)$ modulo $3$ defines an element of $\PGL_2(\F_3)$ that depends only on $g$, and we obtain a homomorphism $O\to\PGL_2(\F_3)$.
+
+If $g$ lies in the kernel, then $\varphi(q)$ is a scalar matrix modulo $3$, and conjugation by it is trivial on $M^0/3M^0$. By \cref{lem:basis} this means $g\equiv1\pmod3$. The entries of $g$ are $0$ or $\pm1$, and these are distinct modulo $3$, so $g=1$. The homomorphism is therefore injective. As $\abs{\PGL_2(\F_3)}=(3^2-1)(3^2-3)/2=24=\abs{O}$, it is an isomorphism.
+
+The neighbors of $\xi_0$ correspond to the lines in $\Z_3^2/3\Z_3^2=\F_3^2$, compatibly with the action of $\GL_2(\Z_3)$. Since $\PGL_2(\F_3)$ acts transitively on these lines, $O$ acts transitively on the neighbors.
+\end{proof}
+
+Let $n=i+j+k$, which is the pure quaternion that corresponds to $\ell_0=(1,1,1)$. By \cref{lem:lift}, $n$ is a lift of $z=R_{\ell_0}$. The matrix $\varphi(n)=I+J+IJ$ has entries in $\Z_3$ and determinant $3$. Therefore
+\[
+\xi_1=[\varphi(n)\Z_3^2]
+\]
+is a neighbor of $\xi_0$. As $n^2=-3$, the rotation $z$ interchanges $\xi_0$ and $\xi_1$. Let $\mu$ be the midpoint of the edge $\{\xi_0,\xi_1\}$.
+
+\begin{lemma}\label{lem:BTD}
+The stabilizer of $\xi_0$ and $\xi_1$ is $K$, and the stabilizer of $\mu$ is $D$.
+\end{lemma}
+
+\begin{proof}
+Let $t\in K$, and let $q$ be a lift of $t$. Since $t\ell_0=\pm\ell_0$, we have $qnq^{-1}=\pm n$. So $t$ maps $\xi_1$ to $[\varphi(q)\varphi(n)\Z_3^2]=[\varphi(n)\varphi(q)\Z_3^2]$, which is $[\varphi(n)\Z_3^2]=\xi_1$ by \cref{lem:BTO}. Hence $K$ lies in the stabilizer of $\xi_1$ in $O$. By \cref{lem:transitive} this stabilizer has order $24/4=6=\abs{K}$, and so it equals $K$. An element of $\Gamma$ that fixes $\mu$ preserves $\{\xi_0,\xi_1\}$. The elements that fix both ends form $K$, and those that interchange them form $zK$.
+\end{proof}
+
+\begin{lemma}\label{lem:BTorbits}
+Every pair $(\eta,\nu)$, where $\eta$ is a vertex of $T$ and $\nu$ is the midpoint of an edge of $T$ that contains $\eta$, has the form $(g\xi_0,g\mu)$ with $g\in\Gamma$.
+\end{lemma}
+
+\begin{proof}
+We first show that $\Gamma$ acts transitively on the vertices of $T$. Let $\eta\neq\xi_0$ be a vertex at distance $d$ from $\xi_0$ in $T$. Let $\xi'$ be the neighbor of $\xi_0$ on the path to $\eta$. By \cref{lem:transitive} there is $h\in O$ with $h\xi'=\xi_1$. Then $zh$ maps $\xi'$ to $\xi_0$, and so it maps $\eta$ to a vertex at distance $d-1$ from $\xi_0$. By induction on $d$, $\eta$ lies in the orbit of $\xi_0$.
+
+Now let $(\eta,\nu)$ be as in the lemma, and let $\{\eta,\eta'\}$ be the edge with midpoint $\nu$. Some element of $\Gamma$ maps $\eta$ to $\xi_0$, and then an element of $O$ maps the image of $\eta'$ to $\xi_1$. The product maps $(\eta,\nu)$ to $(\xi_0,\mu)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:BT}]
+Define $\Phi(gO)=g\xi_0$ and $\Phi(gD)=g\mu$. By \cref{lem:BTO,lem:BTD} this is well defined and injective. By \cref{lem:BTorbits} it is surjective, since every midpoint belongs to a pair as in that lemma. It is clearly $\Gamma$-equivariant. The edges of $X$ are the pairs $\{gO,gD\}$, and $\Phi$ maps them to the edges $\{g\xi_0,g\mu\}$ of $T'$. By \cref{lem:BTorbits} every edge of $T'$ is obtained in this way.
+\end{proof}
+
+\subsection{Transferring the descent to the coloring}
+The comparison gives an explicit depth on the subdivided graph.
+Assign $2\delta(v)$ to an old vertex and $\delta(v)+\delta(w)$
+to the midpoint of $\{v,w\}$. The midpoint has exactly one lower
+neighbor, namely the shallower endpoint. An old vertex other than
+the root has exactly one lower midpoint, on the edge toward its
+lattice predecessor. Thus we can propagate the local tables of
+\cref{sec:local} in this order. At each stage the shared involutions
+are already colored at the parent, and the extension rules of
+\cref{sec:global} maintain compatibility with every child.
+The fixed-vertex argument for Klein four-subgroups then gives
+the same coloring condition. The two constructions may select
+different colorings. They prove the same existence statement.
+
+\section{Finite computations}\label{app:computation}
+
+The proofs in this paper do not depend on the computations described here. Before the formalization, a Python program was used to compare the construction with a direct enumeration in exact integer and rational arithmetic. The coloring of \cref{prop:global} was computed for all old vertices $gO$ with $\hgt(g)\le5$ and the midpoints between them; these are $485$ old vertices and $484$ midpoints. Independently of the tree, the program enumerated all directions with norm $2^a3^b$ and $b\le10$. The two sets of $4849$ directions agree. Among them there are $10176$ orthogonal pairs and $3392$ orthogonal triples, and the computed coloring satisfies the condition of \cref{def:KS} on every triple. When the value of a single direction was changed, the program detected the change; this was tested for each of the $4849$ directions. Such a computation cannot prove \cref{thm:main}, because $S_3(6)$ is infinite.
+
+\begin{thebibliography}{99}
+
+\bibitem{BenZviMaReyes}
+M.~Ben-Zvi, A.~Ma and M.~Reyes, with an appendix by A.~Chirvasitu,
+\emph{A Kochen--Specker theorem for integer matrices and noncommutative spectrum functors},
+J. Algebra \textbf{491} (2017), 280--313.
+\href{https://doi.org/10.1016/j.jalgebra.2017.08.008}{doi:10.1016/j.jalgebra.2017.08.008};
+\href{https://arxiv.org/abs/1509.03618}{arXiv:1509.03618}.
+Numbered statements are cited from arXiv version 3.
+
+\bibitem{Bub}
+J.~Bub,
+\emph{Sch\"utte's tautology and the Kochen--Specker theorem},
+Found. Phys. \textbf{26} (1996), no.~6, 787--806.
+\href{https://doi.org/10.1007/BF02058633}{doi:10.1007/BF02058633}.
+
+\bibitem{Budroni}
+C.~Budroni, A.~Cabello, O.~G\"uhne, M.~Kleinmann and J.-\AA.~Larsson,
+\emph{Kochen--Specker contextuality},
+Rev. Modern Phys. \textbf{94} (2022), no.~4, 045007.
+\href{https://doi.org/10.1103/RevModPhys.94.045007}{doi:10.1103/RevModPhys.94.045007}.
+
+\bibitem{CortezMoralesReyes}
+I.~Cortez, C.~Morales and M.~Reyes,
+\emph{Minimal ring extensions of the integers exhibiting Kochen--Specker contextuality},
+J. Algebra Appl. (2025), 2542017.
+\href{https://doi.org/10.1142/S0219498825420174}{doi:10.1142/S0219498825420174};
+\href{https://arxiv.org/abs/2211.13216}{arXiv:2211.13216}.
+
+\bibitem{GodsilZaks}
+C.~D.~Godsil and J.~Zaks,
+\emph{Colouring the sphere},
+research report, 1988;
+\href{https://arxiv.org/abs/1201.0486}{arXiv:1201.0486} (2012).
+
+\bibitem{Havlicek}
+H.~Havlicek, G.~Krenn, J.~Summhammer and K.~Svozil,
+\emph{Colouring the rational quantum sphere and the Kochen--Specker theorem},
+J. Phys. A \textbf{34} (2001), no.~14, 3071--3077.
+\href{https://doi.org/10.1088/0305-4470/34/14/312}{doi:10.1088/0305-4470/34/14/312}.
+
+\bibitem{Kernaghan}
+M.~Kernaghan,
+\emph{The algebraic landscape of Kochen--Specker sets in dimension three},
+preprint, 2026,
+\href{https://arxiv.org/abs/2603.16988}{arXiv:2603.16988}, version 10.
+
+\bibitem{KochenSpecker}
+S.~Kochen and E.~P.~Specker,
+\emph{The problem of hidden variables in quantum mechanics},
+Indiana Univ. Math. J. \textbf{17} (1967), no.~1, 59--87.
+\href{https://doi.org/10.1512/iumj.1968.17.17004}{doi:10.1512/iumj.1968.17.17004}.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci., Springer, Cham, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Meyer}
+D.~A.~Meyer,
+\emph{Finite precision measurement nullifies the Kochen--Specker theorem},
+Phys. Rev. Lett. \textbf{83} (1999), no.~19, 3751--3754.
+\href{https://doi.org/10.1103/PhysRevLett.83.3751}{doi:10.1103/PhysRevLett.83.3751}.
+
+\bibitem{Peres}
+A.~Peres,
+\emph{Two simple proofs of the Kochen--Specker theorem},
+J. Phys. A \textbf{24} (1991), no.~4, L175--L178.
+\href{https://doi.org/10.1088/0305-4470/24/4/003}{doi:10.1088/0305-4470/24/4/003}.
+
+\bibitem{RadinSadun}
+C.~Radin and L.~Sadun,
+\emph{On 2-generator subgroups of $\mathrm{SO}(3)$},
+Trans. Amer. Math. Soc. \textbf{351} (1999), no.~11, 4469--4480.
+\href{https://doi.org/10.1090/S0002-9947-99-02397-1}{doi:10.1090/S0002-9947-99-02397-1}.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Trees},
+Springer-Verlag, Berlin, 1980.
+\href{https://doi.org/10.1007/978-3-642-61856-7}{doi:10.1007/978-3-642-61856-7}.
+
+\end{thebibliography}
+
+\end{document}

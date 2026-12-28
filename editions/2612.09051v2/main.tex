@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Tae Coshida}
+\fancyhead[R]{\small\itshape\shortname}
+\fancyfoot[L]{\footnotesize Preprint \(\cdot\) v2}\fancyfoot[C]{\small\thepage}
+\author{Tae Coshida\\[-1pt]{\small Independent Researcher}\\[-2pt]{\small\href{https://orcid.org/0009-0005-8592-8389}{ORCID 0009-0005-8592-8389}}}
+\date{\small Second edition \(\cdot\) 28 December 2026 \(\cdot\) Preprint}
+\raggedbottom
+\usepackage{microtype}
+\usepackage{booktabs}
+\setlength{\headheight}{15pt}
+\hypersetup{pdfauthor={Tae Coshida},pdfdisplaydoctitle=true,pdftitle={One homology deck for any finite list of finite abelian groups}}
+\newcommand{\shortname}{One homology deck, many groups}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Deck}{\mathcal D}
+\newcommand{\M}{M_2^{\mathrm{deck}}}
+\newcommand{\HH}{\widetilde H}
+\title{One homology deck for any finite list\\ of finite abelian groups}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each size of a nonempty proper vertex subset of a simplicial complex,
+record the multiset of graded reduced integral homology groups of the induced
+subcomplexes, forgetting the vertex labels and the correspondences
+between subsets. We prove that any finite nonempty list of finite abelian groups
+can occur as the first homology of rational two-dimensional trees with
+one common record. For $s$ cyclic factors with a total budget of $B$
+binary digits, $1+5s+9B$ vertices suffice. In particular, on
+$36t^2+37t+1$ vertices one record admits $2^t$ group types of the
+same order, even after specifying the kernel sizes of multiplication
+by $2,4,\ldots,2^t$. Every proper induced subcomplex in the construction
+has torsion-free homology. For each $n\ge22$, a single such record on
+$n$ vertices admits at least $2^{\lfloor(n-2)/5\rfloor}-1$ distinct
+cyclic groups. The construction separates two requirements. Conditional
+exchanges of vertices preserve the distribution of triangle counts,
+while every nonzero relation among triangle boundaries modulo a prime
+must use every vertex.
+\end{abstract}
+
+\section{What the deck remembers}
+
+A \emph{rational $2$-tree} on $[n]=\{1,\ldots,n\}$ has the complete
+graph as its $1$-skeleton, has dimension two and has vanishing reduced
+rational homology. These are the two-dimensional members of the family
+studied by Kalai \cite{Kalai}. Their integral first homology can be
+nontrivial. How much can one learn about it from all proper induced
+subcomplexes if only the homology of each subcomplex is retained?
+
+For $S\subseteq[n]$ let $X[S]$ contain exactly the faces of $X$ contained
+in $S$. Write $[G]$ for an isomorphism type, respecting the grading
+when present. Define
+\[
+ \Deck_j(X)=\{\!\{[\HH_*(X[S];\Z)]: |S|=j\}\!\},\qquad
+ \Deck(X)=(\Deck_j(X))_{1\le j<n}.
+\]
+The braces denote a multiset. The deck omits inclusion data, labels and
+matching across sizes. Keeping labels would change the question
+completely: for $n>3$, each labeled triple reveals whether it is a
+triangle through its first homology. We also do not ask for isomorphic
+vertex-deleted subcomplexes, as in combinatorial reconstruction.
+
+\begin{theorem}\label{many}
+Given any finite nonempty list of finite abelian groups, for every sufficiently large $n$ there are
+rational $2$-trees on a common set of $n$ vertices, all with the same deck, whose
+first homology groups realize the list. All their nonempty proper
+induced subcomplexes have torsion-free integral homology.
+\end{theorem}
+
+Here is a uniform size bound. We allow a cyclic factor of order one.
+\begin{theorem}\label{quant}
+Fix $s\ge1$, integers $k_i\ge1$ for $0\le i<s$, and $B=\sum_i k_i$.
+For every
+\[
+ n\ \ge\ 1+5s+9B,
+\]
+there is a single deck of rational $2$-trees on $n$ vertices realizing
+every group $\bigoplus_{i=0}^{s-1}\Z/D_i\Z$ with $1\le D_i<2^{k_i}$.
+All proper cards are torsion-free.
+\end{theorem}
+
+For comparison, the first version \cite{first} required $k_i\ge2$ and
+$1+s+14B+\min\{12s(s-1),6m\}$ vertices, where $m$ is the least power
+of two at least $16s$. The saving on that range is at least $6s$.
+For two two-bit factors the sufficient size drops from 83 to 47.
+A one-bit slot can only encode the trivial group. The improvement
+comes from routing each sum through all the digits in a single path.
+The path records a digit of its own word once and reads each foreign
+digit twice with opposite signs. The two readings cancel in the group
+presentation but remain distinguishable in the boundary matrix.
+
+To count all possible groups for a fixed deck, write
+\[
+ \M(n)=\max_{\mathcal A}\#\{[H_1(X;\Z)]: X\text{ a rational $2$-tree on }
+ [n],\ \Deck(X)=\mathcal A\}.
+\]
+\begin{theorem}\label{cyc}
+One deck realizes all cyclic orders $1\le D<2^k$ with torsion-free proper
+cards when $k\ge2$ and $n\ge6k+2$, or when $k\ge4$ and $n\ge5k+2$.
+Consequently
+\[
+ \M(n)\ge 2^{\lfloor(n-2)/5\rfloor}-1\qquad(n\ge22).
+\]
+\end{theorem}
+
+\begin{corollary}\label{hidden}
+For $t\ge1$ and $n\ge36t^2+37t+1$ a single deck with torsion-free
+proper cards realizes $2^t$ pairwise nonisomorphic groups $G$ satisfying
+\[
+ |G|=2^{4t^2},\qquad |\ker(2^h:G\to G)|=2^{2th}\quad(0\le h\le t).
+\]
+Here the endomorphism is multiplication by $2^h$.
+\end{corollary}
+
+\paragraph{Relation to earlier constructions.}
+Newman \cite{Newman} constructs small complexes with prescribed torsion
+using binary expansions, and Booms, Erman and Yang \cite[Section 3]{BEY}
+give related constructions for flag complexes. Our objective is to
+vary a group while keeping the entire deck fixed. We make no claim of
+an optimal vertex cost for realizing one group.
+
+The simultaneous realization theorem in \cite[Theorem 2.1]{Coshida}
+controls a common intersection and choices of exchanged faces. Its
+construction illustrates why the deck requirement is additional.
+In dimension two, take a fixed input with a nontrivial target group and
+a sufficiently large vertex set. The direct program uses a bounded
+prefix for this input. At a vertex unused by the program, the incident
+nonroot edges are eliminated by root triangles and no nonroot triangle
+uses that vertex. Deleting it retains the same reduced presentation,
+hence the same torsion. Such padding cannot give torsion-free proper
+cards. In the construction below even a vertex added to increase the
+size occurs in the support of every nonzero modular relation. In turn,
+we do not prescribe the intersection or minimize exchange distances.
+
+For the hypergraph of triangles the joint counts of subset size and
+number of induced triangles are the coefficients of the vertex-induced
+subhypergraph polynomial studied in \cite[(2.2)]{Tadesse}. We will
+ensure that these counts suffice for our deck. For a different,
+stronger observation involving vertex-deleted hypergraphs and for
+Kocay's examples, see \cite{CO}.
+
+\section{A criterion for torsion-free cards}
+Choose a root $o$. Project the integral cycle lattice of the complete
+graph onto its nonroot edge coordinates. This is an isomorphism:
+a cycle supported on the star at $o$ vanishes, and the formal boundary
+of $ouv$ gives the unit vector of $uv$. The triangle used for this
+argument need not be a face. The same argument works over any field.
+
+Write $[uv]=-[vu]$ for the oriented generator of a nonroot edge.
+The triangles $ouv$ and $uvw$ impose, respectively,
+\[
+ [uv]=0,\qquad [uv]+[vw]=[uw].
+\]
+The cokernel of the projected boundary map is $H_1$, and its kernel
+is $H_2$. We specify a collection of \emph{retained} nonroot edges.
+For every other nonroot edge $uv$ include $ouv$, eliminating $[uv]$.
+We call these the ordinary root triangles.
+Any further root triangles will be specified explicitly. All edges are
+present throughout. Only the triangles specified are included.
+
+\begin{lemma}\label{support}
+Suppose there are $\binom{n-1}{2}$ triangles and $H_1(X;\Z)$ is finite.
+Then $X$ is a rational $2$-tree. Its proper cards are torsion-free if
+and only if for each prime $\ell$ every nonzero relation over $\F_\ell$
+among the triangle boundaries has support meeting every vertex.
+Here the support is the union of triangles with nonzero coefficient.
+Under this condition, for $1\le |S|=j<n$ the only possibly nonzero
+reduced integral homology is
+\[
+ \HH_1(X[S];\Z)\cong\Z^{\binom{j-1}{2}-f_X(S)},\qquad
+ f_X(S)=\#\{\text{triangles contained in }S\}.
+\]
+\end{lemma}
+\begin{proof}
+The full projected matrix is square with finite cokernel, so its
+columns are independent over $\Q$. Since the complex has dimension
+two, this proves rational acyclicity together with connectivity.
+
+Fix $S$ and choose any root $r\in S$, which need not equal $o$.
+Projection $P_r$ on the nonroot edge coordinates identifies
+$Z_1(K_S;\Z)$ with $\Z^{\binom{j-1}{2}}$ by the star argument above,
+where $K_S$ is the complete graph on $S$. If $M_S=P_r\partial_2^{X[S]}$,
+then
+\[
+ H_1(X[S];\Z)=Z_1(K_S;\Z)/\operatorname{im}\partial_2^{X[S]}
+ \cong \operatorname{coker} M_S,\qquad
+ H_2(X[S];\Z)=\ker M_S .
+\]
+A rational relation among the columns would be a relation of actual
+triangle boundaries, since $P_r$ is injective on cycles. Extending its
+triangle coefficients by zero gives the same boundary relation on the
+full complex. Thus $M_S$ has full column rank. In particular $H_2=0$,
+and the nonempty complete graph gives $\HH_0=0$.
+
+There are $f_X(S)$ nonzero Smith entries. A prime divides one of them
+exactly when the column rank drops modulo that prime. Again the
+projection is injective on cycles over the field, so this is precisely
+a nonzero boundary relation supported in $S$. Such a relation extends
+by zero. Conversely a relation of actual boundaries missing a vertex
+is a relation on its deletion, since every triangle in its support
+lies there. This compares relations, without asserting injectivity on
+homology or identifying two different root projections. It applies
+also when the omitted vertex is $o$. Subtracting the number of
+columns from the number of rows gives the asserted free rank.
+\end{proof}
+
+\section{Binary digits with a common triangle-count distribution}
+
+\paragraph{A digit.}
+Use different vertices $a,b,c,d,z$ at each digit. There is a set
+$Z$ of readout vertices containing $z$. For now one may take $Z=\{z\}$.
+Any extra readout vertices lie outside all digit vertex sets. For a bit $\epsilon=0$ put $(H,J)=(c,d)$ and for $\epsilon=1$
+put $(H,J)=(d,c)$. Retain the edges with generators
+\[
+ \begin{gathered} p=[cd],\quad R=[ab],\quad A_H=[aH],\quad B_J=[bJ],\\
+ L_u=[au],\quad X_c(u)=[cu],\quad X_d(u)=[du]\quad(u\in Z).\end{gathered}
+\]
+Include the triangles
+\[
+ abc,\quad abd,\quad cdz,\qquad acu,\quad adu,\quad abu\quad(u\in Z),
+\]
+where $abc,abd,cdz$ are fixed faces of the digit, independent of $u$.
+All faces are unordered subsets. The first two contain $a,b$ with a
+digit endpoint, the third contains neither private vertex, and each
+remaining face contains a readout and at least one private vertex.
+These are distinct, including at $u=z$. Set $A_h=[ah]$ and $B_h=[bh]$
+for $h=c,d$. Since $B_H=A_J=[bu]=0$, the relations read
+\[
+ R+B_h=A_h,\qquad A_h+X_h(u)=L_u,\qquad
+ R=L_u,\qquad X_c(z)-X_d(z)=p .
+\]
+It follows that $A_H=R$, $B_J=-R$, $X_H(u)=0$ and $X_J(u)=R$.
+Thus $R=-p$ for a zero bit and $R=p$ for a one bit. In particular
+\begin{equation}\label{bit}
+                X_c(u)=\epsilon p\qquad(u\in Z).
+\end{equation}
+All eliminations have unit coefficients. The $4+3|Z|$ variables and
+$3+3|Z|$ relations leave one free generator $p$.
+
+\paragraph{Doubling.}
+Here $C,D$ are local vertex names. For consecutive digits with endpoints $c,d$ and $C,D$, respectively,
+use a vertex $w$. The edges $cC,dD,cw,dw$ must be eliminated. Retain
+$dC,cD,wC,wD$ and include
+\[
+             cdC,\quad cdD,\quad Cdw,\quad wcD,\quad CwD .
+\]
+For $cdC$ we have $p+[dC]=[cC]=0$, so $[Cd]=p$.
+Likewise $[cD]=p+[dD]=p$. The next two give $[Cw]=[wD]=p$,
+and the last gives $[CD]=2p$. In each word, use this step between
+successive digits in increasing order of significance, without wrapping
+around. The new generator is solved for with coefficient one, even
+in characteristic two.
+
+\begin{lemma}\label{swap}
+Suppose that no further nonroot face uses $a,b$ of any digit and
+that both edges from each nonroot vertex outside
+$\{a,b,c,d\}\cup Z$ to $a,b$ are eliminated. Then changing any
+selection of bits in the constructions below preserves
+the multiset of $f_X(S)$ at each subset size.
+\end{lemma}
+\begin{proof}
+The private vertices $a,b$ occur outside their digit only in symmetric
+pairs of ordinary root triangles. For each changed digit interchange
+the membership of $a,b$ in $S$ precisely when $o\in S$ and exactly one
+of $c,d$ belongs to $S$. This is a size-preserving involution because
+the triggering data are unchanged. In particular, each $obu$ is
+an ordinary root triangle, present for both bits because $bu$ is
+eliminated. The triangle $abu$ is a different, nonroot face.
+
+The only faces that change with the bit are the pair $oaJ,obH$.
+Their contributions match under the interchange. Without a trigger, either the root is absent or $I_c=I_d$, so
+the two root contributions are respectively zero or
+$(I_a+I_b)I_c$ for either bit. When triggered, the combined
+contribution of $acu,adu,obu$ is $(I_a+I_b)I_u$, where $I$ denotes
+membership. Each of $abu,abc,abd$ uses both private vertices. For a nonroot vertex outside $\{a,b,c,d\}\cup Z$, both edges to $a,b$
+are eliminated. The corresponding ordinary root faces thus occur in
+pairs, or in all four combinations between two private pairs. The edge
+$ab$ is retained, and no later list, ear or doubling uses $a,b$.
+This accounts for all their incident triangles. Hence simultaneous interchanges
+preserve the count. The rule depends on $S$ and need not induce
+a simplicial isomorphism. When Lemma~\ref{support} applies on both
+sides, the matched cards have only one possibly nonzero reduced group,
+free of the same rank. This proves equality of graded decks in that
+case.
+\end{proof}
+
+\section{A single cyclic group}
+\begin{proof}[Proof of Theorem~\ref{cyc}]
+Write $D=\sum_{i=0}^{k-1}\epsilon_i2^i>0$. Use one digit per bit with
+$Z_i=\{z_i\}$. Besides the root take a center $q$. Form a cyclic list
+by concatenating the blocks below in order of increasing $i$.
+Indices in the table are taken modulo $k$, but there are only $k-1$
+doubling steps.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\hline
+Range & Doubling vertex $w_i$ & Block $i$ & Base size\\
+\hline
+$k\ge2$ & fresh for each $i$ & $(d_i,w_i,c_i,z_i)$ & $6k+2$\\
+$k\ge4$ & $z_{i-1}$ & $(c_i,z_i,d_{i+3})$ & $5k+2$\\
+\hline
+\end{tabular}
+\end{center}
+In the first row $w_{k-1}$ is also included. Insert any extra vertices
+immediately after $z_0$. Retain all spokes $qv$ to list vertices and
+add the triangle $qvv'$ for each consecutive pair including the closing
+pair. Add $oqc_0$ to set $[qc_0]=0$.
+
+\paragraph{Incidences.}
+The only retained edges along the list are $c_i z_i$. For the first
+row, the two edges at $w_i$ along the list and $z_i d_{i+1}$ are all
+eliminated. In the second row, the index offsets from $z_j$ to digit
+endpoints are $0$ for its own digit, $1$ for required zero edges of
+doubling, $2$ for possible retained edges of doubling, and $3$ for the
+outgoing zero edge of the list. These are distinct for $k\ge4$.
+The step $d_{i+3}c_{i+1}$ has offset $-2$, neither zero nor adjacent.
+To see this at the endpoint $k=4$, the list before padding is
+\[
+ c_0,z_0,d_3,\ c_1,z_1,d_0,\ c_2,z_2,d_1,\ c_3,z_3,d_2.
+\]
+The only retained doubling edges between a $d$ and a $c$ are
+$d_i c_{i+1}$ and $c_i d_{i+1}$ for $0\le i<k-1$. In contrast,
+the retained edges of offset two have type $z$ to $c$ or $z$ to $d$,
+namely $z_{i-1}c_{i+1}$ and $z_{i-1}d_{i+1}$. Hence equality of
+offsets modulo four does not cause a coincidence of edges.
+The $d_{i+3}$ occur once each. Inserting vertices replaces a zero step
+by zero steps. The two doubling triangles without $w_i$ are distinguished
+by their consecutive digits and repeated digit. Of the three using
+$w_i$, two span those digits and one contains both next endpoints.
+In the second row $z_{i-1}\ne z_{i+1}$, so this last triangle is also
+distinct from the digit triangles. The remaining new faces use $q$.
+
+\paragraph{Presentation.}
+For a list of length $L$, the numbers of variables and relations after
+ordinary root eliminations are
+\[
+          7k+4(k-1)+L,\qquad 6k+5(k-1)+L+1 .
+\]
+They agree for every $L$, including after padding. Each ordinary root
+triangle accounts for one more generator and one more relation, so the
+total number of triangles is $\binom{n-1}{2}$. Starting at the fixed
+spoke, solve $[qv']=[qv]+[vv']$ around the list. Only the closing
+relation remains after eliminating the spokes. By \eqref{bit} it is
+\[
+          0=\sum_{\rm list}[vv']=\sum_i\epsilon_i2^i p_0=D p_0 .
+\]
+Thus $H_1\cong\Z/D\Z$.
+
+\paragraph{Support.}
+In a modular relation, orient the list triangles consistently. Each
+spoke except the fixed one equates the coefficients of consecutive
+triangles. Cutting the cycle at the fixed spoke leaves a connected
+chain, so these coefficients all equal $\lambda$. If $\lambda=0$,
+the fixed spoke and the unit eliminations for the digits and doublings
+leave no relation, and the ordinary root columns are independent.
+Thus a nonzero relation uses the center and the entire list.
+
+For each digit, orient the relations from $acz,adz$ as
+$A_h+X_h(z)-L_z=0$ and the one from $abz$ as $R+[bz]-L_z=0$
+before eliminating $[bz]$. Neither $c_i z_i$ nor $d_i z_i$ belongs to
+a doubling face, by the preceding offset check in the compact case
+and by freshness of $w_i$ in the other case.
+Adding the $cz,dz$ rows cancels the contribution from $cdz$.
+The sum of the first two coefficients is therefore $\pm\lambda$.
+The $az$ row forces a nonzero coefficient at $abz$, and $bz$ then
+forces one at $obz$. This includes both private vertices and the root.
+Lemma~\ref{support} and Lemma~\ref{swap} prove the common-deck claim
+of Theorem~\ref{cyc}. Taking $k=\lfloor(n-2)/5\rfloor$ proves its bound.
+\end{proof}
+
+\section{One path per cyclic factor}
+\label{paths}
+Number the digits from $0$ to $B-1$, consecutively within each word
+and in order of increasing significance. Write $i(t)$ for the owner
+of digit $t$. All indices of digit pairs below are reduced modulo $B$,
+and indices of word pairs modulo $s$. Doublings never wrap around.
+
+\subsection{Vertices and readouts}
+Besides $o$, use the following disjoint sets. Put $h=n-1-5s-9B$.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Role & Vertices & Number\\ \midrule
+Digit and doubling & $a_t,b_t,c_t,d_t,z_t,w_t$ & $6B$\\
+Readout pairs & $l_t,r_t$ & $2B$\\
+Centers and hubs & $q_j,u_j$ & $2s$\\
+Word pairs & $x_i,y_i$ & $2s$\\
+Separators & one per digit, one per word, $h$ extra & $B+s+h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the digits of Section 3, including leading zeros, with
+\[
+ L_{tj}=l_{t+j},\quad R_{tj}=r_{t+j},\qquad
+ Z_t=\{z_t\}\cup\bigcup_{j=0}^{s-1}\{L_{tj},R_{tj}\}.
+\]
+In particular the owner's auxiliary pair is included. For each $t$,
+the pairs are distinct since $s\le B$. For fixed $j$ the pairs are a
+permutation of the entire supply. Use $w_t$ to double to the next
+digit of the same word when it exists. Even the last $w_t$ will occur
+on every path. Writing $P_i$ for the first generator of word $i$,
+the digit in position $b$ of this word now has $p_t=2^b P_i$.
+
+\subsection{The paths and the two uses of a hub}
+Call the vertices other than $o$, the private $a_t,b_t$, the centers
+and the hubs the public vertices. For each $j$, order the separators
+starting with the word separator of $j$. Immediately after each
+separator insert the indicated string. In the digit rows suppress $t$
+on $c,d,z,w$ and write $L=L_{tj}, R=R_{tj}$.
+\[
+\begin{array}{lll}
+\toprule
+\text{separator}&\text{string}&\text{sum of oriented steps inside}\\ \midrule
+t,\ i(t)=j &(c,z,L,R,w,d)&[cz]=\epsilon_t p_t\\
+t,\ i(t)\ne j &(L,c,R,z,w,d)&-[cL]+[cR]=0\\
+\text{word }i &(x_i,y_{i+j})&0\\
+\text{extra}&\text{empty}&0\\ \bottomrule
+\end{array}
+\]
+Each public vertex occurs exactly once. Append $u_j$ after the last
+string. For the resulting sequence $v_1,\ldots,v_M,u_j$ retain the
+$M$ spokes $q_jv_b$, include $oq_jv_1$, and add the triangles
+$q_jv_bv_{b+1}$ for $1\le b\le M$, where $v_{M+1}=u_j$.
+
+Two further families of triangles complete the construction.
+\begin{enumerate}
+\item For each $i,j$ retain $x_i y_{i+j}$ and add $x_i u_i y_{i+j}$.
+Both sides at the hub are eliminated. Thus the step has value zero,
+but its triangle will force $u_i$ into the support of a relation.
+\item For each $j$ order all centers as $q_{i_1},\ldots,q_{i_s}$ with
+$i_1=j$. Retain every $q_i u_j$. Add
+$q_{i_b}u_j q_{i_{b+1}}$ for $b<s$ and $o q_{i_s}u_j$.
+All center-to-center edges are eliminated, so
+\[
+ [q_j u_j]=[q_{i_2}u_j]=\cdots=[q_{i_s}u_j]=0
+\]
+when $s>1$. For $s=1$ the root face alone gives the same endpoint.
+\end{enumerate}
+Complete the complex by the ordinary root triangles of Section 2.
+
+\paragraph{Incidence check.}
+The word bases are distinct since $(i,j)\mapsto(i,i+j)$ is bijective.
+The spokes to public vertices, the center--hub edges and the word
+bases have disjoint types. No step involving a separator or ending at
+the terminal hub is retained as a step edge. Within a digit string,
+the only retained steps are those displayed in the sum column.
+Indeed $w_t$ has retained doubling edges only to the next digit,
+$z_t$ has no retained edge to an auxiliary pair, and no edge between
+two auxiliary vertices is retained. Readouts at different digits use
+different digit endpoints. These facts also separate the triangles:
+a path face has one center and at least one public vertex, whereas a
+nonroot face in the chain of centers has two centers. Consecutive
+pairs on each path are distinct. The word triangles have a hub and
+two word vertices. The remaining nonroot faces are precisely the
+digit and doubling faces. The extra root faces fix distinct retained
+edges. Thus the recipe counts actual faces without multiplicity.
+
+\subsection{The presentation and the support of relations}
+\begin{proof}[Proof of Theorem~\ref{quant}]
+Count retained variables minus relations after ordinary root
+elimination. The digits contribute $B$ and the doublings $-(B-s)$.
+Each word base and each center--hub edge has a corresponding equation
+in the two families above. At each center the $M$ public spokes
+give $M$ path equations and one initial condition. The net count
+is $B-(B-s)-s=0$, giving $\binom{n-1}{2}$ triangles in all.
+
+Solve the word bases and center--hub edges first. Along path $j$,
+\[
+ [q_jv_{b+1}]=[q_jv_b]+[v_bv_{b+1}],\qquad [q_jv_1]=0.
+\]
+The terminal value is zero. By the table and \eqref{bit}, the residual
+equation is $D_jP_j=0$. Every preceding substitution had a unit pivot,
+so this is an integral diagonal presentation of the required group.
+
+Work now over $\F_\ell$ and orient each path consistently. At every
+interior public spoke the two incident path coefficients agree, so
+the whole path has one coefficient $\lambda_j$. The first spoke fixes
+the coefficient of its root triangle up to sign. The last step uses
+$q_j u_j$, which starts the chain through all centers. Along that
+chain the center--hub rows propagate the coefficient up to sign,
+including onto the terminal root triangle. No other path ends at
+$u_j$. Each word base occurs in just one path and its own word
+triangle, forcing the latter's coefficient up to sign as well.
+If all $\lambda_j$ vanish, the remaining digit and doubling columns
+are independent by their unit eliminations, and the ordinary root
+columns are independent. Hence a nonzero relation has some
+$\lambda_j\ne0$.
+
+That path covers every public vertex. Its center chain covers every
+center and the root, and its word bases force all hubs. It remains
+to reach the private vertices at every digit. For an owned digit put
+$v=z_t$. Adding the $c_tv,d_tv$ rows cancels $c_td_tz_t$ and leaves
+one path contribution of value $\pm\lambda_j$. For a foreign
+digit take $v=L_{tj}$. Only path $j$ uses $c_tv$ and none uses $d_tv$.
+Indeed the auxiliary pairs for this digit are distinct, and reuse
+at a different digit changes the endpoint. In either case orient
+$a_tc_tv,a_td_tv$ as in Section 4. Their coefficients sum to
+$\pm\lambda_j$. The $a_tv$ row therefore forces a nonzero coefficient
+on $a_tb_tv$, reaching both private vertices. This argument holds
+even in characteristic two. Lemma~\ref{support} now applies.
+The paths, chains and word triangles never use private vertices
+and are independent of the bits. Lemma~\ref{swap} supplies the
+size-preserving matching of all proper cards.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+Write the groups as sums of cyclic factors. Pad the shorter lists with
+factors of order one and take at least one column even for a list of
+trivial groups. For each column choose $k_i\ge1$ large enough to encode
+its largest order. This fixes one box of orders for the entire list. For every size above the bound choose its common
+deck by Theorem~\ref{quant} once and for all. For each entry take a
+witness from that deck for the corresponding tuple. Repeated entries
+may use the same witness, since there is no distinctness condition.
+\end{proof}
+
+\section{What remains hidden at fixed order}
+\begin{proof}[Proof of Corollary~\ref{hidden}]
+For $x\in\{0,1\}^t$ put $b_i=i+x_i$ for $0\le i<t$.
+Take two cyclic $2$-groups for each $i$, with orders
+\[
+                 2^{2t-b_i},\qquad 2^{2t+b_i}.
+\]
+Their direct sum over $i$ has the stated order. Every exponent is
+at least $t$, giving $2^h$ kernel elements per factor for $h\le t$.
+The elementary divisors recover the multiset of the $b_i$ by taking
+absolute deviations of the exponents from $2t$ and halving each
+multiplicity. Since $b_i\le i+1\le b_{i+1}$ whenever both occur,
+sorting recovers the sequence and hence $x$.
+
+For the two slots use lengths $2t-i+1$ and $2t+i+2$ respectively.
+These cover both bit choices with strict inequality in
+Theorem~\ref{quant}. Thus $s=2t$ and $B=t(4t+3)$, as required.
+\end{proof}
+
+For $t=1$ this gives $\Z/4\oplus\Z/4$ and $\Z/2\oplus\Z/8$
+on one deck at every $n\ge74$. Both groups have four elements
+annihilated by two. Multiplication by four distinguishes them.
+The example illustrates why specifying a finite initial segment of
+kernel sizes differs from specifying the entire sequence. The optimal
+size for this ambiguity and the growth of $\log \M(n)$ remain open
+in this construction.
+
+\section*{Verification and provenance}
+The Lean 4 development uses integral simplicial chains on complexes
+with complete graph. In \href{https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/multi/CommonFamily.lean}{\texttt{multi/CommonFamily.lean}},
+the declarations in \texttt{OB.Rim.Joint} named
+\texttt{rational\_family}, \texttt{simultaneous} and \texttt{hidden}
+correspond to Theorems~\ref{many}, \ref{quant} and Corollary~\ref{hidden}.
+The two ranges of Theorem~\ref{cyc} are treated in
+\texttt{long/FullCyclic.lean} and \texttt{universal/CyclicDeck.lean}.
+The formal proof cuts and restores columns and tests the response
+at each vertex. The row argument above gives a direct account of
+the support condition. The first version's bound is recovered by
+\texttt{quantitative}. Reproduction uses \texttt{bash verification/multi.sh}
+in the \href{https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87}{source snapshot} with Lean 4.37.1.
+
+The research was human-directed. AI systems generated constructions,
+proofs, formalizations and text and assisted with literature searches
+and checks. This revision replaces the two layouts of \cite{first}
+and adds the fixed-order result. The formal checks concern the encoded
+statements. No human peer review is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{first} T. Coshida. One homology deck for any finite list of
+finite abelian groups. \href{https://hexagonmath.org/2612.09051v1}{Hexagon 2612.09051v1} (2026), CC BY 4.0.
+\bibitem{BEY}
+C. Booms, D. Erman and J. Yang.
+Characteristic dependence of syzygies of random monomial ideals.
+\href{https://arxiv.org/abs/2007.13914}{arXiv:2007.13914}.
+\bibitem{CO}
+J. Cooper and U. Okur.
+Polynomial reconstruction problem for hypergraphs.
+\href{https://arxiv.org/abs/2312.16152}{arXiv:2312.16152}.
+\bibitem{Coshida}
+T. Coshida.
+Simultaneous realization of finite abelian groups and optimal
+face-exchange distances in simplicial complexes.
+\href{https://hexagonmath.org/2612.08098v1}{Hexagon 2612.08098v1} (2026).
+\bibitem{Kalai}
+G. Kalai. Enumeration of $\Q$-acyclic simplicial complexes.
+\emph{Israel J. Math.} \textbf{45} (1983), 337--351.
+\bibitem{Newman}
+A. Newman. Small simplicial complexes with prescribed torsion in homology.
+\href{https://arxiv.org/abs/1707.09271}{arXiv:1707.09271}.
+\bibitem{Tadesse}
+Y. Tadesse. Using edge-induced and vertex-induced subhypergraph
+polynomials. \href{https://arxiv.org/abs/1303.4520}{arXiv:1303.4520}.
+\end{thebibliography}
+\end{document}
+

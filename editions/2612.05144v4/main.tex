@@ -1,0 +1,1386 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=26mm]{geometry}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems},pdfauthor={Tae Coshida}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\setcounter{secnumdepth}{0}
+\raggedbottom
+% Version label.
+\makeatletter
+\def\ps@plain{\let\@mkboth\@gobbletwo
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\normalfont\small Version 4, Preprint\quad\textbar\quad\thepage\hfil}
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\lefthyphenmin=3
+\righthyphenmin=3
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Universality and sharp imbalance thresholds\\in fixed-alphabet line-sum systems}
+\author{Tae Coshida}
+\date{Version 4, Preprint, 28 December 2026 \\
+\small Prior published version: \href{https://doi.org/10.5281/zenodo.25466797}{10.5281/zenodo.25466797} \\
+\small Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the axis-line-sum matrices on grids of a fixed alphabet size
+\(q\) as dimension \(D\) varies. Two different sharp thresholds emerge.
+For primitive integer circuits, let \(H\) and \(m\) be the largest
+and smallest nonzero magnitudes. The critical ratio \(H/m\) is three
+for \(q=3\), and \((r+1)/r\) for \(q\ge4\), where
+\(r=\lfloor(q-1)/2\rfloor\). Below the threshold the primitive height
+is bounded by two or one, respectively; at equality the extremal height
+is \(2^{2^{\Theta(D)}}\) for each fixed alphabet. We determine the
+least dimension with a critical primitive circuit: four for \(q=3\),
+and three for every \(q\ge4\). In three dimensions, every reduced
+rational ratio \(p/s\ge1\) is attained with alphabet size \(p+s\)
+(the ratio-one binary case is immediate). For \(q\ge5\) the least
+critical support size in dimension three is \(\Theta(q)\).
+These finite-dimensional statements are separate from the quantitative
+height-growth bounds. Separately, the
+masked line-sum systems realize every finite homogeneous integer
+linear system if and only if \(q\ge3\): one mask and a fixed set of
+readout cells give a bijection of solutions over every abelian group,
+including a generator-preserving isomorphism of integral
+presentations. A deterministic signed-row construction gives an explicit
+logarithmic bound on the dimension in terms of the matrix encoding.
+Consequently every finitely generated abelian group occurs as a
+masked transpose cokernel for \(q\ge3\), whereas for \(q=2\) only the
+trivial group and the infinite cyclic group occur. We distinguish
+universality, which allows signed sums, from the magnitude control
+needed for the circuit theorem. Companion Lean declarations certify
+the core results and explicit bounds, with the scope of formalization
+and derived asymptotics specified in the paper.
+\end{abstract}
+
+\section{1. Imbalance and primitive height}
+Write \([q]=\{0,\ldots,q-1\}\). The matrix \(A_{q,D}\) has one column
+for each point of \([q]^D\) and one row for each axis line, with a one
+at every incident point and zeros elsewhere. Each line varies a single
+coordinate over all \(q\) symbols. We take \(D\ge1\). An array belongs to the kernel precisely when all of its line sums are zero.
+A
+\textbf{primitive circuit} is a nonzero integer array in this kernel
+whose entries have greatest common divisor one and whose support is
+inclusion-minimal among nonzero rational kernel elements. The support
+condition is equivalent to the rational kernel on that support being a
+line. Indeed, two independent solutions there would allow cancellation
+at some nonzero coordinate. Ranks over \(\mathbb Q\) and \(\mathbb R\)
+agree for these matrices.
+
+Define \[
+m(g)=\min_{g(x)\ne0}|g(x)|,\qquad H(g)=\max_x|g(x)|,\qquad
+\kappa(g)=H(g)/m(g).
+\]
+
+For each fixed \(q\ge3\), define
+\[
+ \rho_q=\begin{cases}
+ 3 & q=3,\\
+ (r+1)/r,\quad r=\lfloor(q-1)/2\rfloor & q\ge4 .
+ \end{cases}
+\]
+Let \(F_q(D)\) be the largest \(H(g)\) among primitive circuits of
+\(A_{q,D}\) with \(\kappa(g)=\rho_q\), with default value zero for
+an empty class. Define \(M_q(D,K)\) analogously with \(\kappa(g)\le K\).
+Each support contributes at most two primitive circuits. Indeed, a
+rational multiple of a primitive integer vector can be integral only
+if the denominator in lowest terms divides every entry.
+
+\textbf{Theorem 1.} For every fixed \(q\ge3\) the following hold.
+\begin{enumerate}
+\item If \(1\le K<\rho_q\), then \(M_3(D,K)\le2\) for \(q=3\),
+and \(M_q(D,K)=1\) for \(q\ge4\).
+\item The equality class is nonempty for all sufficiently large \(D\), and
+\[
+ \log_2\log_2 F_q(D)=\Theta(D).
+\]
+For every real \(K\ge\rho_q\), the same estimate holds for \(M_q(D,K)\).
+\end{enumerate}
+For example, the thresholds for \(q=3,4,5,6,7\) are respectively
+\(3,2,3/2,3/2,4/3\). For every \(q\ge5\) the threshold is strictly below two.
+All asymptotic constants may depend on \(q\).
+The explicit sufficient dimensions in Sections 2--9 control the
+quantitative height-growth constructions, without claiming their
+optimality. Section~\hyperref[sec:hia]{1A} determines the least dimension
+for nonemptiness alone.
+
+\textbf{Strict inequality for \(q\ge4\).}
+On a line where the counts of positive and negative entries differ, the
+smaller count \(s\) is positive and \(2s+1\le q\). Equality of total
+positive and negative magnitudes gives \(sH\ge(s+1)m\).
+Thus \(H/m\ge1+1/s\ge\rho_q\). Below this ratio, the sign array itself
+has zero line sums. It is supported on the circuit, so all nonzero
+magnitudes are equal and primitivity makes them one.
+The product of \(D\) copies of \((1,-1,0,\ldots,0)\) attains one.
+On its support each line through a nonzero point has just two allowed
+positions, forcing alternating signs and determining the array from
+one value. \(\square\)
+
+\textbf{Strict inequality for \(q=3\).}
+Write \(m=m(g)\) and set
+\(h(x)=\operatorname{sgn}(g(x))\lfloor|g(x)|/m\rfloor\). A line with two
+nonzero entries has opposite entries, so rounding preserves its sum. On
+a line with three nonzero entries, after changing the overall sign and
+reordering, the equation has the form \(a+b=c\) with positive integers.
+Since \(m\le a,b\) and \(c<3m\), both summands are below \(2m\) and
+\(2m\le c<3m\). Rounding gives \(1+1=2\). Thus \(h\) is a nonzero
+integer kernel element on the same support. It is a rational multiple of
+\(g\), and that multiple is integral by primitivity. At any coordinate
+of magnitude \(m\) the multiple is \(1/m\). Hence \(m=1\), proving the
+claim. The same proof applies to matrices with at most three nonzeros
+per row, all in \(\{-1,1\}\), by absorbing the row signs. At equality the line type \((3,3,-6)\) with global minimum \(m=2\) rounds to \((1,1,-3)\). Proposition 7 at \(n=0\) provides a circuit where this line type occurs up to sign and permutation: otherwise rounding would preserve every line, forcing \(m=1\) by the preceding argument. \(\square\)
+
+For the ternary construction in Sections 2--7 write \(C=\mathbb Z/3\mathbb Z\),
+\(A_D=A_{3,D}\), and \(F(D)=F_3(D)\). We use the constants
+\[
+ A=24\cdot3^{10},\qquad B=32\cdot3^{10},\qquad D_0=2A+B=4\,723\,920.
+\]
+Section 8 treats \(q\ge4\). Section 9 gives the common upper bound.
+Sections 10--12 give the independent universality threshold.
+This second part concerns the whole supported kernel, rather than
+one primitive generator. Universality alone does not preserve
+the magnitudes of individual coordinates:
+a zero-line-sum lift may contain signed sums of the selected values.
+The two parts therefore exhibit complementary properties of the same
+fixed-alphabet geometry, rather than deriving one threshold from the other.
+\subsection{Related work}\label{related-work}
+
+The pairwise ratios of a fixed circuit occur in {[}DHNV, Definitions
+2.6--2.7 and (5){]}. Maximizing them over the pairs in its support gives
+our \(\kappa(g)\). Ekbatani, Natura and Végh {[}ENV, Definition 1.1{]}
+distinguish the maximum of this ratio over all circuits from the maximum
+primitive height. A fixed ratio alone imposes little restriction on an
+arbitrary rational line. For example, \((t,t+1,3t)\) is primitive and
+has ratio three for every positive integer \(t\). The specific family of
+full line-sum matrices matters here. The elementary rounding argument
+above is related to the gap in the circular flow spectrum of signed
+cubic graphs studied by Schubert and Steffen {[}SS{]}: the circular flow
+number of a signed cubic graph is either three or at least four. With
+minimum magnitude normalized to one, the circular parameter equals one
+plus the ratio used here. Our setting instead allows zero entries and
+arbitrary numbers of occurrences of each variable; support minimality
+and primitivity force the original magnitudes to be small.
+
+For the same ternary matrices, Houlberg {[}H, Theorem 3{]} reports
+\(\log_2\max_g\kappa(g)=\Theta(D2^D)\). Since \(m(g)\ge1\), this already
+gives doubly exponential unrestricted heights. In the construction of
+{[}H, Section 2.2, Definition 5{]}, the input and output retain their
+absolute ratio under primitive normalization. A gain greater than three
+therefore gives a circuit outside the class defining \(F(D)\). The
+question here is how large the \emph{smallest} nonzero entry can become
+while the largest stays exactly three times as large.
+
+The reconstruction of a zero-line-sum array from its binary face appears
+in {[}P, (1), Proposition 9{]}. The determinant argument and the use of
+an additional axis have close precedents in {[}H, Lemmas 4 and 6{]}.
+Potapov and Taranenko {[}PT, Section 3, Theorems 5--6{]}, using a
+trifferent-code existence theorem attributed there to Körner and Marton {[}KM{]},
+use ternary codes separating every triple to count vertices of the
+polytope of nonnegative arrays with line sums one. Our colorings must
+keep certain triples unseparated in \textbf{every} coordinate, separate
+all other triples somewhere, and isolate specified subsets. The
+construction below addresses these simultaneous requirements. The transportation universality results of De Loera and Onn {[}DO1, DO2{]} allow varying side lengths in three-way tables; their statements do not provide the simultaneous fixed-alphabet, controlled-ratio and logarithmic-dimension guarantee used below. The polystochastic vertices considered by Taranenko {[}T{]} have no nonzero supported zero-line-sum perturbation, whereas the support of a circuit carries a one-dimensional kernel. The comparison is
+with the cited results and carries no claim of exhaustive priority.
+
+
+\paragraph{Universality and addressing.}
+The coordinate bijections in {[}DO1{]} apply to rational transportation
+polytopes and their integer points. Petrovi\'c, Thoma and Vladoiu
+also obtain correspondences on integer kernels, Graver bases and
+circuits in almost three-uniform hypergraphs {[}PTV, Theorem 3.2{]},
+for matrices without zero rows or columns. These are not the same
+constraint geometry as a fixed-alphabet Cartesian power with all
+axis lines. Here we allow forbidden cells and homogeneous equations
+over arbitrary abelian groups. The integral presentation, with its
+specified generator classes, is part of the comparison; an isomorphism
+of free integer kernels alone need not detect torsion.
+
+The qualitative logarithmic dimension bound for bounded-width
+relations can also be obtained from classical superimposed codes
+{[}KS{]} and the binary face formula. After introducing fresh signed
+copies and negations, the relations may be taken to be zero sums of
+at most three distinct variables. Assign the variables distinct binary
+addresses such that no address support is contained in a union of up to
+three other supports. The face fixing to zero all positions outside a
+row's union selects exactly the variables of that row among the
+assigned addresses. Pinning all unassigned anchors to zero gives
+the corresponding equations by the face formula. Independent
+fair bits give such an address family of length logarithmic in
+the variable count by a union bound. This is a synthesis of established
+ideas, not a priority claim for qualitative logarithmic realization.
+The explicit construction in Sections 10--12 uses deterministic paired
+codes with separate dimension costs for variables, rows and slots,
+and handles arbitrary signed row width and repeated occurrences.
+
+\input{hia-main.tex}
+
+\section{2. A system of zero sums}\label{a-system-of-zero-sums}
+
+Fix an integer \(n\ge0\). Use distinct labels in the sets \[
+E_0=\{a,b,c\},\qquad E_i=\{r_i,s_i\}\ (1\le i\le n),\qquad
+P=\{u,v\},\qquad V=\{\ast,0,\ldots,n\}.
+\] Call the members of the \(E_i\) and \(P\) \textbf{ordinary
+positives}, and call the members of \(V\) \textbf{vertices}. For each
+ordered pair of distinct vertices \(i,j\) add an \textbf{arm} \(b_{ij}\)
+with tail \(i\) and head \(j\). The full label set \(L\) has \[
+M=|L|=(2n+5)+(n+2)+(n+2)(n+1)=(n+3)^2
+\] members. The following subsets of \(L\) will be called rows. These
+are auxiliary equations on label weights, distinct from the lines of the
+ambient array.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Row & Indices \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\{\ast\}\cup E_0\), \(\{\ast\}\cup P\) & Both rows \\
+\(\{0,e,p\}\) & \(e\in E_0,\ p\in P\) \\
+\(\{i,u,e\}\) & \(1\le i\le n,\ e\in E_i\) \\
+\(\{i-1\}\cup E_i\) & \(1\le i\le n\) \\
+\(\{i,u,b_{ij}\}\) & \(i,j\in V,\ i\ne j\) \\
+\end{longtable}
+
+There are \(M+1\) rows. Call those without arms the \textbf{core rows}.
+For distinct vertices put \[
+Q_{ij}=\{i,j,b_{ij},b_{ji}\}.
+\] We call \(Q_{ij}\) a square. Its role is to control sums involving
+two vertices.
+
+Set \(t=2^n\), \(m=2t\) and define the integer weights \[
+\begin{aligned}
+w(e)&=3t-2^{n-i} &&(e\in E_i,\ 0\le i\le n),\\
+w(u)&=w(v)=3t,\qquad w(\ast)=-6t,\\
+w(i)&=-6t+2^{n-i} &&(0\le i\le n),\\
+w(b_{ij})&=-w(i)-3t &&(i,j\in V,\ i\ne j).
+\end{aligned}
+\] Each row has sum zero by substitution, and each square has sum
+\(-6t=-3m\). Two vertices by themselves would contribute more than
+\(3m\) in magnitude. The two arms restore the desired bound whenever
+both vertices occur.
+
+\textbf{Lemma 2.} Over \(\mathbb Q\) or \(\mathbb Z\), any assignment
+\(z\) summing to zero on all rows equals \(\delta w\), where
+\(\delta=z(u)-z(e_n)\) for any \(e_n\in E_n\).
+
+\textbf{Proof.} Subtracting the rows through vertex \(0\) makes \(z\)
+constant on \(E_0\) and on \(P\). Similarly each \(E_i\) has a common
+value \(x_i\). Write \(p=z(u)\). The rows at \(\ast\) yield \(3x_0=2p\),
+and the rows at vertex \(i-1\) give \(2x_i=p+x_{i-1}\) for
+\(1\le i\le n\). Thus \(p-x_i=2^{n-i}\delta\), including the case
+\(n=0\). Substituting \(x_0=p-2^n\delta\) gives \(p=3t\delta\). The rows
+then determine each vertex and arm as asserted. In particular
+\(w(u)-w(e_n)=1\). \(\square\)
+
+\section{3. Which triples can be
+separated?}\label{which-triples-can-be-separated}
+
+A coloring \(c:L\to C\) is \textbf{admissible} if every core row uses at
+most two colors and if each unordered pair of vertices obeys the
+following rule. Normally \(b_{ij},b_{ji}\) copy \(i,j\) respectively.
+They may exchange these colors if \(c(u)\in\{c(i),c(j)\}\). This rule
+ensures that all arm rows and squares also use at most two colors. Call
+a triple of distinct labels \textbf{prescribed} if contained in a row or
+a square. Call a triple \textbf{rainbow} if its three colors are
+distinct.
+
+We need a family of admissible colorings fulfilling three types of
+demands, with a possibly different coloring for each demand.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Separate each distinct pair of labels.
+\item
+  For every row \(R\) and \(x\notin R\), give \(x\) a color absent from
+  \(R\).
+\item
+  Make each unprescribed triple rainbow.
+\end{enumerate}
+
+\textbf{Lemma 3.} Each demand has an admissible witness.
+
+\textbf{Proof for pairs and rows.} Binary colorings of the ordinary
+positives and vertices always obey the core constraints. With direct arm
+colors, two labels can be distinguished by giving their representatives
+different colors, where an arm is represented by its tail and all other
+labels represent themselves. The only collision is among a vertex and
+its outgoing arms. Give the common tail color \(0\), give the head of
+one arm in the pair color \(1\), and exchange the colors for that arm
+and its reverse. All other ordinary positives and vertices have color
+\(0\). The other label still has color \(0\).
+
+For a row \(R\), let \(i\) be its unique vertex. Its only possible arm
+has tail \(i\). If the representative of \(x\) lies outside \(R\), color
+only that representative \(1\) and use direct arms. Otherwise
+\(x=b_{ij}\) for some \(j\ne i\). Color only \(j\) by \(1\) among the
+vertices and ordinary positives and exchange just that pair of arms. The
+arm in \(R\), if present, differs from \(x\) and still has color \(0\).
+
+\textbf{Proof for triples.} All unspecified ordinary positives and
+vertices below have color \(0\), and all arms copy their tails except
+for stated exchanges. A vertex is counted as its own tail. We split by
+the number of ordinary positives in the triple.
+
+\textbf{Three ordinary positives.} If two occur together in no core row,
+give those two colors \(1,2\). Every core row sees at most one of them.
+Otherwise inspection of the row list places the triple in \(E_0\cup P\)
+or makes it \(E_i\cup\{u\}\) for some \(i\ge1\). The triple \(E_0\) is
+prescribed. In a mixed triple in \(E_0\cup P\), give the two members of
+the same group colors \(1,2\), the remainder of that group color \(1\),
+and vertex \(\ast\) color \(1\). The other group is all \(0\), so the
+rows through \(0\) are safe. For \(E_i\cup\{u\}\) give the two members
+of \(E_i\) colors \(1,2\) and vertex \(i-1\) color \(1\). Only the row
+\(\{i-1\}\cup E_i\) sees both positive colors.
+
+\textbf{Two ordinary positives.} If they share no core row, give them
+colors \(1,2\) as before. Otherwise the core rows containing this pair
+have a unique vertex \(h\). The following table assigns \(h\) color
+\(1\), keeps the other vertices at \(0\), and specifies all nonzero
+ordinary positives. In every case the pair uses \(1,2\) and
+\(c(u)\in\{0,1\}\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pair
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vertex \(h\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Assignment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Two members of \(E_0\) & \(\ast\) & Give them \(1,2\) and the third
+member \(1\). \\
+\(u,v\) & \(\ast\) & Give \(u,v\) colors \(1,2\). \\
+\(e\in E_0,\ p\in P\) & \(0\) & Give both members of \(P\) color \(1\)
+and \(e\) color \(2\). \\
+\(u,e\) with \(e\in E_i,\ i\ge1\) & \(i\) & Give \(u,e\) colors
+\(1,2\). \\
+Both members of \(E_i,\ i\ge1\) & \(i-1\) & Give them \(1,2\). \\
+\end{longtable}
+
+To check the table, any core row seeing both \(1\) and \(2\) among its
+positives has vertex \(h\) and no positive of color \(0\). Any row at
+\(h\) seeing \(2\) among its positives also has no positive of color
+\(0\). All other rows use at most two colors. A third label with tail
+different from \(h\) has color \(0\) with the direct assignment. Vertex
+\(h\) itself would make the triple prescribed. For an arm with tail
+\(h\), exchange its pair to give it color \(0\), which is permitted
+since the endpoint colors are \(1,0\).
+
+\textbf{One ordinary positive \(p\).} For distinct tails give the two
+tails colors \(1,2\), with all ordinary positives at \(0\). Suppose both
+tails are \(i\). If \(p=u\), a vertex and an outgoing arm would give a
+prescribed row. For two outgoing arms give their distinct heads colors
+\(1,2\) and exchange both pairs, leaving \(i\) and \(u\) at \(0\).
+
+For \(p\ne u\) choose one of the two labels that is an arm \(b_{ij}\).
+We give \(p\) color \(1\), \(u\) color \(0\), and the two endpoints
+colors \(0,2\) in a suitable order. If \(p\in E_k\), color all of
+\(E_k\) by \(1\). Only vertex \(k\) must avoid color \(2\), so put \(2\)
+on an endpoint different from \(k\). If \(p=v\), only \(\ast\) and \(0\)
+must avoid \(2\) when the other ordinary positives are \(0\). If the
+endpoints are precisely \(\ast,0\), give \(\ast\) color \(0\), vertex
+\(0\) color \(2\), and all of \(E_0\) color \(2\). The rows at \(\ast\)
+then use \(\{0,2\}\) or \(\{0,1\}\), and each row at vertex \(0\) uses
+at most two colors. In all cases exchange the chosen pair. The other
+label with tail \(i\) retains the tail color.
+
+\textbf{No ordinary positives.} Give all ordinary positives a single
+common color, which leaves all vertices unrestricted. Three distinct
+tails can receive three different colors directly. With a single tail
+\(i\), give \(i\) and the positives color \(0\), give the heads of two
+selected arms colors \(1,2\), and exchange both pairs. The third label
+stays at \(0\).
+
+For tails \(i,i,j\) with \(i\ne j\), suppose one of the two labels at
+\(i\) is an arm to \(k\ne j\). Assign \(i,j,k\) colors \(0,1,2\)
+respectively, put the positives at \(0\), and exchange just the pair
+between \(i\) and \(k\). Otherwise the labels at \(i\) are \(i,b_{ij}\).
+The third label lies in their square unless it is \(b_{jk}\) for
+\(k\notin\{i,j\}\). In this last case give \(i,j,k\) colors \(0,1,2\),
+put all positives at \(1\), and exchange both pairs \(ij,jk\). The three
+labels now have colors \(0,1,2\). This exhausts the cases. \(\square\)
+
+\section{4. A short family of
+colorings}\label{a-short-family-of-colorings}
+
+\textbf{Lemma 4.} All demands can be met by a list of \[
+s=3^{10}(6j+2),\qquad j=\lfloor\log_2(n+3)\rfloor+1
+\] admissible colorings.
+
+\textbf{Proof.} Choose a tape \(T\in C^L\) uniformly, giving the labels
+independent proposed colors. We first define a retraction \(\rho\) from
+tapes to admissible colorings. The colors on \(V\cup\{u\}\) stay fixed.
+Use the following blocks, each with fixed labels and free labels.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Block & Fixed labels & Free labels \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Base & \(\ast,0,u\) & \(E_0\cup\{v\}\) \\
+Level \(i\), \(1\le i\le n\) & \(i-1,i,u\) & \(E_i\) \\
+Pair \(\{i,j\}\subseteq V\), \(i\ne j\) & \(i,j,u\) & \(b_{ij},b_{ji}\) \\
+\end{longtable}
+
+In each block keep all proposals if their restriction to the block
+extends to \emph{some} admissible coloring of \(L\). Otherwise reset the
+free labels of the base or a level to \(T(u)\), and reset an arm pair to
+the direct endpoint colors. The free parts form a partition of the
+labels outside \(V\cup\{u\}\). The extension tests refer only to the
+input restrictions, so no order of processing is needed.
+
+Every row lies in a single block with all its free labels controlled by
+that block. Every arm rule is also internal to one block. If proposals
+are retained then the witnessing extension certifies each corresponding
+constraint. After a reset, a row sees only the colors of \(u\) and its
+vertex, and reset arms are direct. Thus \(\rho(T)\) is admissible. An
+admissible tape passes every test, proving the retraction property. This
+is a finite existence argument with no running-time estimate for the
+extension tests.
+
+\textbf{Forcing a demand with eleven symbols.} A partial assignment on a
+set of tape positions forces a demand if every completion succeeds after
+applying \(\rho\). For \(x\) fixed by the retraction put \(S_x=\{x\}\),
+and for a free label let \(S_x\) be its whole block. Agreement on
+\(S_x\) with an admissible coloring \(c\) gives \(\rho(T)(x)=c(x)\),
+since \(c\) witnesses extendibility. Define \(\eta(x)\) to be \(x\) for
+a fixed label, \(u\) for a free ordinary positive, and the tail for an
+arm. Then \(\eta(x)\) is fixed and belongs to \(S_x\). Whether proposals
+are kept or reset, \[
+T(x)=T(\eta(x))\quad\Longrightarrow\quad \rho(T)(x)=T(\eta(x)).
+\]
+
+Any two dependency sets \(S_x,S_y\) have union of size at most eleven.
+Indeed, the only possible seven-element set is the base block, every
+other nonsingleton has size five, and all nonsingletons contain \(u\).
+Without the base block the union has size at most nine. The dependencies
+of the labels in any one row or square lie in a single block.
+Consequently, for a pair or a row and an outsider, agreement with a
+witness from Lemma 3 on at most eleven positions suffices. The same
+reasoning covers a triple whose three dependency sets have union of size
+at most eleven.
+
+Suppose now that a triple \(x,y,z\) of distinct labels has \[
+|S_x\cup S_y\cup S_z|>11.
+\] Choose the order so that \(x\) is free, taking a label with the base
+block as its dependency set if possible. Such a free label exists, and
+neither \(S_y\) nor \(S_z\) can then be the base block. Otherwise two
+labels would have the same block, contrary to the displayed inequality.
+In particular \(|S_y\cup S_z|\le9\). Also \(x\notin S_y\cup S_z\),
+because a free label belongs only to its own block.
+
+Set \(h=\eta(x)\). The three labels \(h,y,z\) are distinct. If \(h=y\),
+then \(S_y=\{h\}\subseteq S_x\) and the original union lies in two
+dependency sets, a contradiction. The same holds if \(h=z\). If
+\(h,y,z\) were prescribed, \(S_y\cup S_z\) would be contained in a
+single block, again giving a union of size at most eleven with \(S_x\).
+Thus Lemma 3 supplies an admissible \(c\) with \(c(h),c(y),c(z)\)
+distinct. Require agreement with \(c\) on \(S_y\cup S_z\cup\{h\}\) and
+set \(T(x)=c(h)\). These conditions are consistent and use at most
+\(9+2=11\) positions. The implication above gives \(\rho(T)(x)=c(h)\),
+while \(\rho(T)(y)=c(y)\) and \(\rho(T)(z)=c(z)\). This proves the
+forcing assertion.
+
+\textbf{Color symmetry.} For any permutation \(\pi\) of the three
+colors, \[
+\rho(\pi\circ T)=\pi\circ\rho(T).
+\] Indeed, admissibility is invariant under renaming colors. Applying
+\(\pi\) or \(\pi^{-1}\) to an extension proves that the same blocks pass
+the test, and copying a color commutes with \(\pi\). Satisfaction of a
+demand is also invariant. For any nonvacuous demand a forcing assignment
+must use at least two colors. Otherwise it could be completed to a
+constant tape, which is admissible and fails the demand. The six
+permutations therefore give six different assignments on the same set of
+\(r\le11\) positions, since a permutation fixing two colors fixes all
+three. The corresponding sets of completions are disjoint. Each has
+\(3^{M-r}\) members, so the success probability is at least \[
+6\cdot 3^{-r}\ge 6\cdot3^{-11}=2\cdot3^{-10}.
+\] Vacuous demands succeed with probability one. The exponent ten in the
+probability bound follows from counting disjoint events. The forcing
+argument above uses up to eleven positions.
+
+\textbf{Simultaneous coverage.} Count ordered indices, including vacuous
+demands for repeated labels, prescribed triples and insiders. The count
+is \[
+N=M^2+(M+1)M+M^3=M(M+1)^2\le 2(n+3)^6\le 2^{6j+1}.
+\] Use the weaker floor \(p=3^{-10}\) to keep the sample length simple.
+For \(s\) independent tapes, the probability that at least one demand is
+missed is at most \[
+N(1-3^{-10})^s\le \exp(\ln N-s/3^{10})\le e^{-1}<1.
+\] Here \(\ln N\le(6j+1)\ln 2\le6j+1\). A successful list therefore
+exists. \(\square\)
+
+Fix such a list \(c_1,\ldots,c_s\). Its words \(a(x)=(c_b(x))_{b=1}^s\)
+are distinct by pair separation. For masks \(S_b\subset C\) of size at
+most two, define the active labels \[
+U(S)=\{x\in L:\ c_b(x)\in S_b\text{ for every }b\}.
+\] Every row \(R\) occurs as \textbf{exactly} such a set. Take
+\(S_b=c_b(R)\). The size bound holds by admissibility, and for each
+outsider some coloring excludes its color from the image. This
+simultaneous choice is consistent even when one coloring excludes
+several outsiders.
+
+\section{5. Controlling all overlaps}\label{controlling-all-overlaps}
+
+\textbf{Lemma 5.} For every collection of masks as above, \[
+\sum_{x\in U(S)}w(x)=0
+\quad\text{or}\quad
+m\le\left|\sum_{x\in U(S)}w(x)\right|\le3m.
+\]
+
+\textbf{Proof.} Write \(U=U(S)\). Every triple in \(U\) is prescribed,
+since a rainbow coordinate would require three allowed colors. In each
+coloring the multiset of colors on two vertices equals that on the
+corresponding two arms. Therefore \[
+i,j\in U \quad\Longleftrightarrow\quad b_{ij},b_{ji}\in U
+\qquad(i\ne j).
+\] If two vertices are present their whole square is present, and any
+third label together with those vertices must belong to that square.
+Thus \(U\) is precisely the square and its sum is \(-3m\).
+
+Assume there is at most one vertex. For \(|U|\ge3\), a triple containing
+an arm cannot lie in a square, because it would contain both arms and
+force both vertices. Hence it must be the unique arm row of that arm. No
+fourth label can extend this triple, as replacing one of the other two
+labels would produce a different triple containing the same arm. The sum
+in this case is zero.
+
+With no arms and at most one vertex, the only prescribed triple of
+ordinary positives is \(E_0\). If all three occur, there is no fourth
+ordinary positive, and any vertex present must be \(\ast\) because a
+pair from \(E_0\) occurs only at \(\ast\). The sum is then \(3m\) or
+zero. With precisely two ordinary positives and a vertex, a prescribed
+triple is a full three-element row or consists of \(\ast\) and two
+elements of \(E_0\). Its sum is respectively zero or \(-m\).
+
+Finally the empty sum is zero. Ordinary positives and arms have weights
+in \([m,3m/2]\), and vertex magnitudes lie in \([5m/2,3m]\). A positive
+pair sums to a value in \([2m,3m]\), and a mixed pair has magnitude in
+\([m,2m]\). This covers every remaining set. \(\square\)
+
+\section{6. Four-axis boxes and support
+minimality}\label{four-axis-boxes-and-support-minimality}
+
+For \(a\in C\) let \(v_a\) take values \(0,1,-1\) at \(a,a+1,a+2\)
+respectively, with subscripts and arguments read modulo three. Define \[
+P_a(y)=\prod_{r=1}^4 v_a(y_r),\qquad
+q_a=(a+1,a+1,a+2,a+2)\in C^4.
+\] Each \(P_a\) has zero line sums, vanishes on words containing all
+three symbols, and satisfies \(P_a(q_b)=\mathbf 1_{a=b}\).
+
+\textbf{Lemma 6.} If \(h:C^4\to\mathbb Q\) has zero line sums and
+vanishes on words containing all three symbols, then \[
+h=\sum_{a\in C}h(q_a)P_a.
+\] The formula also holds over \(\mathbb Z\).
+
+\textbf{Proof.} Fix \(a\) and restrict to nonconstant words in
+\(\{a+1,a+2\}^4\). Adjacent such words differ in one place, and their
+three common coordinates must use both symbols. The third completion
+contains all three symbols. Thus \(h\) changes sign across each edge, as
+does \(P_a\). The graph is connected. Indeed, the positions of \(a+2\)
+form a nonempty proper subset of four positions. Every such subset can
+be reduced to a singleton by deletions, and any two distinct singletons
+are connected through their union. Since \(P_a(q_a)=1\), the formula
+holds here, and the other two powers vanish. Varying \(a\) covers all
+two-symbol words. Subtract the displayed sum from \(h\). The difference
+vanishes except possibly on constant words, where a line through each
+such word forces the value to be zero. \(\square\)
+
+A word \(\alpha\in C^s\) defines a box on \((C^4)^s\) by \[
+B_\alpha(y)=\prod_{b=1}^s P_{\alpha_b}(y_b),\qquad
+q_\alpha=(q_{\alpha_1},\ldots,q_{\alpha_s}).
+\] Now set \[
+f(y)=\sum_{x\in L} w(x) B_{a(x)}(y).
+\] The block coordinates are simply \(4s\) ordinary ternary axes. Every
+box, hence \(f\), has zero sum on every axis line.
+
+For a block \(y_b\), the surviving colors are
+\(S_b=C\setminus\{y_{b,1},\ldots,y_{b,4}\}\). If the block is constant,
+both surviving powers equal \(+1\) because the exponent is even. If it
+uses two symbols, its unique surviving power is \(+1\) or \(-1\). Three
+symbols kill every power. All surviving boxes therefore have the same
+sign at \(y\). Lemma 5 applies to give \(f(y)=0\) or
+\(m\le |f(y)|\le3m\). At \(q_{a(x)}\) the value is exactly \(w(x)\)
+because the label words are distinct. Thus a probe for any single member
+of \(E_0\) attains the minimum, and the probe for \(\ast\) attains the
+maximum in absolute value. Since \(w(u)-w(e_n)=1\), the array is
+primitive.
+
+Conversely, \textbf{every mask} of size at most two can be realized with
+positive sign on all survivors. A singleton \(\{a\}\) uses \(q_a\), a
+pair uses the constant word in the omitted symbol, and the empty mask
+uses any word containing three symbols. In particular the masks
+\(c_b(R)\) from Section 4 give a point \(y_R\) where precisely the boxes
+of \(R\) survive with value \(1\). Hence \(f(y_R)=0\) for each row.
+
+\textbf{Proposition 7.} For every \(n\ge0\) the array \(f\) is a
+primitive circuit in \[
+d(n)=4s=A\lfloor\log_2(n+3)\rfloor+B
+\] dimensions, with \(m(f)=2^{n+1}\) and \(H(f)=3\cdot2^{n+1}\). Every
+integer kernel element supported on its support is an integer multiple
+of \(f\).
+
+\textbf{Proof.} It remains to prove the assertion about all supported
+solutions. Take any rational kernel array \(g\) with
+\(\operatorname{supp}(g)\subseteq\operatorname{supp}(f)\). A point
+having a block containing all three symbols kills every box, so \(g\)
+vanishes there. With all other blocks fixed, Lemma 6 applies to each
+four-axis slice of \(g\). Successively evaluating at probes in earlier
+blocks preserves both hypotheses for the remaining blocks. Iteration
+yields the full expansion \[
+g(y)=\sum_{\alpha\in C^s}g(q_\alpha)B_\alpha(y).
+\] For a word \(\alpha\) absent from the chosen label words,
+\(f(q_\alpha)=0\) and thus \(g(q_\alpha)=0\). Consequently \(g\) has an
+expansion over just the label words, with coefficients
+\(z(x)=g(q_{a(x)})\). At each row point \(y_R\) we now have \[
+0=g(y_R)=\sum_{x\in R}z(x).
+\] Lemma 2 implies \(z=\delta w\), so \(g=\delta f\). If \(g\) is
+integral the probe values are integers and \(\delta=z(u)-z(e_n)\) is
+integral. This proves support minimality and the integer assertion. The
+dimension formula follows by substituting \(s\) from Lemma 4. In
+particular, \(n=0\) gives a primitive circuit with \(m=2\) and \(H=6\). \(\square\)
+
+\section{7. Passing to every sufficiently large
+dimension}\label{passing-to-every-sufficiently-large-dimension}
+
+\textbf{Padding.} Adding an axis with slices
+\((f,-f,0,\ldots,0)\) preserves all line sums and nonzero magnitudes, and keeps
+the same greatest common divisor. A rational kernel element supported
+there must have slices \((h,-h,0,\ldots,0)\) by the new line sums, where \(h\) is
+supported on \(f\) and satisfies all original line sums. Thus circuit
+minimality and the integer multiple property persist.
+
+The same argument applies to any \(q\ge3\).
+
+\textbf{Ternary lower bound.} For \(D\ge D_0\), put \(k=\lfloor(D-B)/A\rfloor-2\ge0\).
+Take
+\(n=2^k\). Since \(2^k+3\le2^{k+2}\), \[
+d(2^k)\le A(k+2)+B\le D.
+\] Apply Proposition 7 and repeat the additional-axis construction
+\(D-d(2^k)\) times. This gives
+\[
+ m=2^{2^k+1},\qquad H=3\cdot 2^{2^k+1}.
+\]
+In particular \(\log_2\log_2 F_3(D)\ge k\). \(\square\)
+
+\section{8. The construction for four or more symbols}
+Let \(q\ge4\), \(r=\lfloor(q-1)/2\rfloor\), and
+\(\ell(t)=\lceil\log_2 t\rceil\) for positive integers \(t\).
+Fix \(n\ge0\). We work with \(R=n+1\) equations on \(V=n+2\)
+variables \(b,x_0,\ldots,x_n\),
+\[
+ r x_0-(r+1)b=0,\qquad
+ x_{i+1}+x_{i+1}-x_i-b=0\quad(0\le i<n).                 \tag{1}
+\]
+Expand the first equation into \(2r+1\le q\) occurrences with
+coefficients \(+1,-1\). Each of the others has four occurrences.
+Assign consecutive slots \(j\in[q]\) to the terms in each row,
+with the remaining slots empty. Even equal terms occupy distinct slots.
+
+The first equation fixes \(x_0\) once \(b\) is given. Each following
+equation halves the difference from \(b\). Thus the rational solutions
+form a line, generated by the positive integers
+\[
+ b=r2^n,\qquad x_i=b+2^{n-i}\quad(0\le i\le n).          \tag{2}
+\]
+Since \(x_n-b=1\), this vector is primitive. We must enforce (1) on an
+array while keeping every nonzero magnitude between \(b\) and \(x_0\).
+
+\textbf{Lemma 8.} There is a primitive circuit with nonzero magnitudes
+exactly the values in (2) in dimension
+\[
+ 10+\ell(q)+\ell(R)+\ell(V).
+\]
+
+\textbf{Proof.} We first describe how a single row can expose each of
+its terms at a separate point. We then use additional axes to match
+each term to the variable that occurs there. A final axis imposes
+these matches by requiring zeros at intersections.
+
+\subsection{A four-axis array for a single row}
+Suppose \(F\) has zero line sums. Choose one axis \(i\), suppress
+the other coordinates, and add an axis \(z\) using a pivot \(a\in[q]\).
+The new array has entries
+\[
+ L(i,a)=F(i),\qquad
+ L(j,j)=-F(j),\quad L(a,j)=F(j)\quad(j\ne a),
+\]
+and zero elsewhere. The \(i\)-sums are zero by construction. The
+\(z\)-sums cancel in pairs for \(i\ne a\), and for \(i=a\) the sum
+is the original line sum. Every other line is zero or a signed copy
+of an old line.
+
+An allowed set of cells is lifted by the same rule, copying the
+allowed status independently of signs. Every zero-line-sum array on
+this lifted set is determined by its slice \(z=a\). In fact the
+\(z\)-line through \((j,a)\) forces the diagonal value at \((j,j)\)
+and the \(i\)-line then forces the value at \((a,j)\).
+The initial slice itself obeys all original line equations.
+
+Start from a row \(w=(w_j)_{j\in[q]}\) of sum zero. Lift axis \(i\)
+to \(z\) at pivot \(0\), then \(i\) to \(u\) at pivot \(1\), then
+\(z\) to \(v\) at pivot \(1\). Denote the result in axis order
+\((i,z,u,v)\) by \(G(w)\). For a row of (1), start the allowed set
+with exactly its occupied slots. Empty slots contribute no cells,
+and a slot remains allowed independently of the value assigned to it.
+By the preceding argument every supported solution is \(G(w')\)
+for some sum-zero \(w'\) vanishing at empty slots.
+
+An ordered pair of different symbols defines a vector with value
+\(1\) on the first, \(-1\) on the second, and zero elsewhere.
+A \emph{box} means the product of these vectors on several axes,
+or its support when discussing intersections. Every box has zero
+line sums. Every solution on a box is a scalar multiple of it,
+since changing one coordinate flips the sign. On the product of
+an allowed set and a box, the same argument factors out the box,
+leaving a solution on the allowed set.
+
+Use the variable box \(Q=(0,1)\times(0,1)\times(0,1)\times(0,2)\).
+Define a box \(P_j\) by pairing the corresponding entries of the
+two words \(p_j,t_j\) below, in this order.
+\[
+\begin{array}{cccc}
+\toprule
+ j&p_j&t_j&G(w)(p_j)\\
+\midrule
+ 0&(0,0,0,0)&(2,2,3,3)&w_0\\
+ 1&(1,1,1,1)&(3,2,3,2)&-w_1\\
+ 2&(2,2,1,2)&(1,0,3,3)&w_2\\
+ j\ge3&(j,j,1,j)&(1,0,2,2)&w_j\\
+\bottomrule
+\end{array}
+\]
+Each pair has exactly one member in the corresponding pair of \(Q\).
+Consequently \(P_j\) meets \(Q\) in one point, denoted \(d_j\).
+It also meets the allowed set of \(G\) with all slots present
+in exactly one point, \(p_j\), which comes from slot \(j\).
+
+To verify the latter claim, undo the last two lifts. For either
+\((x,y)=(i,u)\) or \((z,v)\), recover the old symbol \(x\) if \(y=1\),
+or \(y\) if \(y\ne1\) and \(x\in\{1,y\}\), rejecting other pairs.
+The second rule reverses the sign precisely when \(x=y\).
+The recovered symbols \((I,Z)\) must satisfy \(Z=0\) or \(I\in\{0,Z\}\).
+For \(j=0\) both pairs must be \((0,0)\).
+For \(j=1\), \(I\in\{1,3\}\), \(Z\in\{1,2\}\), so both must be one,
+each arising only from \((1,1)\). For \(j\ge2\), let \(h=3\) if
+\(j=2\) and \(h=2\) otherwise. Then \(I\in\{j,1,h\}\) and \(Z=j\).
+Thus \(I=j\), forcing \((i,u)=(j,1)\) and \((z,v)=(j,j)\).
+The first and last lifts each contribute a minus sign in this
+last case. This verifies all signs in the table.
+
+\subsection{Matching occurrences to variables}
+Use three groups of additional axes indexed by bits of row, variable,
+and slot addresses. For a group with \(t\) choices, assign distinct
+binary words of length \(\ell(t)\) and append one parity bit so each
+word has even weight. Distinct words differ in at least two positions.
+Write \(B(c)\) for the product box using \(B_0=(0,1)\) at zero bits and
+\(B_1=(2,3)\) at one bits of address \(c\). Write \(N\) for the pair
+\((0,2)\), repeated throughout a group when appropriate. The intersection of \(N\) with
+\(B_i\) consists of the first symbol of \(B_i\).
+
+In the table, \(a\) indexes a row, \(v\) indexes a variable, and
+\(e=(a,j)\) is an occupied slot containing that variable with sign
+\(\sigma_e\). We write \(B(a),B(v),B(j)\) using their assigned words.
+Each row of the table is a product across the indicated groups. The
+last two axes separate rows from variables.
+\[
+\begin{array}{lccccc}
+\toprule
+ &\text{First four}&\text{Row}&\text{Variable}&\text{Slot}&
+ \text{Last two}\\
+\midrule
+ \text{Row }a&G(w^a)&B(a)&N&N&B_0,\ B_0\\
+ \text{Variable }v&Q&N&B(v)&N&B_1,\ B_1\\
+ \text{Occurrence }e&P_j&B(a)&B(v)&B(j)&N,\ (0,\lambda_e)\\
+\bottomrule
+\end{array}
+\]
+Here \(\lambda_e\in\{2,3\}\) will set the sign. Give the variable and
+occurrence products scalar coefficients \(y_v\) and \(h_e\), respectively.
+The row product already has coefficients \(w^a_j\) inside \(G\).
+Let \(U\) be the sum of all row and variable products, \(W\) the sum
+of all occurrence products, and \(S,T\) their respective unions of
+allowed sets.
+
+No axis line meets two different components in \(S\).
+For two rows or two variables this follows from disjoint pairs on at
+least two address axes. A row and a variable are separated by both
+last axes. The same property holds within \(T\), since different
+occurrences differ in row or slot. Thus any solution supported in
+either union splits into solutions on its components. Factoring out
+each box and reversing the lifts shows that these solutions necessarily
+have the displayed form, with the only row constraints so far being
+zero sum and zero at empty slots.
+
+An occurrence can meet only its own row and variable, by disjoint
+bit pairs on mismatched addresses. At its row intersection the
+first four coordinates equal \(p_j\), the row address varies freely
+in its box, and all other coordinates are fixed by the pairwise
+intersections. At its variable intersection the first four coordinates
+equal \(d_j\) and only the variable address varies. Both intersections
+are nonempty. On each, the freely varying factors are identical on
+the two sides. After cancelling them, the equalities \(U=W\) become
+\[
+ \alpha_e w^a_j=\beta_e h_e,\qquad
+ \gamma_e y_v=\delta_e h_e ,
+\]
+where the four signs are given by the remaining factors evaluated
+with unit coefficients. Changing \(\lambda_e\) from 2 to 3 leaves the
+row contact at 0 on the last axis. At the variable contact, the
+occurrence still uses its second symbol, while \(B_1\) changes from
+its first to its second symbol. This flips only \(\gamma_e\).
+Choose \(\lambda_e\) so that
+\(\alpha_e\beta_e\gamma_e\delta_e=\sigma_e\).
+Agreement on both intersections is now equivalent to
+\[
+ w^a_j=\sigma_e y_v,\qquad h_e=\gamma_e\delta_e y_v.
+\]
+This choice depends only on the positions and signs of the terms.
+
+\subsection{Forcing agreement}
+Use (2) for the \(y_v\), and choose \(w^a_j,h_e\) by the last display,
+setting empty slots to zero. All row sums vanish by (1). On one final
+axis put the slices
+\[
+             (U,-W,W-U,0,\ldots,0).
+\]
+All line sums vanish. Since \(U=W\) on \(S\cap T\), the third slice
+is supported in the symmetric difference of \(S,T\). Every nonzero
+entry in any slice is therefore a signed copy of a value in (2).
+Each such value occurs in absolute value on a variable box in the
+first slice. This proves the magnitude assertion and primitivity.
+
+Conversely, take any rational zero-line-sum array supported on the
+constructed array. Its first two slices have the forms \(U',-W'\)
+just analyzed. All slices beyond the third vanish, so the last-axis
+equations force the third slice to be \(W'-U'\). It must vanish
+on \(S\cap T\). Thus all the matching equations hold for its
+coefficients too. The sum-zero conditions on the rows now give (1),
+which forces the variable coefficients to be proportional to (2).
+All other coefficients follow with the same multiplier. This proves
+support minimality. Counting four initial axes, the three address
+lengths including parity, two separating axes and one final axis
+gives the dimension in Lemma 8. \(\square\)
+
+\textbf{Lower bound for \(q\ge4\).} Put \(n=2^k-1\), \(k\ge0\).
+Then \(\ell(R)=k\) and \(\ell(V)=k+1\). By Lemma 8 and padding,
+every \(D\ge11+\ell(q)+2k\) admits a circuit with
+\[
+ m=r\,2^{2^k-1},\qquad H=(r+1)\,2^{2^k-1}\ge 2^{2^k}.
+\]
+Set \(B_q=11+\ell(q)\). For \(D\ge B_q\) choose
+\(k=\lfloor(D-B_q)/2\rfloor\). The ratio is exactly \(\rho_q\), so
+\[
+ \log_2\log_2 F_q(D)\ \ge\ \left\lfloor\frac{D-B_q}{2}\right\rfloor .
+\]
+The full set of magnitudes is retained by padding, since an extra
+axis uses two opposite copies and zeros. For example at \(q=5\)
+and \(k=2\) the construction uses \(D=18\) and gives magnitudes
+\(16,17,18,20,24\). The ratio is \(3/2\). The dimension bound
+is sufficient. The least dimension for reaching the ratio alone
+is a different question, answered in Theorem 1A.
+
+\section{9. A common upper bound}
+Fix a primitive circuit \(g\) and a point
+\(x\) with \(g(x)\ne0\). Along with the line equations take the unit
+rows at each zero of \(g\). The joint rational kernel is \(\mathbb Qg\).
+Adding the unit row at \(x\) makes the kernel trivial. Select \(N=q^D\)
+independent rows from this augmented system, forming a square integer
+matrix \(T\). Every coordinate of \(Tg\) is divisible by \(g(x)\).
+Multiplying by the integral adjugate gives \(g(x)\mid\det(T)g(y)\) for
+all \(y\), and primitivity gives \(g(x)\mid\det(T)\). Each row has
+absolute sum at most \(q\). In the absolute Leibniz bound extend the sum
+over permutations to all functions
+\(\sigma:\{1,\ldots,N\}\to\{1,\ldots,N\}\). Then \[
+|g(x)|\le|\det T|
+\le\sum_\sigma\prod_i|T_{i,\sigma(i)}|
+=\prod_i\sum_j|T_{ij}|\le q^{q^D}.
+\]Hence for fixed \(q\), the double logarithm of the upper bound
+is \(D\log_2 q+\log_2\log_2 q\). The witnesses in Sections 7 and 8
+give a linear lower bound up to an additive constant. For \(K\ge\rho_q\)
+we have \(F_q(D)\le M_q(D,K)\le q^{q^D}\). This proves Theorem 1.
+\(\square\)
+
+\textbf{A stronger classical upper estimate.} In the ternary case let
+\(r=2^D\). On the binary face \(\{0,1\}^D\) the entries are free. At a
+point with \(j\) symbols equal to \(2\), the line equations give
+\((-1)^j\) times the sum over the \(2^j\) binary completions. This
+follows by induction on \(j\), and the formula conversely satisfies all
+line sums by partitioning the completions on any line. Thus every
+evaluation row in the free coordinates has Euclidean norm at most
+\(\sqrt r\) {[}P, Proposition 9{]}. For a circuit the evaluations at
+zeros have rank \(r-1\) by the support criterion. Choose \(x\) with \(|g(x)|=H(g)\) and adjoin its evaluation to \(r-1\) independent such rows. The free vector is primitive
+because each other entry is an integer combination of free entries. The
+same divisibility argument and Hadamard's inequality therefore give \[
+H(g)\le r^{r/2}=2^{D2^{D-1}}
+\] as in the cofactor method of {[}H, Lemma 4{]}. In fact, Houlberg
+{[}H, Lemmas 4 and 7{]} gives the sharper prior upper bound
+\(H(g)\le\Delta_2(D)\le(4/3)^{D2^D/4}\) for \(D\ge1\), where
+\(\Delta_2(D)\) is the maximum absolute full-size minor of the
+binary-face parametrization. The cofactor formula (7) there bounds each
+primitive entry by this minor bound. Neither upper estimate is claimed
+as novel here. Even with this refinement the lower bound above leaves
+the order of \(\log_2 F(D)\) open. In particular the proof does not
+establish \(\log_2 F(D)=\Theta(D2^D)\).
+
+\section{10. Which systems can a mask impose?}
+The construction of a circuit requires control of every nonzero
+magnitude. We now ask a different question. If only selected entries
+are prescribed, which systems of equations on those entries can the
+line sums enforce? We allow the other entries to be sums of many
+terms. This freedom lets us use the binary-face parametrization discussed in Section 9
+to impose one equation at a time.
+
+A \emph{mask} is the set \(M\subseteq[q]^D\) of permitted cells.
+Write \(B_M=A_{q,D}[:,M]\) for the incidence matrix restricted to
+these columns. For an additive abelian group \(G\), put
+\[
+ K_M(G)=\{g:[q]^D\to G\mid g|_{[q]^D\setminus M}=0,\quad
+                  \textstyle\sum_{z\in L}g(z)=0
+                  \text{ for every axis line }L\}.
+\]
+Restriction to \(M\) identifies this group with \(\ker_G B_M\).
+For an integer matrix \(A\) with \(R\) rows and \(V\) columns, write
+\[
+ \ker_G A=\{x\in G^V\mid \textstyle\sum_j A_{ij}x_j=0
+                         \text{ for every }i\},\qquad
+ P(A)=\mathbb Z^V/A^{\mathsf T}\mathbb Z^R .
+\]
+Thus the columns label generators and the rows give relations.
+Integer coefficients act by repeated addition and negation.
+
+A realization of \(A\) consists of a dimension, a mask and an
+injection \(p:[V]\to M\) such that for every \(G\) the readout
+\[
+ K_M(G)\longrightarrow\ker_G A,\qquad
+ g\longmapsto (g(p(j)))_{j\in[V]}
+\]
+is a well-defined isomorphism. In particular, every array reads out
+a solution, and each solution lifts to exactly one array. We also
+require that \([e_j]\mapsto[e_{p(j)}]\) give an isomorphism
+\(P(A)\to P(B_M)\), where \(e\) denotes a standard basis vector.
+
+\textbf{Theorem 9 (alphabet threshold).}
+For \(q\ge2\), every finite integer matrix has a realization on
+\(q\) symbols if and only if \(q\ge3\).
+Let \(\ell(n)\) be the least nonnegative integer \(b\) with
+\(n\le2^b\), so \(\ell(0)=\ell(1)=0\). Put
+\[
+ C(A)=\sum_{(i,j):\,A_{ij}\ne0}
+       \bigl(2\ell(|A_{ij}|+1)+2\bigr).
+\]
+For \(q\ge3\) one may take
+\[
+ D\le \ell(1+V+C(A))+2\ell(1+R+C(A))+6 .
+\]
+
+\textbf{Why the integral presentation follows.}
+Suppose the readout is an isomorphism for every \(G\).
+The tuple of generator classes of \(P(B_M)\), extended by zero,
+belongs to \(K_M(P(B_M))\) by the defining relations. Its readout
+satisfies \(A\), so the claimed map \(f:P(A)\to P(B_M)\) is
+well defined. Conversely, lift the tuple of generators of \(P(A)\)
+to an array with values in \(P(A)\). The array satisfies the line
+relations and hence defines \(h:P(B_M)\to P(A)\).
+The composite \(hf\) fixes each generator. Applying \(f\) to the
+lift gives an array with the same readout as the original array of
+generator classes of \(P(B_M)\). Uniqueness identifies the two
+arrays, so \(fh\) fixes each generator as well. This argument
+retains the specified cells even if some generator classes coincide
+or vanish.
+
+\textbf{Binary masks.}
+For \(q=2\) two neighbors on an axis line have opposite values.
+The same holds for the generator classes in \(P(B_M)\) if omitted
+cells are assigned class zero. Changing one coordinate at a time
+connects any two cells, so a single omission makes the group
+trivial. For the full mask every generator is the class at the
+origin times \((-1)^{\sum_i z_i}\) at cell \(z\). Those signs
+themselves satisfy the line relations over \(\mathbb Z\), giving a
+homomorphism to \(\mathbb Z\) sending the origin class to one.
+Thus the full mask gives exactly \(\mathbb Z\).
+Neither possibility realizes the one-entry matrix \((2)\), whose
+presentation is \(\mathbb Z/2\mathbb Z\).
+
+\section{11. Realizing signed rows on three symbols}
+Call a word \(u\in\{0,1\}^D\) an \emph{anchor}. In a ternary cell
+\(z\) denote the third symbol by \(*\), let \(s(z)\) count its
+stars and let \(F(z)\) consist of the anchors agreeing with every
+fixed bit of \(z\). For any anchor assignment \(a\) in \(G\), set
+\[
+ g(z)=(-1)^{s(z)}\sum_{u\in F(z)}a(u).
+\]
+On any line the two fixed-bit faces partition the starred face and
+have the opposite sign from it. Thus all line sums vanish. Conversely,
+solving a line equation at a star reduces the number of stars by
+one, proving uniqueness by induction. Consequently deleting a cell
+\(z\) imposes exactly the equation \(\sum_{u\in F(z)}a(u)=0\).
+Deleting an anchor sets its own value to zero.
+
+\textbf{Lemma 10 (signed rows).}
+Consider \(R\) homogeneous equations in \(V\) variables, each with
+\(W\) ordered slots. A slot is empty or contains \(+x_v\) or
+\(-x_v\), and repetitions are allowed. There is a ternary realization
+in dimension
+\[
+ \ell(V)+2\ell(R)+2\ell(W)+2 .
+\]
+
+\textbf{Proof.}
+Encode the indices in \([n]\) by distinct words \(b_n(i)\) of
+\(\ell(n)\) bits. Replace each bit \(0,1\) by \(10,01\),
+respectively, to form \(c_n(i)\). For a binary word \(w\), let
+\(T(w)\) replace each one by a star and leave zeros fixed.
+The resulting face contains both the zero word and \(w\). Among
+words of the form \(c_n(k)\), the face \(T(c_n(i))\) contains
+only \(c_n(i)\), since each pair has a single nonzero bit. This also
+holds for the empty code when there is only one index.
+
+Use four blocks for variable, row, slot and a final bit, of lengths
+\(\ell(V),1+2\ell(R),2\ell(W),1\), respectively. Write
+\(b_v=b_V(v)\), \(r_i=(1,c_R(i))\), \(d_j=c_W(j)\).
+Bold zeros and stars below fill their entire blocks.
+Call the following anchors active and delete all inactive anchors.
+\begin{itemize}
+\item For each variable include its center
+\(U_v=(b_v,\mathbf 0,\mathbf 0,1)\).
+\item For an occupied slot \(j\) of row \(i\) involving \(x_v\),
+write \(N_{ij}^t=(b_v,r_i,d_j,t)\). Include \(N_{ij}^0\) for either
+sign and \(N_{ij}^1\) only for a positive term.
+\end{itemize}
+The leading one in \(r_i\) distinguishes every occurrence from
+every center. The row and slot codes distinguish occurrences even
+when the same variable appears several times.
+
+For each occupied slot delete the cells in the middle column of
+the following table for its sign. The right column lists all active
+anchors on the corresponding face.
+\[
+\begin{array}{ccl}
+\text{term}&\text{deleted cell}&\text{active anchors on its face}\\
+\hline
+-x_v &(b_v,T(r_i),T(d_j),*)& U_v,\ N_{ij}^0\\
++x_v &(b_v,T(r_i),T(d_j),1)& U_v,\ N_{ij}^1\\
++x_v &(b_v,r_i,d_j,*)& N_{ij}^1,\ N_{ij}^0
+\end{array}
+\]
+Indeed the fixed variable bits select just one center in the first
+two lines. The paired codes in the two starred blocks allow only
+the designated row and slot among occurrences. The last bit then
+selects the stated active occurrence. In the third line the fixed row
+excludes centers, and only the final bit varies.
+
+Lastly, for every row \(i\) delete
+\((\boldsymbol{*},r_i,\boldsymbol{*},0)\).
+The active anchors on this face are precisely the \(N_{ij}^0\)
+for occupied slots of that row. These instructions complete the
+mask. No center has been deleted. A singleton row face may delete an initially kept occurrence anchor, forcing its value to zero. In particular, each face in the
+table has at least two distinct anchors, and a row face excludes
+centers even if it has no stars. In that case the row face is a singleton and its deletion simply forces that anchor to zero.
+
+Set \(x_v=a(U_v)\). The first line of the table forces
+\(a(N_{ij}^0)=-x_v\) for a negative term. For a positive term the
+two lines force \(a(N_{ij}^1)=-x_v\) and \(a(N_{ij}^0)=x_v\).
+Hence each row face imposes precisely its prescribed equation,
+including the empty sum for an empty row. Conversely these formulas
+fill every active anchor from a solution, and setting all remaining
+anchors to zero satisfies every deletion. The unique extension
+above now gives the required array. The distinct centers provide
+the readout, and Section 10 gives the integral isomorphism.
+\(\square\)
+
+\section{12. Integer coefficients and presentations}
+\textbf{Completion of the proof of Theorem 9.}
+We reduce \(Ax=0\) to signed rows of width three. Introduce one
+variable \(o\) with the equation \(o=0\). Each subsequent operation
+introduces a fresh output \(y\) and one equation, either
+\(u+v-y=0\) or \(-u-y=0\), where the inputs are already available.
+The two inputs may coincide. All such equations determine their
+outputs uniquely over every abelian group.
+
+Start each row total at \(o\) and skip its zero coefficients.
+For \(a=A_{ij}\ne0\), start a separate value at \(o\) and scan
+the \(\ell(|a|+1)\) binary digits of \(|a|\) from most to least
+significant. Double the value at each digit and add \(x_j\) if
+the digit is one. After each step the value is \(x_j\) times
+the integer represented by the prefix already read. Negate the
+result if \(a<0\), then add it to the current row total.
+This takes at most \(2\ell(|a|+1)+2\) operations. Require each
+final total to vanish by one more equation per row.
+
+The resulting system has at most \(1+V+C(A)\) variables and
+\(1+R+C(A)\) rows. Padding with empty slots gives width three.
+In operation order every original tuple has a unique extension
+satisfying the defining equations, and the final constraints hold
+exactly when \(Ax=0\). Lemma 10 therefore gives a realization
+by reading only the centers of the original variables. Indeed
+every admissible array first recovers a solution of the enlarged
+system, whose original entries determine all its variables and
+hence the array. Since \(2\ell(3)+2=6\), the stated dimension
+bound follows.
+
+For \(q>3\) use the same permitted cells inside
+\(\{0,1,2\}^D\subseteq[q]^D\). A line with a fixed coordinate
+outside these three symbols has no permitted cells. Every other
+line has the same permitted cells as its ternary restriction.
+Extension by zero and restriction are thus inverse for every \(G\)
+and preserve the readout. The presentation argument of Section 10
+applies unchanged. Together with the binary classification this
+proves Theorem 9. \(\square\)
+
+\textbf{Corollary 11.}
+For each fixed \(q\ge3\), the groups
+\(\operatorname{coker}_{\mathbb Z}(B_M^{\mathsf T})\), as the
+dimension and mask vary, are exactly the finitely generated abelian
+groups up to isomorphism. For \(q=2\) the list consists of the
+trivial group and \(\mathbb Z\).
+
+\textbf{Proof.}
+The permitted cells give a finite generating set. Conversely,
+choose a surjection \(\mathbb Z^V\to H\) onto a finitely generated
+abelian group. Its kernel is finitely generated, as one sees by
+induction on \(V\) for any subgroup of \(\mathbb Z^V\). The case
+\(V=0\) is immediate. Project the subgroup onto the last coordinate.
+If the image is nonzero, it is generated by its least positive
+element by division with remainder. Choose one lift of that element.
+Subtracting multiples of the lift reduces generation to the subgroup
+with last coordinate zero, covered by induction. If the image is
+zero, induction alone suffices. Take generators of the kernel as
+the rows of \(A\). Then \(H\cong P(A)\), and Theorem 9 supplies
+the desired mask. Both binary cases occur by taking the empty
+and full masks. \(\square\)
+
+
+\subsection*{Why universality does not give magnitude control}
+There is no encoding on three symbols of two independent integer
+inputs with the stronger property that every cell is a fixed zero or a
+fixed signed copy of just one input, all line sums are zero for every
+input, and each input has a cell reading it positively. Indeed, any
+two nonzero ternary zero-line-sum arrays have intersecting supports.
+This follows by induction on dimension: each has nonzero slices
+in at least two of the three first-coordinate positions, hence they
+share such a position, and the restrictions there are nonzero
+zero-line-sum arrays in one fewer dimension. The dimension-zero case
+is a single cell. On the other hand, evaluating a fixed signed-copy
+encoding at the two independent unit-coordinate inputs gives
+nonzero arrays with disjoint supports, a contradiction.
+The one-line array \( (x,y,-x-y) \) already realizes two freely chosen values by allowing a sum. This illustrates why the controlled-magnitude constructions of
+Sections 2--8 cannot be replaced merely by the universal signed-sum
+construction of Sections 10--12.
+
+\section{13. Formal verification and scope}
+Version 4 of \href{https://hexagonmath.org/2612.05144v3}{Hexagon 2612.05144v3} distinguishes three claims about an integer
+array. Its rational kernel on the chosen support must be a line
+for the circuit assertion. The greatest common divisor of the
+entries must be one for the primitive height. Finally, exact
+control of magnitudes requires that all listed values occur and
+that no other nonzero value occurs. A bijective readout of
+solutions to a signed system need not preserve any of these data.
+
+\subsection*{Thresholds and the direct dimension}
+The original proof companion uses rational competitors with support
+contained in that of the constructed array. Its ternary declarations
+include \texttt{height\_le\_two}, \texttt{exact\_log\_bound\_D6}
+and \texttt{double\_exponential\_growth\_D6}. For \(q\ge4\),
+the original construction matches occurrence and variable boxes
+by local differences and gives the sufficient dimension
+\(15+\ell(2q)+\ell(3+3q)+2k\) when \(n=2^k-1\).
+
+The \href{https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87}{Lean source snapshot \texttt{8d1852c50487}} extends this comparison to the actual maxima.
+The declaration \texttt{theorem\_one} in
+\texttt{alphabet/AllThresholds.lean} proves the strict bound,
+eventual attainment and both double-logarithmic estimates of
+Theorem 1. Equality at the threshold and a real upper bound on the
+ratio define two separate feasible sets.
+
+The module \texttt{direct/LemmaEight.lean} proves
+\texttt{GQ.Direct.lemma\_eight} at the dimension in Section 8.
+There are four local axes, three parity-extended address blocks
+of lengths \(\ell(q)+1,\ell(R)+1,\ell(V)+1\), two separating
+axes and one matching axis. Their sum gives the constant ten.
+For \(n=2^k-1\), \texttt{direct\_growth} and
+\texttt{direct\_lower} give the full profile and the bound
+\(2^{2^k}\) for every \(D\ge11+\ell(q)+2k\).
+The sharper sufficient dimension used in Section 8 follows
+from this construction even though the general asymptotic proof
+can use the longer one.
+
+\subsection*{Least dimension, prescribed magnitudes and support}
+The separate core Lean project proves the least-dimension assertion
+of Theorem 1A in \texttt{HexMin.dmin\_spec\_paper}, including the
+exclusion of smaller natural dimensions. Padding gives all higher
+dimensions. The earlier HIA audit rebuilt its 31 jobs and reported
+only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} for the main theorem. Its additional
+\texttt{leanchecker} attempt exited with code 137. That audit did
+not independently repeat the developers' external-kernel check.
+
+For Theorem 1B, \texttt{paper\_pair} in
+\texttt{magnitudes/MinimumSupport.lean} certifies the exact reduced
+pair and the one-dimensional rational kernel. For Theorem 1C,
+the forced line and the lower bound in arbitrary dimension are
+treated in \texttt{critical-support}. The declarations
+\texttt{support\_interval} and \texttt{support\_theta} treat the
+attained three-dimensional minimum. In particular, for \(q\ge5\)
+the two inequalities in Theorem 1C bound a genuine minimum.
+They do not identify its exact value in general.
+
+\subsection*{One mask over all coefficient groups}
+For Theorem 9, the signed-row construction and its presentation
+interface are in the original D16 modules. The later
+\texttt{alphabet/SparseBound.lean} gives \texttt{theorem\_nine}
+and \texttt{binary\_both}. Extending by zero to larger alphabets
+works because omitted cells are constrained to zero and restriction
+recovers the original solution. Thus the bound for \(q\ge3\)
+uses the same coefficient costs. The mask and injective readout
+are fixed before choosing an additive abelian group in
+\texttt{Type}. The presentation argument gives Corollary 11.
+The binary classification is integral.
+
+For the later projects use Lean 4.37.1 and the scripts
+\texttt{magnitudes.sh}, \texttt{alphabet.sh} and
+\texttt{direct.sh} under \texttt{verification}. The earlier audit
+described below concerned the original companion. The later formal
+proofs and this revision used AI assistance.
+
+\textbf{Contributions and review status.}
+This work was developed with extensive AI assistance. OpenAI GPT and
+Astra contributed to discovery, proof development, Lean formalization,
+computational checks, literature comparison, manuscript preparation and
+internal criticism. Google Gemini reviewed an earlier ternary draft
+and audited the integrated manuscript and proof companion (R3).
+The R3 report records a fresh build of all 161 project modules in
+Lean 4.37.1 against pinned, cached Mathlib v4.37.1, with 423 axiom
+reports (418 distinct names), using only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+A separate physical-host reproduction and a from-source Mathlib
+rebuild have not been established. The AI audits are not human peer
+review. The prior version was published; the R7 revision integrated independently audited finite-dimensional results. The HIA extension and independent
+GPT-6.2 audit supplied the finite-dimensional results and
+reproducibility evidence integrated here. The present editing work
+does not constitute a new research round or human peer review.
+The independent audit did not obtain the full Bolker text or the
+earlier HIA audit's original package; its novelty assessment is
+provisional. No claim of historical priority is made for the new
+constructions.
+
+\clearpage
+\input{hia-appendix.tex}
+
+\subsection*{References}\label{references}
+\begingroup\small\raggedright
+\addcontentsline{toc}{subsection}{References}
+
+\begin{itemize}
+\item
+  \textbf{{[}DHNV{]}} D. Dadush, S. Huiberts, B. Natura and L. A. Végh.
+  \emph{A scaling-invariant algorithm for linear programming whose
+  running time depends only on the constraint matrix}.
+  \href{https://arxiv.org/abs/1912.06252v4}{arXiv:1912.06252v4}, 2023.
+  Section 2.2, Definitions 2.6--2.7, equation (5).
+\item
+  \textbf{{[}ENV{]}} F. Ekbatani, B. Natura and L. A. Végh.
+  \emph{Circuit imbalance measures and linear programming}.
+  \href{https://arxiv.org/abs/2108.03616v2}{arXiv:2108.03616v2}, 2021.
+  Definition 1.1.
+\item
+  \textbf{{[}H{]}} A. Houlberg. \emph{The Markov degree of multiway
+  tables with fixed line sums and fixed alphabet size}.
+  \href{https://aixiv.online/abs/2612.06588}{aiXiv:2612.06588} (also indexed as aiXiv:2612.07830),
+  preprint, aiXiv submission 17 December 2026, marked AI-authored by the repository. \href{https://doi.org/10.5281/zenodo.25303631}{Zenodo archive DOI 10.5281/zenodo.25303631}.
+  \href{https://aixiv.online/pdf/2612.06588}{Full text}, Sections 1.2,
+  2.1--2.4, Theorem 3, Lemmas 4, 6 and 7, Definition 5.
+\item
+  \textbf{{[}P{]}} V. N. Potapov. \emph{Multidimensional Latin
+  bitrades}. Siberian Mathematical Journal \textbf{54} (2013), 317--324.
+  \href{https://doi.org/10.1134/S0037446613020146}{DOI
+  10.1134/S0037446613020146}.
+  \href{https://old.math.nsc.ru/~potapov/SMJ13.pdf}{Full text}, equation
+  (1), Propositions 9--10.
+\item
+  \textbf{{[}PT{]}} V. N. Potapov and A. A. Taranenko. \emph{Asymptotic
+  bounds on the numbers of vertices of polytopes of polystochastic
+  matrices}.
+  \href{https://arxiv.org/abs/2406.14160v1}{arXiv:2406.14160v1}, 2024.
+  Section 3, Theorems 5--6 and the proof of Theorem 5.
+\item
+  \textbf{{[}SS{]}} M. Schubert and E. Steffen. \emph{Nowhere-zero flows
+  on signed regular graphs}. European Journal of Combinatorics
+  \textbf{48} (2015), 34--47.
+  \href{https://arxiv.org/abs/1307.1562}{arXiv:1307.1562}. Circular flow
+  spectrum, cubic case.
+\item
+  \textbf{{[}DO1{]}} J. A. De Loera and S. Onn. \emph{All linear and
+  integer programs are slim 3-way transportation programs}. SIAM Journal on Optimization \textbf{17} (2006), 806--821. \href{https://doi.org/10.1137/040610623}{DOI 10.1137/040610623}.
+  \href{https://www.math.ucdavis.edu/~deloera/researchsummary/universalitytransportation.pdf}{Full
+  text}, Theorem 1.1.
+\item
+  \textbf{{[}DO2{]}} J. A. De Loera and S. Onn. \emph{Markov bases of three-way tables are arbitrarily complicated}. Journal of Symbolic Computation \textbf{41} (2006), 173--181. \href{https://doi.org/10.1016/j.jsc.2005.04.010}{DOI 10.1016/j.jsc.2005.04.010}.
+  \href{https://www.math.ucdavis.edu/~deloera/researchsummary/markovarecomplicated.pdf}{Full
+  text}, Theorem 1.2 and Corollary 2.1.
+\item
+  \textbf{{[}T{]}} A. A. Taranenko. \emph{Enumeration and constructions
+  of vertices of the polytope of polystochastic matrices}.
+  \href{https://arxiv.org/abs/2502.09149}{arXiv:2502.09149}, Proposition
+  5 and Lemma 3.
+\item
+  \textbf{{[}KM{]}} J. Körner and K. Marton.
+  \emph{New bounds for perfect hashing via information theory}.
+  European Journal of Combinatorics \textbf{9} (1988), 523--530.
+  \href{https://doi.org/10.1016/S0195-6698(88)80048-9}{DOI 10.1016/S0195-6698(88)80048-9}.
+\item
+  \textbf{{[}PTV{]}} S. Petrovi\'c, A. Thoma and M. Vladoiu.
+  \emph{Hypergraph encodings of arbitrary toric ideals}.
+  \href{https://arxiv.org/abs/1711.04354}{arXiv:1711.04354}, 2017.
+  Theorem 3.2.
+\item
+  \textbf{{[}KS{]}} W. H. Kautz and R. C. Singleton.
+  \emph{Nonrandom binary superimposed codes}.
+  IEEE Transactions on Information Theory \textbf{10} (1964), 363--377.
+  \href{https://doi.org/10.1109/TIT.1964.1053689}{DOI 10.1109/TIT.1964.1053689}.
+\item
+  \textbf{{[}He{]}} R. Hemmecke. \emph{Exploiting symmetries in the
+  computation of Graver bases}. \href{https://arxiv.org/abs/math/0410334}{arXiv:math/0410334}, 2004.
+  Section 1, Example 1.1, and Section 5 (table of counts).
+\item
+  \textbf{{[}B{]}} E. D. Bolker. \emph{Simplicial geometry and
+  transportation polytopes}. Transactions of the American Mathematical
+  Society \textbf{217} (1976), 121--142.
+  \href{https://doi.org/10.1090/S0002-9947-1976-0411983-9}{DOI 10.1090/S0002-9947-1976-0411983-9}.
+  Abstract consulted; full text not obtained in the independent HIA audit.
+\item
+  \textbf{{[}MR{]}} J. L. Martin and V. Reiner. \emph{Cyclotomic and
+  simplicial matroids}. Israel Journal of Mathematics \textbf{150}
+  (2005), 229--240.
+  \href{https://arxiv.org/abs/math/0402206}{arXiv:math/0402206}.
+  Section 1, simplicial boundary matroids.
+\item
+  \textbf{{[}BO{]}} Y. Berstein and S. Onn. \emph{The Graver complexity of
+  integer programming}. \href{https://arxiv.org/abs/0709.1500}{arXiv:0709.1500},
+  2007. Lemma 2.5 and Theorem 1.4 (primitive relations).
+\end{itemize}
+\endgroup
+
+\end{document}

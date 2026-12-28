@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Tae Coshida}
+\fancyhead[R]{\small\itshape\shortname}
+\fancyfoot[L]{\footnotesize Preprint \(\cdot\) v2}\fancyfoot[C]{\small\thepage}
+\author{Tae Coshida\\[-1pt]{\small Independent Researcher}\\[-2pt]{\small\href{https://orcid.org/0009-0005-8592-8389}{ORCID 0009-0005-8592-8389}}}
+\date{\small Second edition \(\cdot\) 28 December 2026 \(\cdot\) Preprint}
+\raggedbottom
+\usepackage{microtype}
+\usepackage{booktabs}
+\setlength{\headheight}{15pt}
+\hypersetup{pdfauthor={Tae Coshida},pdfdisplaydoctitle=true,pdftitle={A uniform Poincare inequality for site updates constrained by connection to a pinned source}}
+\newcommand{\shortname}{A Poincar\'e inequality with a pinned source}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathbb P}\newcommand{\pc}{p_{\mathrm c}}
+\title{A uniform Poincar\'e inequality for site updates\\ constrained by connection to a pinned source}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a lattice cube, pin the origin open and put independent Bernoulli
+variables of density $p$ on all other sites. A site may refresh only if,
+with that site removed, an open path joins the origin to one of its
+neighbors inside the cube. We prove a spectral gap bounded away from
+zero uniformly in the side length for every $d\ge2$ and every strictly
+supercritical site density. In infinite volume the gap is positive
+with the same lower bound for every nonempty finite set of pins at
+that density. The gap vanishes
+whenever the ordinary percolation probability is zero. The proof
+localizes failed connection tests near two endpoints. Orthogonality
+controls the resulting errors even though an arbitrarily large number
+of tests use the same variables near the source. A product coupling
+shows that the one-pin cube gap is nondecreasing in the density.
+We give two routes to the supercritical estimate, one using local
+uniqueness and one using a finite connection test at a lower density.
+\end{abstract}
+
+\section{The constraint and the gap}
+An open neighbor can allow a local update in the one-spin facilitated
+model. Suppose instead that the neighbor must be accessible from a
+specified source along a currently open path. Even under a product
+equilibrium law, a local change near the source can now affect permission
+to update sites arbitrarily far away. We ask whether this dependence
+forces the relaxation time to grow with the size of a box.
+
+Use nearest-neighbor edges on $\Z^d$, $d\ge2$, and write
+$B(u,r)=\{v:\|v-u\|_\infty\le r\}$ and $B_r=B(0,r)$.
+Let $\Lambda$ be a cube $B_r$ or all of $\Z^d$. Let
+$\varnothing\ne S\subset\Lambda$ be finite. Under $\pi_S$, sites in $S$
+are open and the remaining variables are independent Bernoulli$(p)$,
+where $0<p<1$. Write $\eta^{x,i}$ for the configuration obtained by
+setting $\eta_x=i$. For a free site $x$ let $c_x$ indicate that in
+$\eta^{x,0}$ an open path in $\Lambda$ joins a site of $S$ to a neighbor
+of $x$. Paths of length zero are allowed. Thus $c_x$ is independent of
+$\eta_x$. Write
+\[
+ \Var_x f=p(1-p)\big(f(\eta^{x,1})-f(\eta^{x,0})\big)^2,\qquad
+ \D_{S,\Lambda}(f)=\sum_{x\in\Lambda\setminus S}\pi_S[c_x\Var_x f].
+\]
+The gap $g(S,\Lambda)$ is the infimum of
+$\D_{S,\Lambda}(f)/\Var_{\pi_S} f$ over real cylinder functions of positive
+variance. In finite volume this is the spectral gap for a heat-bath
+clock of rate one at each free site, with rings suppressed when
+$c_x=0$. In infinite volume we only use the variational definition.
+
+Let $\theta(p)$ be the probability that the origin belongs to an infinite
+open cluster for ordinary independent site percolation without pins,
+and put $\pc=\inf\{p:\theta(p)>0\}$.
+
+\begin{theorem}\label{thm}
+For $d\ge2$ and $\pc<p<1$ there exists $a(d,p)>0$ such that
+\[
+   \D_{\{0\},B_r}(f)\ \ge\ a(d,p)\Var_{\pi_{\{0\}}}f
+   \qquad (r\ge1)
+\]
+for every function on the pinned cube. The same $a(d,p)$ works at every density $u\in[p,1)$, both on these
+cubes and for $g(S,\Z^d)$ with any nonempty finite $S$.
+Conversely, at any density $0<p<1$ with $\theta(p)=0$,
+$g(S,\Z^d)=0$ for every such $S$.
+\end{theorem}
+
+The paths in the first assertion stay in the same box as the function,
+including when its support meets the boundary. We make no claim about
+gap asymptotics as $p\downarrow\pc$. The proof does not require a
+critical nonpercolation theorem. The case $p=\pc$ with $\theta(p)>0$
+is left undecided. The common constant strengthens the formulation
+in the first version \cite{first}.
+
+\paragraph{Plan of proof.}
+Section~\ref{lift} separates the comparison of densities and pin sets
+from the construction of a bound at one density. Sections 3--5 give
+a proof using the local uniqueness estimate of \cite{DRS}. Sections
+6--7 give the alternative used in the formalization. A finite test
+there allows different paths to start in different clusters. To
+join their starting points we choose an intermediate density, then
+transfer the inequality to the requested density. Both routes use
+the ordered comparison.
+
+\paragraph{Related work.}
+For the FA-1f model, positivity of the gap is proved in
+\cite[Theorem 6.3]{CMRT}. A facilitating neighbor in that model need
+not connect to any specified set, so its lower bound does not pass by
+pointwise comparison to our more restrictive rule.
+Martinelli and Toninelli \cite[Theorems 2 and 2.6]{MT} develop a
+constrained Poincar\'e inequality and give a nonlocal example in two
+dimensions at high facilitating density. Their example requires two
+neighbors in infinite facilitating clusters after the tested site is
+made nonfacilitating. Our constraint can hold with only one open
+neighbor, and can fail at a distant site when a finite source is isolated
+even if the site has neighbors in an infinite cluster.
+The use of ordered martingale differences and rare failures has a
+precedent in \cite{MT}. The issue here is that a bound summing the
+costs of all tests inspecting a particular source variable can depend
+on the volume. We group the errors before estimating their norm.
+
+\section{Two comparisons without loss in the constant}\label{lift}
+Write $g_r(p)$ for the one-pin cube gap, with density now explicit.
+\begin{proposition}\label{overlay}
+For $0<p\le u<1$, $g_r(u)\ge g_r(p)$. Moreover at each density $u$,
+\[
+ \inf_{\varnothing\ne S\subset\Z^d,\ |S|<\infty}g(S,\Z^d)
+ \ \ge\ \inf_{r\ge1}g_r(u).
+\]
+\end{proposition}
+\begin{proof}
+Take independent fields $X,Y$ on the free sites of the cube with
+respective parameters $p$ and $b=(u-p)/(1-p)$. Then $Z=X\vee Y$
+has parameter $u$. Freeze $Y$ and apply the inequality at $p$ to
+$F(X)=f(X\vee Y)$. In the resulting energy the $x$-difference
+vanishes if $Y_x=1$. Otherwise the difference is the one for $f$
+at $Z$ and the permission at $X$ is bounded by that at $Z$,
+because the tested site is closed in both tests. Neither the latter
+permission nor the difference involves $Y_x$. Writing $\D_v$ for
+the one-pin cube energy at density $v$ gives
+\[
+ \E_Y\D_p(F)\le
+ \frac{(1-b)p(1-p)}{u(1-u)}\D_u(f)=\frac pu\D_u(f).
+\]
+
+For the variance expand $f(Z)$ in products of the standardized
+coordinates $(Z_i-u)/\sqrt{u(1-u)}$. Conditional expectation given
+$Y$ sends each one-site factor to a centered variable with squared
+norm $1-p/u$, by total variance. The products on different subsets
+remain orthogonal by independence. Thus each nonconstant squared
+coefficient contributes at most a fraction $1-p/u$ to the variance
+of the conditional mean. Consequently
+\[
+ \E_Y\Var_X F\ge (p/u)\Var_u f .
+\]
+The two factors cancel. This also works for $p=u$.
+
+For the second assertion choose any $z\in S$. Translate the one-pin
+cube to $z$ and take its radius large enough to contain $S$ and the
+support of the cylinder function. Use the function of the free sites
+outside $S$ only, ignoring $S\setminus\{z\}$. Its variance is unchanged
+and the ignored sites contribute zero energy. Under the coupling
+that opens these extra sites, every path allowed from $z$ in the cube
+remains allowed from $S$ in the lattice, even with the tested site
+closed. The coordinate variances outside $S$ are unchanged. The
+energy can therefore only increase. No connectivity of $S$ is needed.
+\end{proof}
+
+\section{An ordered comparison}
+Let $I$ be a finite subset of $\Z^d$, with any total order $\prec$,
+carrying independent coordinates. We allow an independent auxiliary
+random variable, possibly a vector. The function $f$ depends only on
+the coordinates in $I$. Write $P_x$ for integration in coordinate $x$,
+$P_{<x}=\prod_{y\prec x}P_y$, and $\Var_x f=P_x[(f-P_xf)^2]$.
+All expectations and norms in this section include the auxiliary law.
+
+\begin{lemma}\label{order}
+Let $K$ and the indices $k$ be positive integers. For each $x\in I$ let $a_x$ be an indicator measurable with respect to
+the earlier coordinates and the auxiliary variable. Suppose
+$1-a_x=\sum_{k\ge K} b_{x,k}$, with only finitely many nonzero indicators.
+Each $b_{x,k}$ may depend on the auxiliary variable and on earlier
+coordinates in $B(0,3k)\cup B(x,3k)$ only. If
+$\E b_{x,k}\le e_k$ and
+\[
+ D_k=(6k+1)^d+(3k+1)^d,\qquad
+ \delta=\sum_{k\ge K}\sqrt{D_k e_k}<1,
+\]
+then $(1-\delta)^2\Var f\le\sum_x \E[a_x\Var_x f]$.
+\end{lemma}
+\begin{proof}
+The conclusion is immediate for constant $f$. Otherwise
+center $f$ and telescope the successive integrations, obtaining
+\[
+ h_x=P_{<x}(1-P_x)f,\qquad f=\sum_x h_x,\qquad
+ \sum_x\|h_x\|_2^2=\|f\|_2^2 .
+\]
+Indeed $P_xh_x=0$, and $h_y$ does not involve $x$ for $x\prec y$.
+Also $\|b_{x,k} h_x\|_2^2\le e_k\|h_x\|_2^2$ by independence.
+
+At fixed $k$, give each site of $I\cap B(0,3k)$ a separate color.
+Use a disjoint palette for the remaining sites, coloring by the vector
+of residues modulo $3k+1$. If $x\prec y$ have the same color, both
+belong to the second palette. In particular $\|x\|_\infty>3k$, and
+some coordinate differs by at least $3k+1$. Thus $b_{y,k}$ omits $x$.
+The factor $b_{x,k}$ also omits $x$, and $h_y$ has already been
+averaged over $x$. With the auxiliary randomness held fixed,
+\[
+ P_x(b_{x,k}h_x b_{y,k}h_y)
+   = b_{x,k} b_{y,k} h_y P_x h_x=0 .
+\]
+It matters that we average over $x$, since $h_x$ may depend on $y$.
+Put $v_i=\sum_{x\text{ of color }i}b_{x,k}h_x$.
+Cauchy--Schwarz gives
+$\|\sum_i v_i\|_2^2\le D_k\sum_i\|v_i\|_2^2$ without any
+orthogonality between colors. Within each color the cross terms
+vanish by the preceding identity. Therefore
+\[
+ \Big\|\sum_x b_{x,k}h_x\Big\|_2^2
+ \le D_k\sum_x\|b_{x,k}h_x\|_2^2\le D_ke_k\|f\|_2^2 .
+\]
+By the triangle inequality $\|\sum_x(1-a_x)h_x\|_2\le\delta\|f\|_2$.
+Since $P_x(a_xh_x)=0$, it follows that
+\begin{align*}
+ (1-\delta)\|f\|_2^2
+ &\le\sum_x\E[f a_x h_x]=\sum_x\E[((1-P_x)f)a_xh_x]\\
+ &\le\Big(\sum_x\E[a_x\Var_x f]\Big)^{1/2}\|f\|_2 .
+\end{align*}
+This proves the claim.
+\end{proof}
+
+\section{Connection tests inside the earlier sites}
+Assume $p>\pc$. We first use ordinary percolation. Let $H_s$ be the
+set of open sites whose full cluster has $\ell^1$-diameter at least
+$s$. The local uniqueness condition S1 of Drewitz, R\'ath and
+Sapozhnikov \cite[(1.5)--(1.7), Section 2.1]{DRS}, applied to Bernoulli
+site percolation, gives a nonincreasing bound $\psi(s)$ decaying
+faster than every inverse power such that
+\begin{align}
+ \mathbb P(H_s\cap B(u,s)=\varnothing)&\le\psi(s),\label{big}\\
+ \mathbb P\big(\exists v,w\in H_{s/10}\cap B(u,s):
+             v\not\leftrightarrow w\text{ in } B(u,2s)\big)
+ &\le\psi(s).\label{local}
+\end{align}
+Indeed, Section 2.1 covers independent site percolation in every
+$d\ge2$ for $p_c<p<1$. In S1 the radius of the boxes is in the
+sup norm, whereas the cluster diameter is in the $\ell^1$ norm.
+At fixed $p$, for some $\Delta>0$ and all sufficiently large $s$ the
+two failure probabilities are at most
+$\exp[-(\log s)^{1+\Delta}]$. Take this expression for $\psi(s)$
+there and one at smaller scales. Translation invariance gives the same
+estimates at every center. For estimates involving full clusters,
+extend the ordinary field outside the finite cube by independent
+Bernoulli$(p)$ variables. These are the only percolation estimates we use.
+
+For $s\ge2$ take the lexicographically first $X(u,s)$ in $B(u,s)$
+whose open component \emph{inside} $B(u,2s)$ has $\ell^1$-diameter at
+least $s$, if one exists. A point of $H_s\cap B(u,s)$ qualifies.
+Indeed, if its full cluster exits $B(u,2s)$, the part of an exit path up
+to the inner boundary already has the required diameter. Thus the
+probability of a missing selection is at most $\psi(s)$.
+
+For centers $u,u'$ at sup distance at most one and scales $s,s'$ differing
+by at most one, put $b=\max(s,s')$. Test that both selections exist and
+are connected inside $B(u,8b)$. This test uses only sites of that box.
+Both selected sites belong to $B(u,4b)$ and have full cluster diameter
+at least $b-1\ge4b/10$. By \eqref{local} the failure probability is at
+most
+\begin{equation}\label{link}
+ \psi(s)+\psi(s')+\psi(4b).
+\end{equation}
+Full clusters enter the estimate only. Every actual test is finite.
+
+\paragraph{A radial sequence.}
+Fix $K\ge128$ and $r>2K$. Pin $A=B_{2K}$ open, and order
+$I=B_r\setminus A$ by increasing sup norm, breaking ties arbitrarily.
+For the tests replace the pins by auxiliary independent Bernoulli$(p)$
+variables, shared across tests. A function of the free sites ignores
+these variables.
+
+For $x\in I$ let $n=\|x\|_\infty$. For integers $K\le t\le n-K$ round
+each coordinate of $tx/n$ towards zero to get $u_t$, and put
+\[
+ k_t=\min(t,n-t),\qquad s_t=\lfloor k_t/32\rfloor .
+\]
+A coordinate with $|x_i|=n$ becomes exactly $\pm t$.
+All other rounded coordinates have absolute value at most $t$ and
+change by at most one at the next step. Thus $\|u_t\|_\infty=t$ and
+consecutive centers have sup distance one. Consecutive depths $k_t$
+differ by at most one, so the same holds for the scales. Apply the preceding
+test to each successive pair, using the same selection wherever a node
+is shared. The link starting at $t$ has depth $k=\min(t,n-1-t)$.
+There is a link even for $n=2K+1$, when $t=K$ is the only
+starting index. The test box is centered at the first point $u_t$.
+Both $k_t$ and $k_{t+1}$ lie in $[k,k+1]$, so its radius $R$ satisfies
+\[
+ R=8\max(s_t,s_{t+1})\le(k+1)/4<k,\qquad t+R\le t+k\le n-1.
+\]
+Thus the test stays in $B_{n-1}$ even at $n=r$ and never examines $x$.
+For $k=t$ the box lies in $B(0,3k)$. Otherwise $n-t=k+1$, and
+rounding changes each coordinate by less than one. Hence
+\[
+ \|x-u_t\|_\infty+R\le k+2+(k+1)/4\le3k.
+\]
+This gives containment in $B(x,3k)$.
+
+Let $a_x$ mean all tests succeed and $b_{x,k}$ mean the smallest depth
+of a failed test is $k$. Determining the latter requires only tests of
+depth at most $k$. There are at most two links at each depth, so
+\eqref{link} gives $e_k=6\psi(\lfloor k/32\rfloor)$ in Lemma~\ref{order}.
+Neither independence of the tests nor any ordering of failures along
+the path is needed. Choose $K=K(d,p)$ large enough that $\delta\le1/2$.
+We obtain
+\begin{equation}\label{aux}
+ \Var_{\pi_A} f\le4\sum_{x\in I}\E[a_x\Var_x f].
+\end{equation}
+On success the selected sites form a chain of open connections from a
+site in $A$ to a site in $W_x=B(x,2K)\cap B_r$, since the endpoint
+centers are at most $K+1$ from their respective ends and the selection
+radii are at most $K/32$ there. Restoring the pins can only open more sites. The connecting paths
+still avoid $x$ and lie inside the cube.
+
+\section{From a connection to legal updates}
+We record the cost of opening a finite region. With exterior variables
+fixed, suppose the $m$ free sites of a region can be ordered so that
+each is allowed once its predecessors are open, regardless of the
+remaining coordinates. Write $\eta^j$ for the configuration with the
+first $j$ forced open. At the $j$th step, conditioning on the first
+$j-1$ being open costs $p^{-(j-1)}$. Averaging the squared change at
+the next site contributes $\Var_{x_j} f/p$ because the change is zero
+if it was open. Since permission holds under the conditioning,
+\[
+ \E_{\rm in}|f(\eta^j)-f(\eta^{j-1})|^2
+ \le p^{-j}\E_{\rm in}[c_{x_j}\Var_{x_j} f].
+\]
+Here $\E_{\rm in}$ integrates the free sites inside. Consequently
+\begin{equation}\label{force}
+ \Var_{\rm in} f\le\E_{\rm in}|f(\eta)-f(\eta^m)|^2
+ \le m p^{-m}\sum_{j=1}^m\E_{\rm in}[c_{x_j}\Var_{x_j} f].
+\end{equation}
+
+Let $G_x$ mean that $W_x$ meets $A$ or that an open path outside
+$W_x$ joins $A$ to the exterior vertex boundary of $W_x$, with the path and boundary
+taken in $B_r$. This event uses only the exterior. Taking the first
+entrance of the successful path shows $a_x\le{\bf1}_{G_x}$.
+On $G_x$, start at the pins inside $W_x$ or at an entrance chosen from
+the exterior, and open in breadth-first order. This is possible since
+the clipped box is a connected rectangle. Conditional on the exterior,
+the average of $\Var_x f$ is at most the variance over all free sites
+of $W_x$. With $V=(4K+1)^d$, each $W_x$ contains at most $V$ sites,
+and each site occurs in at most $V$ such boxes. Integrating
+\eqref{force} on $G_x$ in \eqref{aux} therefore gives
+\begin{equation}\label{large}
+ \Var_{\pi_A}f\le 4V^2p^{-V}\D_{A,B_r}(f).
+\end{equation}
+The exterior parts of the paths need no updates.
+
+\paragraph{Removing extra pins.}
+For any finite connected $A\supset S$ in the domain put $m=|A\setminus S|$
+and $h=f|_{A=1}$, viewed as a function of the exterior. Starting from
+$S$, force the other sites of $A$ open in connected order. The estimate
+for the squared change in \eqref{force} gives
+$\pi_S[(f-h)^2]\le mp^{-m}\D_{S,\Lambda}(f)$. Write $E$ for the event that all sites in $A$ are open.
+The product law gives $\pi_S(E)=p^m$ and
+$\pi_S(\,\cdot\mid E)=\pi_A$. Write $c_x^S,c_x^A$ for the two permissions.
+For $x\notin A$, on $E$ these are equal. Indeed a path starting in $S$
+also starts in $A$. In reverse, prepend a path in $A$ from $S$ to the
+chosen starting point and erase loops. This avoids $x$ because $x\notin A$.
+
+The two evaluations $\eta^{x,0},\eta^{x,1}$ both belong to $E$ when
+$\eta\in E$ and $x\notin A$. Restriction to $E$ thus commutes with the
+difference in $\Var_x$, so $\Var_x h=\Var_x f$ on $E$. Consequently
+\[
+ p^m\D_{A,\Lambda}(h)
+ =\sum_{x\notin A}\pi_S[\mathbf1_E c_x^S\Var_x f]
+ \le\D_{S,\Lambda}(f),
+\]
+where the sum is over sites of $\Lambda$ outside $A$. Only finitely many
+terms are nonzero for cylinder functions.
+If the inverse gap
+with pins $A$ is bounded by $C_A$, then
+\begin{equation}\label{unpin}
+ \Var_{\pi_S} f
+ \le 2\pi_S[(f-h)^2]+2\Var_{\pi_A}h
+ \le 2p^{-m}(m+C_A)\D_{S,\Lambda}(f).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For $r>2K$ apply \eqref{unpin} to \eqref{large} with $S=\{0\}$.
+For $r\le2K$ apply \eqref{force} to the whole cube from the origin,
+with cost at most $Vp^{-V}$. For instance one may take
+\[
+ a(d,p)=\left[\max\{Vp^{-V},\,
+     2p^{-(V-1)}(V-1+4V^2p^{-V})\}\right]^{-1}.
+\]
+Here $|B_{2K}|=V$ and $K$ is independent of $r$.
+
+Proposition~\ref{overlay} transfers this constant to all higher
+densities below one and all the stated pin sets.
+
+Finally, if $\theta(p)=0$, there is almost surely no infinite cluster,
+also after conditioning all of $S$ open, an event of positive probability.
+The union of the clusters meeting $S$ is then finite almost surely.
+Removing $x$ cannot enlarge this union, so $c_x\to0$ almost surely as
+$\|x\|_\infty\to\infty$. For any sequence of free sites going to infinity the cylinder functions
+$f_x=(\eta_x-p)/\sqrt{p(1-p)}$ have variance one. Their coordinate
+variances equal one at $x$ and zero elsewhere. Thus their energies
+$\pi_S[c_x]$ tend to zero by bounded convergence, proving the claim.
+\end{proof}
+
+
+\section{A finite test at a lower density}\label{test}
+We now give the second argument. We state explicitly which estimates
+we take from the formal development \cite{code}. The proof above is
+independent of those estimates. All probabilities in the next two
+sections use ordinary site variables without pins.
+
+For integers $r\ge1$, $0\le s\le r$, $k\ge0$, let
+$E=\{-1,0,1\}^d\setminus\{0\}$. Write $C_k(s,r)$ for the event that
+for every $e\in E$ an open path connects $B_s$ to $B(8re,s)$
+inside $B_{(16+8k)r}$. There is no common starting point requirement.
+Put
+\[
+ M=(2s+1)^d,\quad
+ A_d=2\cdot192^{2d+4}577^{2d},\qquad K_k=2A_d(7+2k)^d.
+\]
+\begin{proposition}\label{finite}
+Let $d\ge2$ and $0<p<u<1$. If one choice of $k,s,r$ satisfies
+\begin{equation}\label{certificate}
+ \PP_p(C_k(s,r)^c)\le K_k^{-1},\qquad
+ r(u-p)p^M\ge K_k\,3^d M ,
+\end{equation}
+then $\inf_{R\ge1}g_R(u)>0$. The same lower bound holds for all
+finite nonempty pin sets in infinite volume.
+\end{proposition}
+
+\subsection{Joining paths near a seed}
+Let $F(s,r)$ mean that two open sites in $B_s$ have open paths
+to the exterior of $B_{4r}$ but are disconnected inside $B_{4r}$.
+The event can be tested up to the first exterior step.
+\begin{lemma}\label{fork}
+There exists $p<q<u$ with
+\[
+ \PP_q(F(s,r))\le\frac{3^d M}{r(u-p)p^M}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $2r\le t\le3r$ so that the inner vertex boundary of $B_t$
+has size at most $|B_{3r}|/r$, by summing over the disjoint shells.
+Let $J$ count the equivalence classes on this boundary under open
+connectivity inside $B_t$, with each closed site a singleton. Opening
+sites cannot increase $J$. Let $I_v(q)$ be the expected decrease in
+$J$ when site $v$ is set to one instead of zero at density $q$.
+Differentiating the finite product expectation one coordinate at a
+time and applying the mean value theorem gives some $q\in(p,u)$ with
+\[
+ \sum_{v\in B_t} I_v(q)\le |B_{3r}|/[r(u-p)].
+\]
+For $z\in B_r$, the seed $B(z,s)$ is in $B_t$ and
+$B_t\subset B(z,4r)$. On the translate of $F(s,r)$ the two paths
+hit the boundary of $B_t$ in different classes. Opening the seed
+merges them because the seed is connected. Its expected drop in $J$
+is bounded by $p^{-M}\sum_{v\in B(z,s)}I_v(q)$: open the sites in
+order and bound each nonnegative difference conditioned on earlier
+sites being open by its unconditional mean divided by the probability
+of the conditioning. Sum over $z$. Each site occurs at most $M$ times
+and $|B_{3r}|/|B_r|\le3^d$. This proves the estimate.
+\end{proof}
+
+\subsection{From a mesh to the gap}
+We use two results from \cite{code}, namely
+\texttt{Renormalization.contract} and \texttt{finite\_scale\_gap}.
+Their combined implication is as follows. A block of radius $t\ge1$
+chooses at each $x$ a site in $B(x,t)$ and a good event, both
+determined there. At good centers at sup distance at most one the
+chosen sites must be joined by an open path in the first center's
+$t$-box, including the coincident-center case. If uniformly in $x$
+the probability of some bad center in $B(x,t)$ is at most $1/A_d$,
+the one-pin cube gaps have a common positive lower bound.
+
+The iteration in \texttt{MassStep.lean} and \texttt{ScaleFree.lean}
+replaces $t$ by $192t$ and a neighborhood failure bound $v$ by
+$577^{2d}v^2$. The deterministic step routes around one bad region
+in dimension at least two. Failure requires two separated bad
+neighborhoods whose determining boxes are disjoint. The square
+comes from independence after the locations are fixed. Controlling
+a whole neighborhood allows the union bound to run over a bounded
+grid at each scale. In particular $t^{2d+4}v$ decreases by at least
+a factor of two whenever $A_d v\le1$. This pays the polynomial
+cost of the finite-scale ordered comparison. We invoke the formal
+block implication here, including its geometric routing step.
+
+\begin{proof}[Proof of Proposition~\ref{finite}]
+Use Lemma~\ref{fork} at the indicated scale. At $q$ each of
+$C_k(s,r)^c$ and $F(s,r)$ has probability at most $1/K_k$,
+the first by monotonicity. At each mesh point $y\in(8r)\Z^d$
+require the translated connection event and absence of the translated
+fork. Select the first site in $B(y,s)$ with a path out of $B(y,4r)$,
+using a fixed order and a default site if none exists.
+When the requirements hold a selection exists, and every such
+starting site joins it inside $B(y,4r)$. In fact each connection
+to another seed travels at least $8r-s>4r$ from the center.
+The same holds on reversal at the far endpoint. Thus good adjacent
+mesh points have connected selections, including diagonal neighbors.
+
+Round each lattice center down coordinatewise to the mesh and use
+its mesh point's selection and good event. Neighboring centers
+round to equal or adjacent mesh points. With $t=(24+8k)r$ the
+entire connection, including the two joins at the ends, lies in
+the first center's $t$-box. The choices and tests are local to
+that box as well. A $t$-box rounds to at most $(7+2k)^d$ mesh
+points since $t/(8r)=3+k$ is integral. The neighborhood failure
+probability is therefore at most $2(7+2k)^d/K_k=1/A_d$.
+Apply the block implication and Proposition~\ref{overlay}.
+\end{proof}
+
+\section{Why a sufficiently wide test succeeds}
+The main difficulty in \eqref{certificate} is the factor $p^M$.
+Increasing the seed radius with the observation scale could destroy
+the second inequality. We first choose a width, then a fixed seed,
+and only then take the scale large.
+
+\subsection{The site exploration estimate}
+For an open set $A$ and seed $S$, let $R(A,S)$ be the least set
+containing $S$ and all neighbors of each of its open members.
+This exploration records the first closed boundary. The following
+surface estimate is the probabilistic input from
+\texttt{Shore.tail} in \texttt{shore/SurfaceTail.lean} \cite{code}.
+For $\pc<u<1$ there exist $0<p<u$, $c>0$ and an integer $L\ge1$
+such that for finite seeds $S$ and finite boxes $V$, for $n\ge1$,
+\begin{equation}\label{surface}
+ \PP_p\{R(A,S)\subseteq V,\ |R(A,S)|\ge(Ln)^d\}
+ \le \exp(-c n^{d-1}).
+\end{equation}
+The finite formulation samples a sufficiently padded region around
+$V$. For $S\subset V$ the event is decided by exploration until
+the first exit or exhaustion. Its probability is therefore unchanged
+in the full product law. For $S\not\subseteq V$ it is empty.
+
+The strategy for obtaining surface decay and using volume growth
+comes from Diskin, Easo, Ramanan Radhakrishnan, Sudakov and Tassion
+\cite{DERRST}. The site version needs care: two explorations that
+see the same closed site need not be connected. The formal proof
+starts strictly between $\pc$ and $u$ and reserves independent
+additional site layers below $u$. For a deterministic set of at
+least $(Ln)^d$ sites the exterior exploration yields a lower
+exponential moment for contacts (\texttt{Shore.at\_sea}). On the
+event of trapping, sites reached from both sides must stay closed.
+The corresponding weighted expectation is at most one. Resampling
+outside the explored set, whose value is determined by the sites
+it contains, permits the deterministic-set estimate to be used
+for the random exploration (\texttt{Shore.balance}). These are
+the dependencies of \eqref{surface}, for which we refer to the
+formal proof.
+
+\begin{lemma}\label{bulk}
+For this $p$ there is an integer $h\ge1$ such that for every
+$\varepsilon>0$ there exists $s$ with the following property for all
+$n\ge2s+1$. With probability at least $1-\varepsilon$, at least
+$n^d$ open sites are joined to $B_s$ inside $B_{hn}$.
+\end{lemma}
+\begin{proof}
+Set $a=1/(1-p)$ and choose an integer $H\ge L$ so large that
+$Hc/2\ge aL^d(2^d-1)$. Take $S=B_{Lm}$ for an integer $m\ge1$
+to be chosen. Put $R_j=R(A\cap B_j,S)$ for $j\ge Hm$.
+The fringe $R_j\setminus B_j$ lies in $B_{j+1}$. If
+$|R_j|\ge(Lb)^d$ and the fringe has at most $cb^{d-1}/(2a)$
+sites, closing the fringe traps the exploration inside $B_{j+1}$
+without reducing its recorded size. Conditional on the interior,
+this costs probability at least $\exp(-cb^{d-1}/2)$ since
+$1-p\ge e^{-a}$. By \eqref{surface} the probability of this
+large exploration with small fringe is at most $\exp(-cb^{d-1}/2)$.
+
+Suppose $|R_{Hb}|\ge(Lb)^d$ but $|R_{H(b+1)}|<(L(b+1))^d$.
+The $H$ fringes at radii $Hb+1,\ldots,H(b+1)$ are disjoint
+and lie outside $R_{Hb}$, all within $R_{H(b+1)}$.
+Since $(b+1)^d-b^d\le(2^d-1)b^{d-1}$, one fringe is small
+in the preceding sense. Starting at $b=m$, where the seed supplies
+the bound, the total failure probability is at most
+$H\sum_{b\ge m}\exp(-cb^{d-1}/2)$. Choose $m$ making this less
+than $\varepsilon$, possible since $d\ge2$.
+
+Take $s=Lm$, $b=(2d+1)n$ and $h=H(2d+1)$. Every recorded site
+outside $S$ is a neighbor of a reached open site in $B_{Hb}$.
+If there are $J$ such open sites then
+$(Lb)^d\le (2s+1)^d+2dJ$ on success. This gives $J\ge n^d$.
+\end{proof}
+
+\subsection{A common displacement in every direction}
+\begin{proof}[Second proof of the supercritical assertion]
+Let $D=|E|$, $N=(2(8+h)+1)^{dD}+1$ and $k=(16+h)N$.
+Choose $0<\alpha<1/(3^d K_k)$ and use Lemma~\ref{bulk} with
+$\varepsilon<\alpha^{N^2}/(ND)$. For $n\ge2s+1$ and
+$0\le i<N$, $e\in E$, form the set $U_{i,e}$ of open sites joined
+to $B(8ine,s)$ inside $B(8ine,hNn)$. By translation and a union
+bound, except with probability less than $\alpha^{N^2}$ all these
+sets have size at least $(Nn)^d$.
+
+For each $i$ take the Cartesian product over $e$ of $U_{i,e}$.
+On success each product has size at least $(Nn)^{dD}$. They lie
+in $B_{(8+h)Nn}^{\,D}$, of cardinality strictly less than
+$N(Nn)^{dD}$. Two products therefore intersect. This enforces the
+\emph{same} pair $i<j$ in every direction.
+
+For each pair the event of disjoint products is decreasing.
+Positive association for the independent sites bounds the probability
+that all pairs are disjoint from below by the product of their
+probabilities. Hence some deterministic pair has disjointness
+probability less than $\alpha$. For this pair put $r=(j-i)n$.
+An intersection gives a common \emph{open} site in each direction,
+so the two paths concatenate. Translate each direction separately
+by $-8ine$. Its path fits in $B_{(16+8k)r}$ since
+$(16+h)Nn\le(16+8k)r$. These translations need not preserve a
+joint event. Translation invariance for each direction followed
+by a union bound gives
+\[
+ \PP_p(C_k(s,r)^c)\le D\alpha<1/K_k .
+\]
+Here $r\ge n$ while $k,s,p$ are fixed. Taking $n$ sufficiently
+large ensures the second inequality in \eqref{certificate}.
+Proposition~\ref{finite} finishes the proof.
+\end{proof}
+
+\section*{Formal verification and scope}
+The final statements \texttt{Shore.pinned\_gap} and
+\texttt{Shore.uniform\_bound} in \texttt{shore/PinnedGap.lean}
+give the two implications and the expanded positive bound.
+The higher-density comparison is \texttt{Density.box\_lift}.
+The site estimate, two-arm argument and mesh implication are in
+\texttt{shore/SurfaceTail.lean}, \texttt{seeds/IntervalArms.lean}
+and \texttt{shore/Wide.lean}. The final composition is in
+\texttt{shore/ConnectionScale.lean}. The formal proof uses the
+second route. The first route cites \cite{DRS} and gives a
+separate paper proof. Neither route yields a mixing-time asymptotic.
+
+For the pinned snapshot in \cite{code}, run
+\texttt{bash verification/shore.sh} with Lean 4.37.1.
+The project records checks of 214 declarations across the build
+of 115 modules and replay with Lean's export checker and nanoda.
+These checks apply to the formal statements and their dependencies.
+The explanatory proofs here are not a line-by-line transcription.
+
+The research was human-directed. AI systems developed arguments,
+formalizations and text and assisted with literature searches and
+checks. Earlier AI reviews shared the input from \cite{DRS}.
+This revision adds the density comparison and the finite-test route
+to \cite{first}. No human peer review is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{first} T. Coshida. A uniform Poincar\'e inequality for site
+updates constrained by connection to a pinned source.
+\href{https://hexagonmath.org/2612.09049v1}{Hexagon 2612.09049v1} (2026), CC BY 4.0.
+\bibitem{code} T. Coshida. \emph{Lean proofs}, source snapshot
+\href{https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87}{\texttt{8d1852c50487}},
+28 December 2026. See the directories \texttt{shore}, \texttt{seeds},
+\texttt{density}, \texttt{merger} and \texttt{verification}.
+\bibitem{DERRST} S. Diskin, P. Easo, R. Ramanan Radhakrishnan,
+B. Sudakov and V. Tassion. Supercritical sharpness of percolation.
+\href{https://arxiv.org/abs/2603.03257}{arXiv:2603.03257} (2026).
+\bibitem{CMRT} N. Cancrini, F. Martinelli, C. Roberto and C. Toninelli.
+Kinetically constrained spin models.
+\emph{Probab. Theory Related Fields} \textbf{140} (2008), 459--504.
+\href{https://arxiv.org/abs/math/0610106}{arXiv:math/0610106}.
+\bibitem{DRS} A. Drewitz, B. R\'ath and A. Sapozhnikov.
+On chemical distances and shape theorems in percolation models with
+long-range correlations.
+\href{https://arxiv.org/abs/1212.2885v3}{arXiv:1212.2885v3}.
+\bibitem{MT} F. Martinelli and C. Toninelli.
+Towards a universality picture for the relaxation to equilibrium of
+kinetically constrained models.
+\emph{Ann. Probab.} \textbf{47} (2019), 324--361.
+\href{https://arxiv.org/abs/1701.00107}{arXiv:1701.00107}.
+\end{thebibliography}
+\end{document}
+
