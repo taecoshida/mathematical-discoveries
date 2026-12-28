@@ -22,10 +22,13 @@ Select a version number to read the preprint. The source links point to fixed co
 | [2612.05144v4](https://hexagonmath.org/2612.05144v4) | Line sums and sharp imbalance thresholds | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.05144v4) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/alphabet/AllThresholds.lean) |
 | [2612.03780v2](https://hexagonmath.org/2612.03780v2) | Local minima for the size-eleven Prouhet–Tarry–Escott problem | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/dfaad49ca7d029035cf8d47d7e5f3babb089aa1d/editions/2612.03780v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/prescribed/Simultaneous.lean) |
 | [2612.03617v2](https://hexagonmath.org/2612.03617v2) | Integer kernel heights under Kronecker products | [TeX](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon/2612.03617v2) · [Lean](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean) |
+| [2612.09971v1](https://hexagonmath.org/2612.09971v1) | Counting homotopy types by allowing interference | [TeX](https://github.com/taecoshida/lean-proofs/tree/33fcba21a496a016e4835db60b280cd57bfa3af1/allowing-interference/paper) · [Lean](https://github.com/taecoshida/lean-proofs/blob/33fcba21a496a016e4835db60b280cd57bfa3af1/allowing-interference/Build.lean) |
 
 <!-- papers:end -->
 
 [Machine-readable index](editions/current.json) · [Source and update guide](editions/)
+
+The [two-page note](https://hexagonmath.org/2612.09971v1) gives a separate proof of the asymptotic order in [Theorem 1.1](https://hexagonmath.org/2612.07427v4). It tolerates interference from earlier layers and gives a weaker numerical lower bound. [Zenodo v1](https://doi.org/10.5281/zenodo.25704825) · [Verification guide](https://github.com/taecoshida/lean-proofs/tree/main/allowing-interference)
 
 ### Earlier editions
 

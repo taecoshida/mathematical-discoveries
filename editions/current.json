@@ -69,6 +69,13 @@
       "source": "https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon/2612.03617v2",
       "proof": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean",
       "scope": "Extremal heights and square spectrum"
+    },
+    {
+      "id": "2612.09971v1",
+      "title": "Counting homotopy types by allowing interference",
+      "source": "https://github.com/taecoshida/lean-proofs/tree/33fcba21a496a016e4835db60b280cd57bfa3af1/allowing-interference/paper",
+      "proof": "https://github.com/taecoshida/lean-proofs/blob/33fcba21a496a016e4835db60b280cd57bfa3af1/allowing-interference/Build.lean",
+      "scope": "Two-rate construction and cyclic homology, explicit lower bound for n ≥ 46, logarithmic order and double logarithm"
     }
   ]
 }
