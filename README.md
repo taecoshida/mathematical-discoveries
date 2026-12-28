@@ -4,6 +4,8 @@ Public research notes from Tae Coshida's AI-assisted mathematical exploration. T
 
 [Tae Coshida](https://orcid.org/0009-0005-8592-8389) · [Lean verification](https://github.com/taecoshida/lean-proofs#hexagon) · [Research protocol](https://github.com/taecoshida/mathematical-theory-genesis) · [Report a correction](CONTRIBUTING.md)
 
+[**Research Timeline**](RESEARCH_TIMELINE.md) · First Hexagon publication times, version history, theorem statements and proofs
+
 ## Hexagon
 
 Select a version number to read the preprint. The source links point to fixed commits. Each Lean link opens one entry point for the result, with the full scope described in the [verification index](https://github.com/taecoshida/lean-proofs#hexagon).
@@ -32,7 +34,7 @@ The [two-page note](https://hexagonmath.org/2612.09971v1) gives a separate proof
 
 ### Earlier editions
 
-[All nine versioned preprints through 27 December 2026](hexagon/) include the original PDFs, TeX sources, checksums and instructions for rebuilding. See the [Lean coverage table](https://github.com/taecoshida/lean-proofs#hexagon) for the scope of formal verification.
+[Nine preprints in the 27 December archive](hexagon/) include the original PDFs, TeX sources, checksums and instructions for rebuilding. See the [Lean coverage table](https://github.com/taecoshida/lean-proofs#hexagon) for the scope of formal verification.
 
 ## Repositories
 
@@ -55,13 +57,14 @@ Please keep these repository names, and do not rewrite their history: papers and
 
 ## Results
 
+The table below preserves early research notes and their original review status. See the [timeline](RESEARCH_TIMELINE.md) and [verification index](https://github.com/taecoshida/lean-proofs#hexagon) for subsequent proofs and editions.
+
 | Research note | Formal verification | Novelty |
 |---|---|---|
 | [Sharp isometric interval threshold for integer-distance graphs](results/2026-12-17-integer-distance-graphs/) | Lean 4.37.0: unit-edge theorem checked | Unconfirmed; related general vertex-deletion criterion is known |
 | [Weighted extension: sharp isometric interval thresholds](results/2026-12-17-integer-distance-graphs/weighted/) | Lean 4.37.0: abstract nonnegative costs; Nat, Int, Rat instances checked | Unconfirmed; specialization of known weighted elimination ideas |
 | [Exact extremal heights of integer kernels under Kronecker products](results/2026-12-18-it-a2-kronecker-height/README.md) | Lean 4.37.0: exact extremal height and square spectrum | Unconfirmed; Mow and Li–Liu full texts outstanding |
-| [Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant](results/2026-12-18-it-b1-pte-local-minima/README.md) | Scoped Lean 4.37.0 evidence; complete local and simultaneous theorems not formalized | Unconfirmed; three original texts outstanding |
-
+| [Exact local minima for the size-eleven ideal Prouhet–Tarry–Escott constant](results/2026-12-18-it-b1-pte-local-minima/README.md) | Initial partial checks. [Later proofs](RESEARCH_TIMELINE.md#work-2612-03780) cover all eight minima and simultaneous splitting | Unconfirmed; three original texts outstanding |
 | [Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems](results/2026-12-21-line-sum-universality/) | Lean 4.37.1: 161 project modules, scoped theorem checks | Qualified; preprint, not peer reviewed. [Zenodo DOI](https://doi.org/10.5281/zenodo.25466797) |
 
 Each result records its precise statement, supporting proof, reproducibility instructions, closely related literature, and unresolved questions. Corrections and literature pointers are welcome through GitHub Issues.

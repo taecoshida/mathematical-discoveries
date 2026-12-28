@@ -1,0 +1,471 @@
+{
+  "2612.03617": {
+    "publishedAt": "2026-12-19T16:07:27.036Z",
+    "versionCreatedAt": [
+      "2026-12-17 21:10:49",
+      "2026-12-20 18:38:45"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1",
+        "result": "Exact extremal height for fixed factor heights",
+        "statement": 43,
+        "proof": "261",
+        "lean": "entry"
+      },
+      {
+        "first": 1,
+        "label": "Thm 2",
+        "result": "Full square spectrum for H ≥ 2",
+        "statement": 59,
+        "proof": "289",
+        "lean": "entry"
+      }
+    ]
+  },
+  "2612.03780": {
+    "publishedAt": "2026-12-19T16:07:33.655Z",
+    "versionCreatedAt": [
+      "2026-12-18 05:31:58",
+      "2026-12-28 01:49:45"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1",
+        "result": "Eight exact local minima and necessary divisor 422378820864000",
+        "statement": 51,
+        "proof": "70-263",
+        "lean": "obstructions"
+      },
+      {
+        "first": 1,
+        "label": "Cor 1",
+        "result": "Simultaneous splitting criterion, without a global ideal solution claim",
+        "statement": 308,
+        "proof": "320",
+        "lean": "prescribed"
+      }
+    ]
+  },
+  "2612.05144": {
+    "publishedAt": "2026-12-21T00:38:39.324Z",
+    "versionCreatedAt": [
+      "2026-12-21 00:19:18",
+      "2026-12-22 00:28:14",
+      "2026-12-24 06:54:54",
+      "2026-12-28 01:49:46"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1",
+        "result": "Sharp imbalance thresholds and growth for fixed q ≥ 3",
+        "statement": 98,
+        "proof": "226,688,905-923",
+        "lean": "alphabet"
+      },
+      {
+        "first": 1,
+        "label": "Thm 9",
+        "result": "Masked universality exactly for q ≥ 3",
+        "statement": 985,
+        "proof": "1027,1115",
+        "lean": "alphabet"
+      },
+      {
+        "first": 3,
+        "label": "Thm 1A",
+        "result": "Least critical dimension by alphabet",
+        "statement": 10,
+        "proof": "17",
+        "file": "hia-main.tex",
+        "lean": "companions/line-sum-hia"
+      },
+      {
+        "first": 3,
+        "label": "Thm 1B",
+        "result": "Realization of rational magnitude ratios in dimension three",
+        "statement": 42,
+        "proof": "56",
+        "file": "hia-main.tex",
+        "lean": "magnitudes"
+      },
+      {
+        "first": 3,
+        "label": "Thm 1C",
+        "result": "Linear order of minimum critical support for q ≥ 5",
+        "statement": 63,
+        "proof": "79",
+        "file": "hia-main.tex",
+        "lean": "critical-support"
+      }
+    ]
+  },
+  "2612.07427": {
+    "publishedAt": "2026-12-25T00:58:47.096Z",
+    "versionCreatedAt": [
+      "2026-12-25 00:10:43",
+      "2026-12-25 04:31:15",
+      "2026-12-25 06:54:05",
+      "2026-12-28 01:49:44"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1.1",
+        "result": "Logarithmic order for homotopy types (MathOverflow 102587)",
+        "statement": 69,
+        "proof": "634",
+        "lean": "singular"
+      },
+      {
+        "first": 1,
+        "label": "Thm 1.2",
+        "result": "Original realization for n ≥ 103",
+        "statement": 116,
+        "proof": "861",
+        "archive": "https://github.com/taecoshida/line-sum-homotopy-types/blob/15a5e228fb4c4b1fa80fd82d2a740afa02db9660/paper.tex"
+      },
+      {
+        "first": 1,
+        "label": "Thm 4.11",
+        "result": "Matrix reduction for the original local system",
+        "statement": 480,
+        "proof": "494",
+        "archive": "https://github.com/taecoshida/line-sum-homotopy-types/blob/15a5e228fb4c4b1fa80fd82d2a740afa02db9660/paper.tex"
+      },
+      {
+        "first": 1,
+        "label": "Thm 5.6",
+        "result": "Original same-color separation property",
+        "statement": 577,
+        "proof": "580",
+        "archive": "https://github.com/taecoshida/line-sum-homotopy-types/blob/15a5e228fb4c4b1fa80fd82d2a740afa02db9660/paper.tex"
+      },
+      {
+        "first": 1,
+        "label": "Thm 8.1",
+        "result": "Integral diagonalization for the original construction",
+        "statement": 736,
+        "proof": "743",
+        "archive": "https://github.com/taecoshida/line-sum-homotopy-types/blob/15a5e228fb4c4b1fa80fd82d2a740afa02db9660/paper.tex"
+      },
+      {
+        "first": 2,
+        "label": "Thm 1.1",
+        "result": "Stronger finite bound for n ≥ 27 and liminf ≥ 3·2⁻¹⁵",
+        "statement": 69,
+        "proof": "634",
+        "lean": "singular"
+      },
+      {
+        "first": 2,
+        "label": "Thm 1.2",
+        "result": "One-block realization in dimension d ≥ 3 with n ≥ d + 13",
+        "statement": 90,
+        "proof": "597",
+        "lean": "exchange"
+      },
+      {
+        "first": 2,
+        "label": "Thm 3.4",
+        "result": "Same-color edge separation, both clauses",
+        "statement": 372,
+        "proof": "379"
+      },
+      {
+        "first": 2,
+        "label": "Thm 1.5",
+        "result": "Restricted vertex asymptotic with x bounded away from 1 and log x = o(d)",
+        "statement": 121,
+        "proof": "506",
+        "archive": "https://github.com/taecoshida/line-sum-homotopy-types/blob/e6648506ace1784ca36baeb5f5dfa7f500dab6a3/paper.tex"
+      },
+      {
+        "first": 3,
+        "label": "Thm 1.3",
+        "result": "Many-block realization",
+        "statement": 111,
+        "proof": "609",
+        "lean": "exchange"
+      },
+      {
+        "first": 3,
+        "label": "Thm 1.7",
+        "result": "Uniform asymptotic for all nontrivial finite abelian groups (restricted form in v2)",
+        "statement": 143,
+        "proof": "692",
+        "lean": "exchange"
+      },
+      {
+        "first": 3,
+        "label": "Thm 5.2",
+        "result": "Realization along a track",
+        "statement": 514,
+        "proof": "518-594"
+      },
+      {
+        "first": 3,
+        "label": "Cor 1.6",
+        "result": "Fixed-dimensional realization, alternative proof of Newman Question 2 with earlier work credited",
+        "statement": 131,
+        "proof": "733",
+        "lean": "exchange"
+      }
+    ]
+  },
+  "2612.08086": {
+    "publishedAt": "2026-12-26T02:08:19.532Z",
+    "versionCreatedAt": [
+      "2026-12-26 01:49:45",
+      "2026-12-28 01:49:45"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 2.5",
+        "result": "Colorability of S₃(6), yielding Ben-Zvi–Ma–Reyes Question 3.8(B)",
+        "statement": 121,
+        "proof": "524",
+        "lean": "descent"
+      },
+      {
+        "first": 1,
+        "label": "Thm 5.7",
+        "result": "Height change and unique descent at positive height",
+        "statement": 294,
+        "proof": "303"
+      },
+      {
+        "first": 1,
+        "label": "Thm 6.3",
+        "result": "The coset graph is a tree",
+        "statement": 364,
+        "proof": "368"
+      },
+      {
+        "first": 1,
+        "label": "Thm 10.1",
+        "result": "Equivariant identification with the subdivided Bruhat–Tits tree",
+        "statement": 648,
+        "proof": "850",
+        "lean": "bruhat"
+      }
+    ]
+  },
+  "2612.08097": {
+    "publishedAt": "2026-12-26T02:53:20.571Z",
+    "versionCreatedAt": [
+      "2026-12-26 02:45:45",
+      "2026-12-28 01:49:45"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1.1",
+        "result": "No universal normalized limit for either vertex minimum when d ≥ 6",
+        "statement": 86,
+        "proof": "456",
+        "lean": "kalai"
+      },
+      {
+        "first": 1,
+        "label": "Thm 1.2",
+        "result": "Sparse rank bound over arbitrary fields",
+        "statement": 102,
+        "proof": "403",
+        "lean": "fixed"
+      },
+      {
+        "first": 1,
+        "label": "Prop 1.3",
+        "result": "Packing limits including direct powers",
+        "statement": 130,
+        "proof": "536",
+        "lean": "powers"
+      },
+      {
+        "first": 2,
+        "label": "§5",
+        "result": "Lower limit over groups as an infimum of power limits",
+        "statement": 599,
+        "proof": "606-613"
+      }
+    ]
+  },
+  "2612.08098": {
+    "publishedAt": "2026-12-26T02:53:40.933Z",
+    "versionCreatedAt": [
+      "2026-12-26 02:45:53",
+      "2026-12-28 01:49:45"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 2.1",
+        "result": "Common intersection criterion and simultaneous realization under the size bound",
+        "statement": 122,
+        "proof": "198,584",
+        "lean": "schedule"
+      },
+      {
+        "first": 1,
+        "label": "Cor 2.2",
+        "result": "Sharp face-exchange distance",
+        "statement": 147,
+        "proof": "590",
+        "lean": "schedule"
+      },
+      {
+        "first": 1,
+        "label": "Cor 2.3",
+        "result": "Uniform vertex cost",
+        "statement": 160,
+        "proof": "624",
+        "lean": "schedule"
+      }
+    ]
+  },
+  "2612.09049": {
+    "publishedAt": "2026-12-27T04:53:32.160Z",
+    "versionCreatedAt": [
+      "2026-12-27 04:45:19",
+      "2026-12-28 01:49:44"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1",
+        "result": "Supercritical gap for finite pin sets and zero gap when θ(p) = 0",
+        "statement": 84,
+        "proof": "395",
+        "lean": "entry"
+      },
+      {
+        "first": 2,
+        "label": "Thm 1",
+        "result": "One lower bound across higher densities and pin sets",
+        "statement": 84,
+        "proof": "130,395",
+        "lean": "transfer"
+      },
+      {
+        "first": 2,
+        "label": "Thm 1",
+        "result": "Second proof via a finite test at lower density",
+        "statement": 84,
+        "proof": "419,597"
+      }
+    ]
+  },
+  "2612.09051": {
+    "publishedAt": "2026-12-27T04:53:59.109Z",
+    "versionCreatedAt": [
+      "2026-12-27 04:45:39",
+      "2026-12-28 01:49:12"
+    ],
+    "file": "main.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1",
+        "result": "One common deck for any finite family",
+        "statement": 76,
+        "proof": "519",
+        "lean": "multi"
+      },
+      {
+        "first": 1,
+        "label": "Thm 2",
+        "result": "Original quantitative construction with bit lengths ≥ 2 (see v1)",
+        "statement": 76,
+        "proof": "473",
+        "archive": "https://github.com/taecoshida/mathematical-discoveries/blob/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon/2612.09051v1/main.tex"
+      },
+      {
+        "first": 1,
+        "label": "Thm 3",
+        "result": "Cyclic orders and exponential lower bound for n ≥ 22",
+        "statement": 110,
+        "proof": "301",
+        "lean": "universal"
+      },
+      {
+        "first": 2,
+        "label": "Thm 2",
+        "result": "Improved bound 1 + 5s + 9B for positive bit lengths",
+        "statement": 84,
+        "proof": "472",
+        "lean": "multi"
+      },
+      {
+        "first": 2,
+        "label": "Cor 4",
+        "result": "Fixed order with prescribed kernel sizes",
+        "statement": 119,
+        "proof": "530",
+        "lean": "multi"
+      }
+    ]
+  },
+  "2612.09681": {
+    "publishedAt": "2026-12-27T22:23:23.304Z",
+    "versionCreatedAt": [
+      "2026-12-27 22:17:16"
+    ],
+    "file": "KW_Paper_I_Tae_Coshida.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Thm 1.1",
+        "result": "Section comparison and Knudsen–Weinberger Conjecture 1.2 with sequential extension under the stated hypotheses",
+        "statement": 67,
+        "proof": "344,363",
+        "lean": "entry"
+      },
+      {
+        "first": 1,
+        "label": "Thm 1.2",
+        "result": "Hereditary supports",
+        "statement": 87,
+        "proof": "271",
+        "lean": "entry"
+      },
+      {
+        "first": 1,
+        "label": "Thm 3.1",
+        "result": "Support-decreasing regularization",
+        "statement": 199,
+        "proof": "206",
+        "lean": "entry"
+      }
+    ]
+  },
+  "2612.09971": {
+    "publishedAt": "2026-12-28T04:23:22.271Z",
+    "versionCreatedAt": [
+      "2026-12-28 04:10:26"
+    ],
+    "file": "CountingHomotopyTypes.tex",
+    "results": [
+      {
+        "first": 1,
+        "label": "Theorem",
+        "result": "Separate two-rate proof of 2612.07427 Thm 1.1 with explicit bound for n ≥ 46",
+        "statement": 21,
+        "proof": "25-64",
+        "lean": "entry"
+      }
+    ]
+  }
+}

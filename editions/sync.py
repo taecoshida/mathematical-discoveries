@@ -31,7 +31,12 @@ for row in data["papers"]:
 if not seen:
     raise ValueError("Empty catalog")
 start, end = "<!-- papers:start -->", "<!-- papers:end -->"
+from timeline import render
+timeline = root.parent / "RESEARCH_TIMELINE.md"
+content = render(root, data["papers"])
 changes = {}
+if not timeline.exists() or timeline.read_text() != content:
+    changes[timeline] = content
 for path, lines in [(root.parent/"README.md", papers), (opt.lean/"README.md", proofs)]:
     before = path.read_text()
     if before.count(start)!=1 or before.count(end)!=1 or before.index(start)>before.index(end):
